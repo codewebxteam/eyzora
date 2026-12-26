@@ -1,0 +1,63 @@
+import {
+  ShieldCheck,
+  Sparkles,
+  RefreshCw,
+  Award,
+  Truck,
+  ScanEye,
+  Glasses,
+  Sun,
+  BadgePercent,
+  HeartHandshake,
+} from 'lucide-react';
+
+const TICKER_ITEMS = [
+  { icon: ShieldCheck, label: 'Optometrist Verified Rx', highlight: 'Every Prescription Checked' },
+  { icon: Sparkles, label: 'German AR Coating', highlight: 'Anti-Glare & Smudge Shield' },
+  { icon: Truck, label: 'Cash on Delivery (COD)', highlight: 'Available Across India' },
+  { icon: RefreshCw, label: '14-Day Fit Guarantee', highlight: 'Free Exchange & Studio Tuning' },
+  { icon: ScanEye, label: 'Free 3D Eye Exam', highlight: 'Mumbai · Bengaluru · Delhi' },
+  { icon: Glasses, label: 'Japanese Beta-Titanium', highlight: 'Featherlight 10g Frames' },
+  { icon: Sun, label: 'UV400 Polarized Sun', highlight: 'Prescription Sun Ready' },
+  { icon: BadgePercent, label: 'Flat 20% Off', highlight: 'Use Code EYZORA20' },
+  { icon: Award, label: '1-Year Lens Warranty', highlight: 'Peel & Defect Protection' },
+  { icon: HeartHandshake, label: 'Free 1.60 Thin Lenses', highlight: 'Included with Every Frame' },
+];
+
+export default function BrandPromiseStrip() {
+  const track = [...TICKER_ITEMS, ...TICKER_ITEMS];
+
+  return (
+    <section
+      aria-label="Eyzora Optical Promises"
+      className="relative overflow-hidden border-y border-[#D4AF37]/50 bg-[#F3EADB] py-2.5 sm:py-3"
+    >
+      <div className="animate-eyzora-marquee items-center">
+        {track.map((item, index) => {
+          const Icon = item.icon;
+          return (
+            <div
+              key={`${item.label}-${index}`}
+              className="flex shrink-0 items-center gap-2.5 px-5 sm:px-7"
+            >
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2D493B] text-[#E8C468] shadow-xs">
+                <Icon size={13} />
+              </span>
+              <div className="flex items-baseline gap-1.5 whitespace-nowrap">
+                <span className="font-luxury text-xs font-bold tracking-wider text-[#1E3328] uppercase">
+                  {item.label}
+                </span>
+                <span className="text-[11px] font-medium text-[#4C5E54]">
+                  — {item.highlight}
+                </span>
+              </div>
+              <span className="ml-4 text-xs font-bold text-[#E55A2B]" aria-hidden="true">
+                ✦
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
