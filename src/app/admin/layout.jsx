@@ -1,12 +1,15 @@
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import AdminGuard from '../../components/admin/AdminGuard';
+import { requireAdminSession } from '../../lib/dal';
 
 export const metadata = {
   title: 'Admin Panel',
 };
 
-export default function AdminLayout({ children }) {
+export default async function AdminLayout({ children }) {
+  await requireAdminSession();
+
   return (
     <div className="min-h-screen bg-[#16261E] text-[#F3EADB]">
       <header className="border-b border-[#D4AF37]/35 bg-[#1B2F25] px-6 py-4">

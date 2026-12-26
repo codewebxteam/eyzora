@@ -1,13 +1,11 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { Mail, Lock, User, Eye, EyeOff, AlertCircle } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Mail, Lock, User, Eye, EyeOff, AlertCircle, Clock } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useStore } from '../../context/StoreContext';
 
 export default function AuthFormCard({ redirectOnSuccess = '', onSuccessClose }) {
-  const router = useRouter();
   const { signInWithEmail, signUpWithEmail, signInWithGoogle, isFirebaseConfigured } = useAuth();
   const { showToast } = useStore();
 
@@ -18,22 +16,65 @@ export default function AuthFormCard({ redirectOnSuccess = '', onSuccessClose })
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [lockoutSeconds, setLockoutSeconds] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/auth/rate-limit', { cache: 'no-store' })
+      .then((res) => res.json())
+      .then((data) => {
+        if (active && data?.locked && data.remainingSeconds > 0) {
+          setLockoutSeconds(data.remainingSeconds);
+          setError(data.message || 'You tried multiple times. Please try again later.');
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (lockoutSeconds <= 0) return undefined;
+    const timer = setInterval(() => {
+      setLockoutSeconds((prev) => {
+        if (prev <= 1) {
+          setError('');
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [lockoutSeconds]);
 
   const handleAfterLogin = (profile) => {
     showToast(`Welcome, ${profile.name} (${profile.role})`);
     if (onSuccessClose) onSuccessClose();
 
-    if (profile.role === 'admin') {
-      router.push(redirectOnSuccess || '/admin');
-    } else {
-      const target =
-        redirectOnSuccess && !redirectOnSuccess.startsWith('/admin') ? redirectOnSuccess : '/account';
-      router.push(target);
+    const safeTarget =
+      profile.role === 'admin'
+        ? redirectOnSuccess || '/admin'
+        : redirectOnSuccess && !redirectOnSuccess.startsWith('/admin')
+          ? redirectOnSuccess
+          : '/account';
+
+    window.location.assign(safeTarget);
+  };
+
+  const handleAuthError = (err, fallbackMsg) => {
+    if (err?.locked) {
+      setLockoutSeconds(err.remainingSeconds || 30);
+      setError(err.message || 'You tried multiple times. Please try again later.');
+      return;
     }
+    setError(err?.message || fallbackMsg);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (lockoutSeconds > 0) return;
+
     setError('');
     setSubmitting(true);
     try {
@@ -43,21 +84,21 @@ export default function AuthFormCard({ redirectOnSuccess = '', onSuccessClose })
           : await signUpWithEmail(name, email, password);
       handleAfterLogin(profile);
     } catch (err) {
-      setError(err.message || 'Authentication failed');
-    } finally {
+      handleAuthError(err, 'Authentication failed');
       setSubmitting(false);
     }
   };
 
   const handleGoogle = async () => {
+    if (lockoutSeconds > 0) return;
+
     setError('');
     setSubmitting(true);
     try {
       const profile = await signInWithGoogle();
       handleAfterLogin(profile);
     } catch (err) {
-      setError(err.message || 'Google sign-in failed');
-    } finally {
+      handleAuthError(err, 'Google sign-in failed');
       setSubmitting(false);
     }
   };
@@ -102,11 +143,21 @@ export default function AuthFormCard({ redirectOnSuccess = '', onSuccessClose })
         </div>
       )}
 
-      {error && (
-        <div className="mt-4 flex items-center gap-2 rounded-2xl border border-red-400/40 bg-red-950/50 px-3.5 py-2.5 text-xs text-red-200">
-          <AlertCircle size={14} className="shrink-0 text-red-400" />
-          <span>{error}</span>
+      {lockoutSeconds > 0 ? (
+        <div className="mt-4 flex items-center gap-2 rounded-2xl border border-[#FF7F50]/55 bg-[#2A1B16] px-3.5 py-2.5 text-xs text-[#FFD2C2]">
+          <Clock size={14} className="shrink-0 text-[#FF7F50]" />
+          <span>
+            You tried multiple times. Please try again later.{' '}
+            <strong className="font-mono text-white">({lockoutSeconds}s)</strong>
+          </span>
         </div>
+      ) : (
+        error && (
+          <div className="mt-4 flex items-center gap-2 rounded-2xl border border-red-400/40 bg-red-950/50 px-3.5 py-2.5 text-xs text-red-200">
+            <AlertCircle size={14} className="shrink-0 text-red-400" />
+            <span>{error}</span>
+          </div>
+        )
       )}
 
       <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
@@ -168,10 +219,16 @@ export default function AuthFormCard({ redirectOnSuccess = '', onSuccessClose })
 
         <button
           type="submit"
-          disabled={submitting}
-          className="w-full rounded-full bg-[#E55A2B] py-3 text-xs font-bold text-white shadow-md shadow-[#E55A2B]/30 transition hover:bg-[#FF7F50] disabled:opacity-60"
+          disabled={submitting || lockoutSeconds > 0}
+          className="w-full rounded-full bg-[#E55A2B] py-3 text-xs font-bold text-white shadow-md shadow-[#E55A2B]/30 transition hover:bg-[#FF7F50] disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {submitting ? 'Please wait...' : mode === 'login' ? 'Sign In' : 'Create Account'}
+          {lockoutSeconds > 0
+            ? `Try again in ${lockoutSeconds}s`
+            : submitting
+              ? 'Verifying role...'
+              : mode === 'login'
+                ? 'Sign In'
+                : 'Create Account'}
         </button>
       </form>
 
@@ -184,9 +241,9 @@ export default function AuthFormCard({ redirectOnSuccess = '', onSuccessClose })
       {/* Google Sign-In */}
       <button
         type="button"
-        disabled={submitting}
+        disabled={submitting || lockoutSeconds > 0}
         onClick={handleGoogle}
-        className="flex w-full items-center justify-center gap-2.5 rounded-full border border-[#D4AF37]/45 bg-[#F3EADB] py-2.5 text-xs font-bold text-[#16261E] transition hover:bg-white disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-2.5 rounded-full border border-[#D4AF37]/45 bg-[#F3EADB] py-2.5 text-xs font-bold text-[#16261E] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
       >
         <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
           <path

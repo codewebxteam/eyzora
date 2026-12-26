@@ -36,6 +36,11 @@ export default function ProfileOverview({ ordersCount, rxCount, appointments }) 
                   </span>
                 </div>
                 <p className="text-xs text-[#CFC4B2]">{user.email}</p>
+                {user.firestoreError && (
+                  <p className="mt-1 rounded-lg border border-[#FF7F50]/40 bg-[#16261E] px-2.5 py-1 text-[11px] text-[#FF7F50]">
+                    Firestore sync issue: <span className="font-mono">{user.firestoreError}</span> (Check Firebase Console → Firestore Database &amp; Rules)
+                  </p>
+                )}
               </>
             ) : (
               <>

@@ -1,27 +1,22 @@
-'use client';
-
-import { Suspense, useEffect } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation';
-import { useAuth } from '../../../context/AuthContext';
+import { Suspense } from 'react';
 import AuthFormCard from '../../../components/auth/AuthFormCard';
 import Breadcrumb from '../../../components/common/Breadcrumb';
+import { getServerSession } from '../../../lib/dal';
+import { redirect } from 'next/navigation';
 
-function LoginContent() {
-  const { user, authLoading } = useAuth();
-  const searchParams = useSearchParams();
-  const router = useRouter();
-  const redirect = searchParams.get('redirect') || '';
+export default async function LoginPage({ searchParams }) {
+  const session = await getServerSession();
+  const params = await searchParams;
+  const redirectTarget = typeof params?.redirect === 'string' ? params.redirect : '';
 
-  useEffect(() => {
-    if (!authLoading && user) {
-      if (user.role === 'admin') {
-        router.replace(redirect || '/admin');
-      } else {
-        const target = redirect && !redirect.startsWith('/admin') ? redirect : '/account';
-        router.replace(target);
-      }
+  if (session) {
+    if (session.role === 'admin') {
+      redirect(redirectTarget || '/admin');
     }
-  }, [authLoading, user, redirect, router]);
+    const safeTarget =
+      redirectTarget && !redirectTarget.startsWith('/admin') ? redirectTarget : '/account';
+    redirect(safeTarget);
+  }
 
   return (
     <div className="mx-auto max-w-md px-4 py-12 sm:px-6">
@@ -34,20 +29,14 @@ function LoginContent() {
           </p>
           <h1 className="mt-1 font-luxury text-2xl font-semibold text-[#F3EADB]">Sign In or Sign Up</h1>
           <p className="mt-1 text-xs text-[#CFC4B2]">
-            One login for customers &amp; admins — access is granted automatically based on your account role.
+            One login for customers &amp; admins — access is granted automatically after role verification.
           </p>
         </div>
 
-        <AuthFormCard redirectOnSuccess={redirect} />
+        <Suspense fallback={null}>
+          <AuthFormCard redirectOnSuccess={redirectTarget} />
+        </Suspense>
       </div>
     </div>
-  );
-}
-
-export default function LoginPage() {
-  return (
-    <Suspense fallback={<div className="mx-auto max-w-md px-4 py-16 text-center text-sm text-[#CFC4B2]">Loading...</div>}>
-      <LoginContent />
-    </Suspense>
   );
 }

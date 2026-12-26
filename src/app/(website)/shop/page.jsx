@@ -2,13 +2,15 @@
 
 import { Suspense, useState, useEffect, useMemo } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
-import { PRODUCTS } from '../../../data/products';
+import { PRODUCTS, CONTACT_LENS_PRODUCTS } from '../../../data/products';
 import { filterAndSortProducts } from '../../../utils/filterProducts';
 import Breadcrumb from '../../../components/common/Breadcrumb';
 import FilterSidebar from '../../../components/shop/FilterSidebar';
 import SortToolbar from '../../../components/shop/SortToolbar';
 import ActiveFiltersBar from '../../../components/shop/ActiveFiltersBar';
 import ProductGrid from '../../../components/shop/ProductGrid';
+import LensTypeSelector from '../../../components/contact-lenses/LensTypeSelector';
+import LensPowerConfigurator from '../../../components/contact-lenses/LensPowerConfigurator';
 
 const DEFAULT_FILTERS = {
   category: 'all',
@@ -28,6 +30,9 @@ function ShopContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [selectedContactId, setSelectedContactId] = useState(CONTACT_LENS_PRODUCTS[0].id);
+  const selectedContactProduct =
+    CONTACT_LENS_PRODUCTS.find((p) => p.id === selectedContactId) || CONTACT_LENS_PRODUCTS[0];
 
   const [filters, setFilters] = useState(() => ({
     ...DEFAULT_FILTERS,
@@ -71,7 +76,9 @@ function ShopContent() {
   const filteredProducts = useMemo(() => filterAndSortProducts(PRODUCTS, filters), [filters]);
 
   const pageHeading =
-    filters.gender !== 'all'
+    filters.category === 'contact-lenses'
+      ? 'Hydrogel Contact Lenses'
+      : filters.gender !== 'all'
       ? `${filters.gender} Eyewear Collection`
       : filters.category === 'sunglasses'
       ? 'Polarized Sunglasses'
@@ -98,14 +105,28 @@ function ShopContent() {
         </div>
 
         <div className="space-y-5 lg:col-span-9">
-          <SortToolbar
-            totalCount={filteredProducts.length}
-            sort={filters.sort}
-            onSortChange={(val) => handleFilterChange('sort', val)}
-            onToggleMobileFilters={() => setMobileFiltersOpen((prev) => !prev)}
-          />
-          <ActiveFiltersBar filters={filters} onRemove={handleRemoveFilter} onReset={handleReset} />
-          <ProductGrid products={filteredProducts} onReset={handleReset} />
+          {filters.category === 'contact-lenses' ? (
+            <div className="space-y-6">
+              <ActiveFiltersBar filters={filters} onRemove={handleRemoveFilter} onReset={handleReset} />
+              <LensTypeSelector
+                products={CONTACT_LENS_PRODUCTS}
+                selectedId={selectedContactId}
+                onSelect={setSelectedContactId}
+              />
+              <LensPowerConfigurator product={selectedContactProduct} />
+            </div>
+          ) : (
+            <>
+              <SortToolbar
+                totalCount={filteredProducts.length}
+                sort={filters.sort}
+                onSortChange={(val) => handleFilterChange('sort', val)}
+                onToggleMobileFilters={() => setMobileFiltersOpen((prev) => !prev)}
+              />
+              <ActiveFiltersBar filters={filters} onRemove={handleRemoveFilter} onReset={handleReset} />
+              <ProductGrid products={filteredProducts} onReset={handleReset} />
+            </>
+          )}
         </div>
       </div>
     </div>

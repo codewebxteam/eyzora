@@ -7,6 +7,7 @@ const CATEGORIES = [
   { id: 'eyeglasses', label: 'Eyeglasses' },
   { id: 'sunglasses', label: 'Sunglasses' },
   { id: 'blue-light', label: 'Blue-Cut' },
+  { id: 'contact-lenses', label: 'Contacts' },
 ];
 const GENDERS = ['all', 'Men', 'Women', 'Kids'];
 const FRAME_TYPES = ['all', 'Full Rim', 'Half Rim', 'Rimless'];

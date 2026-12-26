@@ -1,6 +1,5 @@
 import HeroSection from '../../components/home/HeroSection';
 import BrandPromiseStrip from '../../components/home/BrandPromiseStrip';
-import AudienceShowcase from '../../components/home/AudienceShowcase';
 import CategoryShowcase from '../../components/home/CategoryShowcase';
 import FeaturedFrames from '../../components/home/FeaturedFrames';
 import OffersDiscountsSection from '../../components/home/OffersDiscountsSection';
@@ -19,7 +18,6 @@ export default function HomePage() {
     <>
       <HeroSection />
       <BrandPromiseStrip />
-      <AudienceShowcase />
       <CategoryShowcase />
       <FeaturedFrames />
       <OffersDiscountsSection />

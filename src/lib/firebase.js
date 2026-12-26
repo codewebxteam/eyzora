@@ -65,9 +65,13 @@ export async function syncUserRoleProfile(firebaseUser, preferredName = '') {
     email: firebaseUser.email || '',
     photoURL: firebaseUser.photoURL || '',
     role: fallbackRole,
+    firestoreSynced: false,
+    firestoreError: '',
   };
 
-  if (!db) return baseProfile;
+  if (!db) {
+    return { ...baseProfile, firestoreError: 'Firestore client not initialized (check .env.local).' };
+  }
 
   try {
     const userRef = doc(db, 'users', firebaseUser.uid);
@@ -76,25 +80,48 @@ export async function syncUserRoleProfile(firebaseUser, preferredName = '') {
     if (snap.exists()) {
       const data = snap.data();
       const role = data.role === 'admin' || isAllowlistedAdmin(firebaseUser.email) ? 'admin' : 'user';
+      const resolvedName = preferredName || data.name || baseProfile.name;
+
+      if (preferredName && data.name !== preferredName) {
+        await setDoc(userRef, { name: preferredName, updatedAt: serverTimestamp() }, { merge: true });
+      }
+
       return {
         ...baseProfile,
-        name: data.name || baseProfile.name,
+        name: resolvedName,
         role,
+        firestoreSynced: true,
+        firestoreError: '',
       };
     }
 
-    await setDoc(userRef, {
-      name: baseProfile.name,
-      email: baseProfile.email,
-      photoURL: baseProfile.photoURL,
-      role: fallbackRole,
-      createdAt: serverTimestamp(),
-    });
+    await setDoc(
+      userRef,
+      {
+        uid: baseProfile.uid,
+        name: baseProfile.name,
+        email: baseProfile.email,
+        photoURL: baseProfile.photoURL,
+        role: fallbackRole,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      },
+      { merge: true }
+    );
 
-    return baseProfile;
-  } catch {
-    // Graceful fallback if Firestore rules block or Firestore isn't enabled yet
-    return baseProfile;
+    return {
+      ...baseProfile,
+      firestoreSynced: true,
+      firestoreError: '',
+    };
+  } catch (err) {
+    const errMsg = err?.code || err?.message || 'Firestore write failed';
+    console.error('[Eyzora] Firestore users/{uid} sync failed:', errMsg, err);
+    return {
+      ...baseProfile,
+      firestoreSynced: false,
+      firestoreError: errMsg,
+    };
   }
 }
 

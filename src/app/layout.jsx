@@ -2,6 +2,7 @@ import { Cinzel, Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css';
 import { AuthProvider } from '../context/AuthContext';
 import { StoreProvider } from '../context/StoreContext';
+import { getServerSession } from '../lib/dal';
 
 const cinzel = Cinzel({
   subsets: ['latin'],
@@ -34,11 +35,13 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const initialUser = await getServerSession();
+
   return (
     <html lang="en" className={`${cinzel.variable} ${cormorant.variable} ${plusJakarta.variable}`}>
       <body className="bg-[#16261E] text-[#F3EADB] antialiased selection:bg-[#D4AF37]/30 selection:text-[#F3EADB]">
-        <AuthProvider>
+        <AuthProvider initialUser={initialUser}>
           <StoreProvider>{children}</StoreProvider>
         </AuthProvider>
       </body>
