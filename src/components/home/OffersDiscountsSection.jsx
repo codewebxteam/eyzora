@@ -18,7 +18,7 @@ export default function OffersDiscountsSection() {
   };
 
   return (
-    <section className="border-y border-[#D9CCB3] bg-[#F3EADB] py-14 sm:py-20">
+    <section className="overflow-x-clip border-y border-[#D9CCB3] bg-[#F3EADB] py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Privileged Offers"

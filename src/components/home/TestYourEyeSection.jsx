@@ -38,22 +38,22 @@ export default function TestYourEyeSection() {
           {/* Left: Clinical Photo Stage (/home-images/test.png) */}
           <div className="relative lg:col-span-6">
             <div className="relative overflow-hidden rounded-3xl border border-[#D4AF37]/50 bg-[#1F352A] shadow-2xl">
-              <div className="relative aspect-[16/11] w-full overflow-hidden sm:aspect-[4/3]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden">
                 <img
                   src="/home-images/test.png"
                   alt="Certified Optometrist Conducting 3D Eye Exam at Eyzora Studio"
-                  className="h-full w-full object-cover object-center"
+                  className="h-full w-full object-cover object-top"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#16261E]/85 via-transparent to-[#16261E]/25" />
 
                 {/* Top-Left Clinical Badge */}
-                <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/50 bg-[#16261E]/90 px-3.5 py-1.5 font-luxury text-[10px] font-bold tracking-wider text-[#E8C468] shadow-md backdrop-blur-sm uppercase">
+                <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/50 bg-[#16261E]/90 px-3 py-1 font-luxury text-[10px] font-bold tracking-wider text-[#E8C468] shadow-md backdrop-blur-sm uppercase sm:top-4 sm:left-4 sm:px-3.5 sm:py-1.5">
                   <ScanEye size={13} className="text-[#FF7F50]" /> 0.01D Wavefront Scan
                 </span>
 
                 {/* Bottom Floating "Get Your Frame" Cream Inset Card */}
-                <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-3 rounded-2xl border border-[#D4AF37]/60 bg-[#F3EADB]/95 p-3 shadow-xl backdrop-blur-md sm:left-auto sm:max-w-xs sm:p-3.5">
-                  <div className="flex h-12 w-20 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-inner">
+                <div className="absolute right-3 bottom-3 left-3 flex items-center justify-between gap-2.5 rounded-2xl border border-[#D4AF37]/60 bg-[#F3EADB]/95 p-2.5 shadow-xl backdrop-blur-md sm:right-4 sm:bottom-4 sm:left-auto sm:max-w-xs sm:gap-3 sm:p-3.5">
+                  <div className="flex h-10 w-16 shrink-0 items-center justify-center rounded-xl bg-white p-1 shadow-inner sm:h-12 sm:w-20 sm:p-1.5">
                     <EyewearVisual
                       shape="Square"
                       frameColor="#2D493B"
@@ -61,12 +61,12 @@ export default function TestYourEyeSection() {
                       showShadow={false}
                     />
                   </div>
-                  <div>
-                    <p className="font-luxury text-[10px] font-bold tracking-wider text-[#E55A2B] uppercase">
+                  <div className="min-w-0 flex-1">
+                    <p className="font-luxury text-[9px] font-bold tracking-wider text-[#E55A2B] uppercase sm:text-[10px]">
                       Free Exam With Frame
                     </p>
-                    <p className="text-xs font-bold text-[#1E3328]">Test Eyes · Pick Your Frame</p>
-                    <p className="text-[10px] text-[#4C5E54]">Same-day prescription fitting</p>
+                    <p className="truncate text-xs font-bold text-[#1E3328]">Test Eyes · Pick Your Frame</p>
+                    <p className="hidden text-[10px] text-[#4C5E54] sm:block">Same-day prescription fitting</p>
                   </div>
                 </div>
               </div>
@@ -149,16 +149,16 @@ export default function TestYourEyeSection() {
             </div>
 
             {/* CTAs */}
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-6 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:items-center">
               <Link
                 href="/eye-exam"
-                className="inline-flex items-center gap-2 rounded-full bg-[#E55A2B] px-7 py-3.5 text-xs font-bold text-white shadow-lg shadow-[#E55A2B]/30 transition hover:bg-[#FF7F50] sm:text-sm"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E55A2B] px-7 py-3.5 text-xs font-bold text-white shadow-lg shadow-[#E55A2B]/30 transition hover:bg-[#FF7F50] sm:text-sm"
               >
                 Book Free Eye Test <ArrowRight size={15} />
               </Link>
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/60 bg-[#1F352A] px-6 py-3.5 text-xs font-bold text-[#E8C468] transition hover:border-[#D4AF37] hover:bg-[#2D493B] sm:text-sm"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37]/60 bg-[#1F352A] px-6 py-3.5 text-xs font-bold text-[#E8C468] transition hover:border-[#D4AF37] hover:bg-[#2D493B] sm:text-sm"
               >
                 <Glasses size={15} /> Browse Frames
               </Link>

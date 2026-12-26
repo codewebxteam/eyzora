@@ -25,9 +25,9 @@ export default function CategoryShowcase() {
       return `z-10 scale-100 opacity-100 ${defaultBorder} shadow-md hover:-translate-y-1 hover:border-[#D4AF37] hover:shadow-xl`;
     }
     if (audience === cardId) {
-      return 'z-30 scale-[1.06] sm:scale-[1.08] opacity-100 border-[#E55A2B] ring-2 ring-[#E55A2B]/85 shadow-[0_24px_52px_rgba(22,38,30,0.32)]';
+      return 'z-30 scale-[1.03] sm:scale-[1.08] opacity-100 border-[#E55A2B] ring-2 ring-[#E55A2B]/85 shadow-[0_24px_52px_rgba(22,38,30,0.32)]';
     }
-    return 'z-0 scale-[0.96] opacity-70 border-[#D4AF37]/25 shadow-sm hover:opacity-95 hover:scale-[0.99]';
+    return 'z-0 scale-[0.97] sm:scale-[0.96] opacity-75 border-[#D4AF37]/25 shadow-sm hover:opacity-95 hover:scale-[0.99]';
   };
 
   return (
@@ -84,7 +84,7 @@ export default function CategoryShowcase() {
           {/* LEFT: Split Frame Floating Over Forest Sunglasses & Cream Eyeglasses Cards */}
           <div className="lg:col-span-6">
             <div className="relative mx-auto max-w-xl lg:max-w-none">
-              <div className="pointer-events-none relative z-20 -mb-14 px-2 sm:-mb-24 sm:px-3 md:-mb-28">
+              <div className="pointer-events-none relative z-20 -mb-12 px-2 sm:-mb-24 sm:px-3 md:-mb-28">
                 <svg
                   viewBox="0 0 640 245"
                   fill="none"
@@ -185,7 +185,7 @@ export default function CategoryShowcase() {
                 {/* Left Card: Deep Forest Green — Shop Sunglasses */}
                 <Link
                   href={withAudience('/shop?category=sunglasses')}
-                  className="group relative flex flex-col items-center justify-end rounded-2xl border border-[#D4AF37]/50 bg-gradient-to-b from-[#254033] via-[#1C3026] to-[#16261E] px-3 pt-20 pb-6 text-center shadow-[0_14px_34px_rgba(22,38,30,0.22)] transition duration-300 hover:-translate-y-1 hover:border-[#FF7F50] hover:shadow-[0_22px_44px_rgba(22,38,30,0.32)] sm:rounded-3xl sm:px-5 sm:pt-36 sm:pb-9 md:pt-40"
+                  className="group relative flex flex-col items-center justify-end rounded-2xl border border-[#D4AF37]/50 bg-gradient-to-b from-[#254033] via-[#1C3026] to-[#16261E] px-3 pt-[72px] pb-5 text-center shadow-[0_14px_34px_rgba(22,38,30,0.22)] transition duration-300 hover:-translate-y-1 hover:border-[#FF7F50] hover:shadow-[0_22px_44px_rgba(22,38,30,0.32)] sm:rounded-3xl sm:px-5 sm:pt-36 sm:pb-9 md:pt-40"
                 >
                   <div className="flex w-full max-w-[140px] items-center gap-2.5 text-[#E8C468]">
                     <span className="h-[1px] flex-1 bg-[#D4AF37]/45" />
@@ -200,7 +200,7 @@ export default function CategoryShowcase() {
                 {/* Right Card: Warm Ivory Cream — Shop Eyeglasses */}
                 <Link
                   href={withAudience('/shop?category=eyeglasses')}
-                  className="group relative flex flex-col items-center justify-end rounded-2xl border border-[#D4AF37]/55 bg-gradient-to-b from-[#FFFFFF] via-[#FAF6EE] to-[#EFE3CE] px-3 pt-20 pb-6 text-center shadow-[0_14px_34px_rgba(22,38,30,0.14)] transition duration-300 hover:-translate-y-1 hover:border-[#2D493B] hover:shadow-[0_22px_44px_rgba(22,38,30,0.22)] sm:rounded-3xl sm:px-5 sm:pt-36 sm:pb-9 md:pt-40"
+                  className="group relative flex flex-col items-center justify-end rounded-2xl border border-[#D4AF37]/55 bg-gradient-to-b from-[#FFFFFF] via-[#FAF6EE] to-[#EFE3CE] px-3 pt-[72px] pb-5 text-center shadow-[0_14px_34px_rgba(22,38,30,0.14)] transition duration-300 hover:-translate-y-1 hover:border-[#2D493B] hover:shadow-[0_22px_44px_rgba(22,38,30,0.22)] sm:rounded-3xl sm:px-5 sm:pt-36 sm:pb-9 md:pt-40"
                 >
                   <div className="flex w-full max-w-[140px] items-center gap-2.5 text-[#9A6B16]">
                     <span className="h-[1px] flex-1 bg-[#D4AF37]/55" />

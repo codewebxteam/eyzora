@@ -125,7 +125,7 @@ export default function LensTechnologySection() {
                   key={lens.id}
                   type="button"
                   onClick={() => setSelectedId(lens.id)}
-                  className={`group relative flex flex-1 items-center justify-between overflow-hidden rounded-2xl border p-4 text-left transition-all duration-300 sm:p-5 ${
+                  className={`group relative flex flex-1 items-center justify-between gap-2.5 overflow-hidden rounded-2xl border p-4 text-left transition-all duration-300 sm:p-5 ${
                     selected
                       ? 'border-[#D4AF37] bg-gradient-to-r from-[#2D493B] to-[#21382C] text-[#F3EADB] shadow-xl ring-1 ring-[#D4AF37]/60'
                       : 'border-[#355545] bg-[#1D3227]/90 text-[#F3EADB] hover:border-[#D4AF37]/60 hover:bg-[#223B2E]'
@@ -135,9 +135,9 @@ export default function LensTechnologySection() {
                     <span className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-[#E8C468] to-[#E55A2B]" />
                   )}
 
-                  <div className="flex items-center gap-3.5 pl-1">
+                  <div className="flex min-w-0 flex-1 items-center gap-3 pl-1 sm:gap-3.5">
                     <span
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-luxury text-xs font-bold transition ${
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-luxury text-xs font-bold transition sm:h-10 sm:w-10 ${
                         selected
                           ? 'bg-[#E55A2B] text-white shadow-md shadow-[#E55A2B]/30'
                           : 'border border-[#D4AF37]/40 bg-[#16261E] text-[#E8C468]'
@@ -145,11 +145,11 @@ export default function LensTechnologySection() {
                     >
                       0{idx + 1}
                     </span>
-                    <div>
+                    <div className="min-w-0">
                       <span className="inline-flex items-center gap-1.5 font-luxury text-[10px] font-bold tracking-widest text-[#E8C468] uppercase">
                         {lens.badge}
                       </span>
-                      <p className="mt-0.5 text-base font-bold text-[#F3EADB]">{lens.name}</p>
+                      <p className="mt-0.5 truncate text-sm font-bold text-[#F3EADB] sm:text-base">{lens.name}</p>
                       <p className="mt-0.5 line-clamp-1 text-[11px] text-[#B7C4BC]">
                         {LENS_TELEMETRY[lens.id]?.index} · {LENS_TELEMETRY[lens.id]?.shield}
                       </p>

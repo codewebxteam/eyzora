@@ -27,17 +27,17 @@ function getSlotStyle(offset) {
     case 0:
       return 'z-30 translate-x-0 translate-y-0 rotate-0 scale-100 opacity-100 shadow-[0_28px_70px_rgba(0,0,0,0.55)]';
     case 1:
-      return 'z-20 translate-x-[170px] -translate-y-12 rotate-[11deg] scale-[0.64] opacity-85 sm:translate-x-[300px] sm:-translate-y-20 sm:scale-[0.68] lg:translate-x-[410px] lg:-translate-y-24 cursor-pointer hover:opacity-100';
+      return 'z-20 translate-x-[132px] -translate-y-10 rotate-[11deg] scale-[0.58] opacity-85 sm:translate-x-[300px] sm:-translate-y-20 sm:scale-[0.68] lg:translate-x-[410px] lg:-translate-y-24 cursor-pointer hover:opacity-100';
     case -1:
-      return 'z-20 -translate-x-[170px] -translate-y-12 -rotate-[12deg] scale-[0.64] opacity-85 sm:-translate-x-[300px] sm:-translate-y-20 sm:scale-[0.68] lg:-translate-x-[410px] lg:-translate-y-24 cursor-pointer hover:opacity-100';
+      return 'z-20 -translate-x-[132px] -translate-y-10 -rotate-[12deg] scale-[0.58] opacity-85 sm:-translate-x-[300px] sm:-translate-y-20 sm:scale-[0.68] lg:-translate-x-[410px] lg:-translate-y-24 cursor-pointer hover:opacity-100';
     case 2:
-      return 'z-10 translate-x-[125px] translate-y-[185px] -rotate-[9deg] scale-[0.54] opacity-75 sm:translate-x-[235px] sm:translate-y-[215px] sm:scale-[0.6] lg:translate-x-[305px] lg:translate-y-[225px] cursor-pointer hover:opacity-95';
+      return 'z-10 translate-x-[104px] translate-y-[142px] -rotate-[9deg] scale-[0.50] opacity-75 sm:translate-x-[235px] sm:translate-y-[215px] sm:scale-[0.6] lg:translate-x-[305px] lg:translate-y-[225px] cursor-pointer hover:opacity-95';
     case -2:
-      return 'z-10 -translate-x-[125px] translate-y-[185px] rotate-[8deg] scale-[0.54] opacity-75 sm:-translate-x-[235px] sm:translate-y-[215px] sm:scale-[0.6] lg:-translate-x-[305px] lg:translate-y-[225px] cursor-pointer hover:opacity-95';
+      return 'z-10 -translate-x-[104px] translate-y-[142px] rotate-[8deg] scale-[0.50] opacity-75 sm:-translate-x-[235px] sm:translate-y-[215px] sm:scale-[0.6] lg:-translate-x-[305px] lg:translate-y-[225px] cursor-pointer hover:opacity-95';
     default:
       return offset > 0
-        ? 'z-0 translate-x-[220px] translate-y-[320px] rotate-[16deg] scale-[0.42] opacity-0 pointer-events-none'
-        : 'z-0 -translate-x-[220px] translate-y-[320px] -rotate-[16deg] scale-[0.42] opacity-0 pointer-events-none';
+        ? 'z-0 translate-x-[180px] translate-y-[280px] rotate-[16deg] scale-[0.42] opacity-0 pointer-events-none'
+        : 'z-0 -translate-x-[180px] translate-y-[280px] -rotate-[16deg] scale-[0.42] opacity-0 pointer-events-none';
   }
 }
 
@@ -90,7 +90,7 @@ export default function FeaturedFrames() {
         </div>
 
         {/* Orbital Scattered Cards Stage */}
-        <div className="relative mt-8 flex h-[430px] items-center justify-center sm:mt-10 sm:h-[500px]">
+        <div className="relative mt-8 flex h-[435px] items-center justify-center sm:mt-10 sm:h-[500px]">
           {featuredProducts.map((product, idx) => {
             const offset = getCircularOffset(idx, activeIndex, total);
             const isCenter = offset === 0;
@@ -102,7 +102,7 @@ export default function FeaturedFrames() {
                 onClick={() => {
                   if (!isCenter) setActiveIndex(idx);
                 }}
-                className={`absolute w-[248px] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[305px] ${slotClass}`}
+                className={`absolute w-[224px] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[305px] ${slotClass}`}
               >
                 <div
                   className={`group relative overflow-hidden rounded-3xl border bg-[#1F352A] ${
@@ -192,18 +192,18 @@ export default function FeaturedFrames() {
             type="button"
             onClick={handlePrev}
             aria-label="Previous featured product"
-            className="absolute top-1/2 left-1.5 z-40 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#FFF3D1] bg-gradient-to-br from-[#FAF6EE] via-[#F2D680] to-[#D4AF37] text-[#16261E] ring-4 ring-[#E55A2B]/35 shadow-[0_0_28px_rgba(232,196,104,0.55)] transition duration-300 hover:scale-110 hover:border-white hover:from-[#E55A2B] hover:via-[#E55A2B] hover:to-[#FF7F50] hover:text-white hover:ring-[#FF7F50]/50 sm:left-8 sm:h-14 sm:w-14 lg:left-24"
+            className="absolute top-[46%] left-1 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#FFF3D1] bg-gradient-to-br from-[#FAF6EE] via-[#F2D680] to-[#D4AF37] text-[#16261E] ring-4 ring-[#E55A2B]/35 shadow-[0_0_24px_rgba(232,196,104,0.55)] transition duration-300 hover:scale-110 hover:border-white hover:from-[#E55A2B] hover:via-[#E55A2B] hover:to-[#FF7F50] hover:text-white hover:ring-[#FF7F50]/50 sm:top-1/2 sm:left-8 sm:h-14 sm:w-14 lg:left-24"
           >
-            <ChevronLeft size={24} strokeWidth={2.5} />
+            <ChevronLeft size={20} strokeWidth={2.5} className="sm:h-6 sm:w-6" />
           </button>
 
           <button
             type="button"
             onClick={handleNext}
             aria-label="Next featured product"
-            className="absolute top-1/2 right-1.5 z-40 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#FFF3D1] bg-gradient-to-br from-[#FAF6EE] via-[#F2D680] to-[#D4AF37] text-[#16261E] ring-4 ring-[#E55A2B]/35 shadow-[0_0_28px_rgba(232,196,104,0.55)] transition duration-300 hover:scale-110 hover:border-white hover:from-[#E55A2B] hover:via-[#E55A2B] hover:to-[#FF7F50] hover:text-white hover:ring-[#FF7F50]/50 sm:right-8 sm:h-14 sm:w-14 lg:right-24"
+            className="absolute top-[46%] right-1 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#FFF3D1] bg-gradient-to-br from-[#FAF6EE] via-[#F2D680] to-[#D4AF37] text-[#16261E] ring-4 ring-[#E55A2B]/35 shadow-[0_0_24px_rgba(232,196,104,0.55)] transition duration-300 hover:scale-110 hover:border-white hover:from-[#E55A2B] hover:via-[#E55A2B] hover:to-[#FF7F50] hover:text-white hover:ring-[#FF7F50]/50 sm:top-1/2 sm:right-8 sm:h-14 sm:w-14 lg:right-24"
           >
-            <ChevronRight size={24} strokeWidth={2.5} />
+            <ChevronRight size={20} strokeWidth={2.5} className="sm:h-6 sm:w-6" />
           </button>
         </div>
 

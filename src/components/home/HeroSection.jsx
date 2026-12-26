@@ -12,6 +12,7 @@ const HERO_SLIDES = [
     title1: 'Precision Optics',
     title2: '& Pure Clarity',
     subtitle: 'Japanese titanium & cured Italian acetate crafted for effortless everyday vision.',
+    imgPosition: 'object-[64%_top] md:object-top',
   },
   {
     src: '/home-images/zwkzsk1cuhkroejq7eev.webp',
@@ -20,6 +21,7 @@ const HERO_SLIDES = [
     title1: 'Sculpted Frames',
     title2: '& Timeless Fit',
     subtitle: 'Custom single-vision, blue-cut, and polarized lenses verified by optometrists.',
+    imgPosition: 'object-[64%_top] md:object-top',
   },
   {
     src: '/home-images/xikdzjjmq10pv8clcqju.webp',
@@ -28,6 +30,7 @@ const HERO_SLIDES = [
     title1: 'Zero-Glare Sun',
     title2: '& Pure Luxury',
     subtitle: 'High-contrast glare protection available in plano and custom prescription power.',
+    imgPosition: 'object-[74%_top] md:object-top',
   },
   {
     src: '/home-images/ldu3ry8uqw4nrchxwjty.webp',
@@ -36,6 +39,7 @@ const HERO_SLIDES = [
     title1: 'Clinical Care',
     title2: '& Digital Comfort',
     subtitle: 'Upload your Rx online or book a complimentary 3D eye exam across India.',
+    imgPosition: 'object-[64%_top] md:object-top',
   },
 ];
 
@@ -70,7 +74,7 @@ export default function HeroSection() {
     >
       {/* True Edge-to-Edge Full-Bleed Hero (No Outer Card Frame) */}
       <div className="relative w-full">
-        <div className="relative aspect-[16/10] w-full overflow-hidden md:aspect-auto md:h-[620px] lg:h-[calc(100vh-112px)] lg:min-h-[640px] lg:max-h-[860px]">
+        <div className="relative aspect-[16/10] min-h-[235px] w-full overflow-hidden md:aspect-auto md:h-[620px] lg:h-[calc(100vh-112px)] lg:min-h-[580px] lg:max-h-[860px]">
           {/* Responsive Watermark: Deep Forest Green on mobile's bright wall, Cream+Coral on desktop's dark scrim */}
           <div
             aria-hidden="true"
@@ -91,7 +95,7 @@ export default function HeroSection() {
               <img
                 src={slide.src}
                 alt={slide.alt}
-                className="h-full w-full object-cover object-center contrast-[1.05] saturate-[1.06]"
+                className={`h-full w-full object-cover ${slide.imgPosition} contrast-[1.05] saturate-[1.06]`}
               />
               {/* Deep Forest Green Scrim on Desktop Left Half Only (Right half 100% sharp) */}
               <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[48%] bg-gradient-to-r from-[#16261E]/95 via-[#16261E]/75 to-transparent md:block" />
