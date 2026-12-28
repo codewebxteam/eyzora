@@ -96,6 +96,12 @@ export const DEFAULT_WEBSITE_CONFIG = {
   featuredAccent: 'Products',
   featuredProductIds: PRODUCTS.filter((p) => p.isFeatured).map((p) => p.id),
 
+  // 05. Contact Lenses Showcase
+  contactLensesEyebrow: 'Hydrogel & Color Optics',
+  contactLensesTitle: 'Contact Lenses',
+  contactLensesAccent: '& Care',
+  contactLensesSubtitle: '6 breathable daily, monthly, toric, colored & lens-care essentials ready for Pan-India dispatch.',
+
   // 05. Model Lookbook
   lookbookEyebrow: 'Style Lookbook',
   lookbookTitle: 'Seen in',

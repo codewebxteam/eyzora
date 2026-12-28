@@ -28,13 +28,14 @@ const WEB_UI_TABS = [
   { id: 'offers', num: '02', label: 'Offers Section', anchor: '#offers' },
   { id: 'categories', num: '03', label: 'Categories', anchor: '#categories' },
   { id: 'featured', num: '04', label: 'Featured Frames', anchor: '#featured-products' },
-  { id: 'lookbook', num: '05', label: 'Model Lookbook', anchor: '#lookbook' },
+  { id: 'contactlenses', num: '05', label: 'Contact Lenses', anchor: '#contact-lenses' },
   { id: 'lens', num: '06', label: 'Lens Tech Lab', anchor: '#lens-technology' },
-  { id: 'fitguide', num: '07', label: 'Fit Guide', anchor: '#face-shape-guide' },
+  { id: 'lookbook', num: '07', label: 'Model Lookbook', anchor: '#lookbook' },
   { id: 'eyeexam', num: '08', label: 'Eye Exam Studio', anchor: '#eye-exam' },
-  { id: 'reviews', num: '09', label: 'Patient Stories', anchor: '#testimonials' },
+  { id: 'fitguide', num: '09', label: 'Fit Guide', anchor: '#face-shape-guide' },
   { id: 'whyeyzora', num: '10', label: 'Why Eyzora', anchor: '#why-eyzora' },
-  { id: 'newsletter', num: '11', label: 'Newsletter Club', anchor: '#newsletter' },
+  { id: 'reviews', num: '11', label: 'Patient Stories', anchor: '#testimonials' },
+  { id: 'newsletter', num: '12', label: 'Newsletter Club', anchor: '#newsletter' },
 ];
 
 const inputClass =
@@ -270,6 +271,12 @@ export default function WebsiteContentManager() {
         featuredTitle: DEFAULT_WEBSITE_CONFIG.featuredTitle,
         featuredAccent: DEFAULT_WEBSITE_CONFIG.featuredAccent,
         featuredProductIds: DEFAULT_WEBSITE_CONFIG.featuredProductIds,
+      },
+      contactlenses: {
+        contactLensesEyebrow: DEFAULT_WEBSITE_CONFIG.contactLensesEyebrow,
+        contactLensesTitle: DEFAULT_WEBSITE_CONFIG.contactLensesTitle,
+        contactLensesAccent: DEFAULT_WEBSITE_CONFIG.contactLensesAccent,
+        contactLensesSubtitle: DEFAULT_WEBSITE_CONFIG.contactLensesSubtitle,
       },
       lookbook: {
         lookbookEyebrow: DEFAULT_WEBSITE_CONFIG.lookbookEyebrow,
@@ -728,7 +735,51 @@ export default function WebsiteContentManager() {
           </div>
         )}
 
-        {/* PAGE 05: MODEL LOOKBOOK */}
+        {/* PAGE 05: CONTACT LENSES */}
+        {currentTab.id === 'contactlenses' && (
+          <div className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div>
+                <label className="font-semibold text-[#F3EADB]">Eyebrow</label>
+                <input
+                  type="text"
+                  value={config.contactLensesEyebrow || ''}
+                  onChange={(e) => updateField('contactLensesEyebrow', e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="font-semibold text-[#F3EADB]">Main Title</label>
+                <input
+                  type="text"
+                  value={config.contactLensesTitle || ''}
+                  onChange={(e) => updateField('contactLensesTitle', e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="font-semibold text-[#F3EADB]">Italic Accent</label>
+                <input
+                  type="text"
+                  value={config.contactLensesAccent || ''}
+                  onChange={(e) => updateField('contactLensesAccent', e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+            </div>
+            <div>
+              <label className="font-semibold text-[#F3EADB]">Subtitle</label>
+              <input
+                type="text"
+                value={config.contactLensesSubtitle || ''}
+                onChange={(e) => updateField('contactLensesSubtitle', e.target.value)}
+                className={inputClass}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* PAGE 05/07: MODEL LOOKBOOK */}
         {currentTab.id === 'lookbook' && (
           <div className="space-y-5">
             <div className="grid gap-4 sm:grid-cols-3">

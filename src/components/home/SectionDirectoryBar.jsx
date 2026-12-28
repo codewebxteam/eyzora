@@ -9,13 +9,14 @@ export const HOME_SECTIONS = [
   { id: 'offers', num: '02', label: 'Offers' },
   { id: 'categories', num: '03', label: 'Categories' },
   { id: 'featured-products', num: '04', label: 'Featured' },
-  { id: 'lookbook', num: '05', label: 'Lookbook' },
+  { id: 'contact-lenses', num: '05', label: 'Contact Lenses' },
   { id: 'lens-technology', num: '06', label: 'Lens Lab' },
-  { id: 'face-shape-guide', num: '07', label: 'Fit Guide' },
+  { id: 'lookbook', num: '07', label: 'Lookbook' },
   { id: 'eye-exam', num: '08', label: 'Eye Exam' },
-  { id: 'testimonials', num: '09', label: 'Reviews' },
+  { id: 'face-shape-guide', num: '09', label: 'Fit Guide' },
   { id: 'why-eyzora', num: '10', label: 'Why Eyzora' },
-  { id: 'newsletter', num: '11', label: 'Club Offer' },
+  { id: 'testimonials', num: '11', label: 'Reviews' },
+  { id: 'newsletter', num: '12', label: 'Club Offer' },
 ];
 
 export default function SectionDirectoryBar() {

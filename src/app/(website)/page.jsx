@@ -4,6 +4,7 @@ import SectionDirectoryBar from '../../components/home/SectionDirectoryBar';
 import ProductsShowcaseSection from '../../components/home/ProductsShowcaseSection';
 import CategoryShowcase from '../../components/home/CategoryShowcase';
 import FeaturedFrames from '../../components/home/FeaturedFrames';
+import ContactLensesSection from '../../components/home/ContactLensesSection';
 import OffersDiscountsSection from '../../components/home/OffersDiscountsSection';
 import LensTechnologySection from '../../components/home/LensTechnologySection';
 import FaceShapeGuide from '../../components/home/FaceShapeGuide';
@@ -20,33 +21,35 @@ export const metadata = {
 export default function HomePage() {
   return (
     <>
-      {/* 1. Hero Banner */}
+      {/* 0. Hero Banner */}
       <HeroSection />
-      {/* 2. Brand Promises Marquee */}
+      {/* Marquee */}
       <BrandPromiseStrip />
       {/* Sticky Quick-Jump Section Index Bar */}
       <SectionDirectoryBar />
-      {/* 3. Signature Products Showcase */}
+      {/* 1. Signature Products Showcase */}
       <ProductsShowcaseSection />
-      {/* 4. Offers & Discounts */}
+      {/* 2. Offers & Discounts */}
       <OffersDiscountsSection />
-      {/* 5. Shop by Category */}
+      {/* 3. Shop by Category */}
       <CategoryShowcase />
-      {/* 6. Featured Products */}
+      {/* 4. Featured Products */}
       <FeaturedFrames />
+      {/* 5. Contact Lenses Showcase */}
+      <ContactLensesSection />
+      {/* 6. Ophthalmic Engineering / Lens Technology */}
+      <LensTechnologySection />
       {/* 7. Model Lookbook */}
       <ModelLookbookSection />
-      {/* 8. Ophthalmic Engineering / Lens Technology */}
-      <LensTechnologySection />
+      {/* 8. Eye Exam Studio */}
+      <TestYourEyeSection />
       {/* 9. Ergonomic Fit / Face Shape Guide */}
       <FaceShapeGuide />
-      {/* 10. Eye Exam Studio */}
-      <TestYourEyeSection />
+      {/* 10. Why Eyzora */}
+      <WhyEyzoraSection />
       {/* 11. Customer Testimonials */}
       <CustomerTestimonials />
-      {/* 12. Why Eyzora */}
-      <WhyEyzoraSection />
-      {/* 13. Newsletter Club */}
+      {/* 12. Newsletter Club */}
       <NewsletterSection />
     </>
   );

@@ -26,7 +26,7 @@ export default function NewsletterSection() {
       aria-label="Newsletter Subscription"
       className="mx-auto max-w-7xl scroll-mt-28 px-4 py-14 sm:scroll-mt-36 sm:px-6 sm:py-20 lg:px-8"
     >
-      <SectionRefTag num="11" label="Private Atelier Club" sectionId="newsletter" />
+      <SectionRefTag num="12" label="Private Atelier Club" sectionId="newsletter" />
       {/* Double-Framed Gold Invitation Card */}
       <div className="relative overflow-hidden rounded-3xl border border-[#D4AF37]/50 bg-gradient-to-br from-[#233D30] via-[#1C3026] to-[#16261E] p-3 shadow-2xl">
         <div className="rounded-[20px] border border-[#D4AF37]/25 p-6 text-center md:p-10 md:text-left">

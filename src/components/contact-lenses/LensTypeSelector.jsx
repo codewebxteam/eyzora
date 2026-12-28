@@ -27,8 +27,14 @@ export default function LensTypeSelector({ products, selectedId, onSelect }) {
                 <StarRating rating={item.rating} size={12} />
               </div>
 
-              <div className="my-4 flex h-32 items-center justify-center rounded-2xl bg-[#F3EADB] p-3">
-                <EyewearVisual shape="contact" className="h-full max-w-[180px]" showShadow={false} />
+              <div className="my-4 flex h-32 items-center justify-center overflow-hidden rounded-2xl bg-[#F3EADB]">
+                {item.image ? (
+                  <img src={item.image} alt={item.name} className="h-full w-full object-cover object-center" />
+                ) : (
+                  <div className="p-3">
+                    <EyewearVisual shape="contact" className="h-full max-w-[180px]" showShadow={false} />
+                  </div>
+                )}
               </div>
 
               <h3 className="text-base font-bold text-[#F3EADB]">{item.name}</h3>

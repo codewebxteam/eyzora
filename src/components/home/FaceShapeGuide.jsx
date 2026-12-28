@@ -5,8 +5,26 @@ import Link from 'next/link';
 import { Sparkles, ArrowRight } from 'lucide-react';
 import { FACE_SHAPES } from '../../data/categories';
 import { useStore } from '../../context/StoreContext';
-import EyewearVisual from '../common/EyewearVisual';
 import SectionRefTag from './SectionRefTag';
+
+const FIT_MATCH_IMAGES = {
+  round: {
+    src: '/products/fl-reading.jpg',
+    alt: 'Structured Angular Rectangle Frame for Round Face',
+  },
+  square: {
+    src: '/products/dj-classic-sun.webp',
+    alt: 'Curved Thin-Wire Aviator Frame for Square Face',
+  },
+  oval: {
+    src: '/products/dj-black-sun.webp',
+    alt: 'Bold Browline Acetate Frame for Oval Face',
+  },
+  heart: {
+    src: '/products/fl-everyday.jpg',
+    alt: 'Delicate Rimless Titanium Frame for Heart Face',
+  },
+};
 
 function FaceGeometryIcon({ id, active }) {
   const stroke = active ? '#E8C468' : '#2D493B';
@@ -53,6 +71,7 @@ export default function FaceShapeGuide() {
   const current = FACE_SHAPES.find((f) => f.id === selectedId) || FACE_SHAPES[0];
   const recommendedShape = current.recommendedShapes[0] || 'Square';
   const fitBg = websiteConfig?.fitBgImage || '/home-images/glass-img/glass-bg.png';
+  const matchPhoto = FIT_MATCH_IMAGES[current.id] || FIT_MATCH_IMAGES.round;
 
   return (
     <section
@@ -79,7 +98,7 @@ export default function FaceShapeGuide() {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionRefTag num="07" label="Ergonomic Fit Guide" sectionId="face-shape-guide" theme="light" />
+        <SectionRefTag num="09" label="Ergonomic Fit Guide" sectionId="face-shape-guide" theme="light" />
         {/* Frosted Cream Header Pill Card for Razor-Sharp Readability */}
         <div className="mx-auto max-w-2xl rounded-3xl border border-[#D4AF37]/60 bg-[#FAF6EE]/92 px-6 py-5 text-center shadow-xl backdrop-blur-md sm:px-8 sm:py-6">
           <div className="inline-flex items-center gap-2">
@@ -171,21 +190,15 @@ export default function FaceShapeGuide() {
             </Link>
           </div>
 
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-[#D4AF37]/45 bg-[#FAF6EE] p-5 lg:col-span-5">
-            <EyewearVisual
-              shape={
-                recommendedShape === 'Geometric' ||
-                recommendedShape === 'Cat-Eye' ||
-                recommendedShape === 'Aviator' ||
-                recommendedShape === 'Round'
-                  ? recommendedShape
-                  : 'Square'
-              }
-              frameColor="#2D493B"
-              lensTint="rgba(45, 73, 59, 0.16)"
-              className="h-28 w-full max-w-[220px]"
-            />
-            <span className="mt-1 font-luxury text-[10px] font-bold tracking-widest text-[#2D493B] uppercase">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-[#D4AF37]/45 bg-white p-3 shadow-inner lg:col-span-5">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-white">
+              <img
+                src={matchPhoto.src}
+                alt={matchPhoto.alt}
+                className="h-full w-full object-cover object-center transition-all duration-300"
+              />
+            </div>
+            <span className="mt-2.5 font-luxury text-[10px] font-bold tracking-widest text-[#2D493B] uppercase">
               Best Match: {recommendedShape} Silhouette
             </span>
           </div>

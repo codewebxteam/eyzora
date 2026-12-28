@@ -242,39 +242,12 @@ export default function CategoryShowcase() {
                   </span>
                 )}
 
-                <div className="flex flex-1 items-center justify-center py-2">
-                  <svg
-                    viewBox="0 0 260 155"
-                    fill="none"
-                    aria-hidden="true"
-                    className="w-full max-w-[215px] transition-transform duration-300 group-hover:scale-105"
-                  >
-                    {/* Cream & Gold Studio Plinth */}
-                    <ellipse cx="130" cy="126" rx="92" ry="18" fill="#0D1712" fillOpacity="0.6" />
-                    <ellipse cx="130" cy="120" rx="88" ry="16" fill="#E8D8BE" />
-                    <ellipse cx="130" cy="109" rx="68" ry="12" fill="#F3EADB" stroke="#D4AF37" strokeWidth="1.5" />
-                    <ellipse cx="130" cy="104" rx="64" ry="10" fill="#FAF6EE" />
-                    {/* Men's Matte Titanium / Gold Accent Frame */}
-                    <path
-                      d="M44 52 C44 42, 54 38, 86 38 C114 38, 122 44, 122 60 C122 86, 108 100, 82 100 C56 100, 44 82, 44 52 Z"
-                      fill="#F3EADB"
-                      fillOpacity="0.16"
-                      stroke="#E8C468"
-                      strokeWidth="6.5"
-                    />
-                    <path
-                      d="M138 60 C138 44, 146 38, 174 38 C206 38, 216 42, 216 52 C216 82, 204 100, 178 100 C152 100, 138 86, 138 60 Z"
-                      fill="#F3EADB"
-                      fillOpacity="0.16"
-                      stroke="#E8C468"
-                      strokeWidth="6.5"
-                    />
-                    <path d="M120 50 Q130 44 140 50" stroke="#E8C468" strokeWidth="6.5" strokeLinecap="round" />
-                    <path d="M40 48 L66 78" stroke="#D4AF37" strokeWidth="5.5" strokeLinecap="round" />
-                    <path d="M220 48 L194 78" stroke="#D4AF37" strokeWidth="5.5" strokeLinecap="round" />
-                    <circle cx="52" cy="45" r="2.8" fill="#FF7F50" />
-                    <circle cx="208" cy="45" r="2.8" fill="#FF7F50" />
-                  </svg>
+                <div className="my-3 overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-white shadow-inner">
+                  <img
+                    src="/products/fl-eyewear.jpg"
+                    alt="Men's Wide-Bridge Titanium Frames"
+                    className="aspect-[16/10] w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                  />
                 </div>
 
                 <div className="flex items-end justify-between">
@@ -291,12 +264,12 @@ export default function CategoryShowcase() {
               {/* Computer / Blue-Cut Glasses — Warm Cream Card */}
               <Link
                 href={withAudience('/shop?category=blue-light')}
-                className={`group relative flex min-h-[104px] origin-center items-center justify-between overflow-hidden rounded-2xl border bg-gradient-to-br from-[#FFFFFF] via-[#FAF6EE] to-[#EDE0C8] p-4 transition-all duration-300 ease-out ${getCardMotionClass(
+                className={`group relative flex min-h-[104px] origin-center items-center justify-between gap-3 overflow-hidden rounded-2xl border bg-gradient-to-br from-[#FFFFFF] via-[#FAF6EE] to-[#EDE0C8] p-3.5 transition-all duration-300 ease-out ${getCardMotionClass(
                   'bluecut',
                   'border-[#D4AF37]/50'
                 )}`}
               >
-                <div className="relative z-10 pr-2">
+                <div className="relative z-10 pr-1">
                   <h3 className="leading-tight text-[#16261E]">
                     <span className="block font-serif text-lg font-semibold italic text-[#2D493B] sm:text-xl">
                       Computer
@@ -305,29 +278,13 @@ export default function CategoryShowcase() {
                   </h3>
                 </div>
 
-                <svg
-                  viewBox="0 0 180 110"
-                  fill="none"
-                  aria-hidden="true"
-                  className="-mr-4 -mb-4 h-24 w-36 shrink-0 transition-transform duration-300 group-hover:scale-105"
-                >
-                  <g transform="rotate(-14 120 40)" opacity="0.55">
-                    <rect x="65" y="0" width="118" height="72" rx="8" fill="#D5C6AB" />
-                    <rect x="74" y="10" width="18" height="12" rx="2" fill="#FAF6EE" />
-                    <rect x="96" y="10" width="18" height="12" rx="2" fill="#FAF6EE" />
-                    <rect x="118" y="10" width="18" height="12" rx="2" fill="#FAF6EE" />
-                    <rect x="140" y="10" width="18" height="12" rx="2" fill="#FAF6EE" />
-                    <rect x="74" y="26" width="22" height="12" rx="2" fill="#FAF6EE" />
-                    <rect x="100" y="26" width="22" height="12" rx="2" fill="#FAF6EE" />
-                    <rect x="126" y="26" width="22" height="12" rx="2" fill="#FAF6EE" />
-                    <rect x="82" y="42" width="54" height="12" rx="2" fill="#FAF6EE" />
-                  </g>
-                  <g transform="rotate(8 95 66)">
-                    <rect x="26" y="44" width="48" height="34" rx="10" fill="#2D493B" fillOpacity="0.16" stroke="#16261E" strokeWidth="5.5" />
-                    <rect x="86" y="44" width="48" height="34" rx="10" fill="#2D493B" fillOpacity="0.16" stroke="#16261E" strokeWidth="5.5" />
-                    <path d="M74 56 Q80 51 86 56" stroke="#D4AF37" strokeWidth="5" strokeLinecap="round" />
-                  </g>
-                </svg>
+                <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-[#D4AF37]/40 bg-white shadow-xs">
+                  <img
+                    src="/products/fl-macbook.jpg"
+                    alt="Computer Blue-Cut Eyewear"
+                    className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
               </Link>
             </div>
 
@@ -336,12 +293,12 @@ export default function CategoryShowcase() {
               {/* WOMEN Card — Warm Cream & Royal Gold Card */}
               <Link
                 href="/shop?gender=women"
-                className={`group relative flex min-h-[104px] flex-1 origin-center items-center justify-between overflow-hidden rounded-2xl border bg-gradient-to-r from-[#FFFDF9] via-[#F7EFE0] to-[#EAD7B6] p-4 transition-all duration-300 ease-out ${getCardMotionClass(
+                className={`group relative flex min-h-[104px] flex-1 origin-center items-center justify-between gap-3 overflow-hidden rounded-2xl border bg-gradient-to-r from-[#FFFDF9] via-[#F7EFE0] to-[#EAD7B6] p-3.5 transition-all duration-300 ease-out ${getCardMotionClass(
                   'women',
                   'border-[#D4AF37]/55'
                 )}`}
               >
-                <div className="relative z-10 pr-2">
+                <div className="relative z-10 pr-1">
                   {audience === 'women' && (
                     <span className="mb-1 inline-flex items-center gap-1 rounded-full bg-[#E55A2B] px-2 py-0.5 text-[10px] font-bold text-white shadow-sm">
                       Explore Women <ArrowUpRight size={10} />
@@ -355,45 +312,24 @@ export default function CategoryShowcase() {
                   </h3>
                 </div>
 
-                <svg
-                  viewBox="0 0 155 100"
-                  fill="none"
-                  aria-hidden="true"
-                  className="-mr-2 h-24 w-32 shrink-0 transition-transform duration-300 group-hover:scale-105"
-                >
-                  <defs>
-                    <linearGradient id="womenRoseCoralTint" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#FF7F50" stopOpacity="0.38" />
-                      <stop offset="100%" stopColor="#D4AF37" stopOpacity="0.28" />
-                    </linearGradient>
-                  </defs>
-                  <g transform="rotate(12 85 52)">
-                    <path
-                      d="M24 38 C32 28, 72 28, 74 48 C74 68, 56 76, 40 72 C24 68, 20 48, 24 38 Z"
-                      fill="url(#womenRoseCoralTint)"
-                      stroke="#B8862D"
-                      strokeWidth="4.5"
-                    />
-                    <path
-                      d="M88 48 C90 28, 130 28, 138 38 C142 48, 138 68, 122 72 C106 76, 88 68, 88 48 Z"
-                      fill="url(#womenRoseCoralTint)"
-                      stroke="#B8862D"
-                      strokeWidth="4.5"
-                    />
-                    <path d="M74 44 Q81 36 88 44" stroke="#B8862D" strokeWidth="4" strokeLinecap="round" />
-                  </g>
-                </svg>
+                <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-[#D4AF37]/45 bg-white shadow-xs">
+                  <img
+                    src="/products/wiki-tortoise.jpg"
+                    alt="Women's Tortoise & Gold Eyewear"
+                    className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
               </Link>
 
-              {/* KIDS Card — Deep Forest Green + Burnt Coral Frame */}
+              {/* KIDS Card — Deep Forest Green + Real Round Frame */}
               <Link
                 href="/shop?gender=kids"
-                className={`group relative flex min-h-[104px] flex-1 origin-center items-center justify-between overflow-hidden rounded-2xl border bg-gradient-to-r from-[#233D30] via-[#1B2F25] to-[#16261E] p-4 transition-all duration-300 ease-out ${getCardMotionClass(
+                className={`group relative flex min-h-[104px] flex-1 origin-center items-center justify-between gap-3 overflow-hidden rounded-2xl border bg-gradient-to-r from-[#233D30] via-[#1B2F25] to-[#16261E] p-3.5 transition-all duration-300 ease-out ${getCardMotionClass(
                   'kids',
                   'border-[#D4AF37]/50'
                 )}`}
               >
-                <div className="relative z-10 pr-2">
+                <div className="relative z-10 pr-1">
                   {audience === 'kids' && (
                     <span className="mb-1 inline-flex items-center gap-1 rounded-full bg-[#E55A2B] px-2 py-0.5 text-[10px] font-bold text-white shadow-sm">
                       Explore Kids <ArrowUpRight size={10} />
@@ -407,30 +343,24 @@ export default function CategoryShowcase() {
                   </h3>
                 </div>
 
-                <svg
-                  viewBox="0 0 155 105"
-                  fill="none"
-                  aria-hidden="true"
-                  className="-mr-3 -mb-2 h-24 w-32 shrink-0 transition-transform duration-300 group-hover:scale-105"
-                >
-                  <g transform="rotate(10 85 52)">
-                    <circle cx="52" cy="52" r="21" fill="#F3EADB" fillOpacity="0.18" stroke="#FF7F50" strokeWidth="5.5" />
-                    <circle cx="106" cy="52" r="21" fill="#F3EADB" fillOpacity="0.18" stroke="#FF7F50" strokeWidth="5.5" />
-                    <path d="M73 48 Q79 42 85 48" stroke="#E8C468" strokeWidth="4.5" strokeLinecap="round" />
-                    <path d="M31 46 L14 34" stroke="#E8C468" strokeWidth="4.5" strokeLinecap="round" />
-                  </g>
-                </svg>
+                <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-[#D4AF37]/45 bg-white shadow-xs">
+                  <img
+                    src="/products/pd-round.jpg"
+                    alt="Kids Colorful Flexible Round Frames"
+                    className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
               </Link>
 
-              {/* Contact Lenses — Cream & Emerald Hydrogel Theme */}
+              {/* Contact Lenses — Cream & Hydrogel Real Photo */}
               <Link
                 href="/shop?category=contact-lenses"
-                className={`group relative flex min-h-[104px] flex-1 origin-center items-center justify-between overflow-hidden rounded-2xl border bg-gradient-to-r from-[#FFFFFF] via-[#FAF6EE] to-[#ECE0CA] p-4 transition-all duration-300 ease-out ${getCardMotionClass(
+                className={`group relative flex min-h-[104px] flex-1 origin-center items-center justify-between gap-3 overflow-hidden rounded-2xl border bg-gradient-to-r from-[#FFFFFF] via-[#FAF6EE] to-[#ECE0CA] p-3.5 transition-all duration-300 ease-out ${getCardMotionClass(
                   'contacts',
                   'border-[#D4AF37]/50'
                 )}`}
               >
-                <div className="relative z-10 pr-2">
+                <div className="relative z-10 pr-1">
                   <h3 className="leading-tight text-[#16261E]">
                     <span className="block font-serif text-lg font-semibold italic text-[#2D493B] sm:text-xl">
                       Contact
@@ -439,33 +369,13 @@ export default function CategoryShowcase() {
                   </h3>
                 </div>
 
-                <svg
-                  viewBox="0 0 150 105"
-                  fill="none"
-                  aria-hidden="true"
-                  className="-mr-3 -mb-3 h-24 w-32 shrink-0 transition-transform duration-300 group-hover:scale-105"
-                >
-                  <defs>
-                    <radialGradient id="eyzoraHydrogelLens" cx="45%" cy="35%" r="65%">
-                      <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
-                      <stop offset="55%" stopColor="#9CD1BE" stopOpacity="0.6" />
-                      <stop offset="100%" stopColor="#2D493B" stopOpacity="0.72" />
-                    </radialGradient>
-                    <linearGradient id="eyzoraGoldPedestalFinger" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#D4AF37" stopOpacity="0.55" />
-                      <stop offset="100%" stopColor="#9A6B16" stopOpacity="0.75" />
-                    </linearGradient>
-                  </defs>
-                  <path d="M46 105 C56 76, 98 64, 134 84 L145 105 Z" fill="url(#eyzoraGoldPedestalFinger)" />
-                  <ellipse cx="90" cy="64" rx="40" ry="18" fill="#2D493B" fillOpacity="0.16" />
-                  <path
-                    d="M48 54 C48 24, 132 24, 132 54 C132 72, 48 72, 48 54 Z"
-                    fill="url(#eyzoraHydrogelLens)"
-                    stroke="#2D493B"
-                    strokeWidth="2"
+                <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-[#D4AF37]/45 bg-white shadow-xs">
+                  <img
+                    src="/products/contact-lens.jpg"
+                    alt="Hydrogel Contact Lenses"
+                    className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                   />
-                  <ellipse cx="90" cy="56" rx="39" ry="14" fill="none" stroke="#FFFFFF" strokeOpacity="0.75" strokeWidth="1.5" />
-                </svg>
+                </div>
               </Link>
             </div>
           </div>
