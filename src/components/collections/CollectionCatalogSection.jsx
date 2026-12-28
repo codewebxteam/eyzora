@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { PRODUCTS } from '../../data/products';
+import { useStore } from '../../context/StoreContext';
 import { filterAndSortProducts } from '../../utils/filterProducts';
 import SortToolbar from '../shop/SortToolbar';
 import ProductGrid from '../shop/ProductGrid';
@@ -12,6 +12,7 @@ export default function CollectionCatalogSection({
   showGenderFilter = true,
   showShapeFilter = true,
 }) {
+  const { catalogProducts } = useStore();
   const [shape, setShape] = useState('all');
   const [gender, setGender] = useState(lockedGender);
   const [frameType, setFrameType] = useState('all');
@@ -23,7 +24,7 @@ export default function CollectionCatalogSection({
 
   const filtered = useMemo(
     () =>
-      filterAndSortProducts(PRODUCTS, {
+      filterAndSortProducts(catalogProducts, {
         category: lockedCategory,
         gender: lockedGender !== 'all' ? lockedGender : gender,
         shape,
@@ -36,7 +37,7 @@ export default function CollectionCatalogSection({
         search: '',
         sort,
       }),
-    [lockedCategory, lockedGender, gender, shape, frameType, sort]
+    [catalogProducts, lockedCategory, lockedGender, gender, shape, frameType, sort]
   );
 
   const handleReset = () => {

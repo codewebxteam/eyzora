@@ -6,6 +6,7 @@ import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signInWithPopup,
+  sendPasswordResetEmail,
   updateProfile,
   signOut,
 } from 'firebase/auth';
@@ -215,6 +216,17 @@ export function AuthProvider({ children, initialUser = null }) {
     }
   }, [establishServerSession]);
 
+  const resetPassword = useCallback(async (email) => {
+    if (!auth) throw new Error('Firebase is not configured. Add your keys to .env.local');
+    const trimmed = (email || '').trim();
+    if (!trimmed) throw new Error('Please enter your email address first.');
+    try {
+      await sendPasswordResetEmail(auth, trimmed);
+    } catch (err) {
+      throw new Error(friendlyAuthError(err));
+    }
+  }, []);
+
   const logout = useCallback(async () => {
     await fetch('/api/auth/session', { method: 'DELETE' }).catch(() => {});
     if (auth) {
@@ -235,6 +247,7 @@ export function AuthProvider({ children, initialUser = null }) {
     signInWithEmail,
     signUpWithEmail,
     signInWithGoogle,
+    resetPassword,
     logout,
   };
 

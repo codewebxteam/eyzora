@@ -1,3 +1,16 @@
+export const EYE_EXAM_CLINICS = [
+  {
+    id: 'clinic-rudrapur-deoria',
+    city: 'Rudrapur, Deoria, Uttar Pradesh',
+    name: 'Eyzora Optical & Eye Exam Studio — Rudrapur',
+    address: 'Rudrapur, District Deoria, Uttar Pradesh 274204',
+    phone: '+91 22 4890 2210',
+    hours: 'Mon–Sun: 10:00 AM – 8:00 PM',
+    services: ['12-Step 3D Eye Exam', 'Digital Refraction (0.01D)', 'Bespoke Frame Fitting', 'Rx Verification'],
+    leadOptometrist: 'Certified Clinical Optometry Team',
+  },
+];
+
 export const OPTICAL_STORES = [
   {
     id: 'studio-bandra',
@@ -27,33 +40,6 @@ export const OPTICAL_STORES = [
     phone: '+91 11 4560 9931',
     hours: 'Tue–Sun: 11:00 AM – 8:00 PM',
     services: ['Progressive Lens Mapping', 'Dry Eye Assessment', 'Titanium Hinge Repair', 'Prescription Sun Tinting'],
-    leadOptometrist: 'Dr. Meera Kapoor, B.Optom',
-  },
-];
-
-export const OPTOMETRISTS = [
-  {
-    id: 'dr-ananya',
-    name: 'Dr. Ananya Deshmukh',
-    role: 'Chief Clinical Optometrist',
-    credentials: 'M.Optom, 11+ yrs clinical refraction',
-    specialty: 'Digital eye strain & high-index progressive optics',
-    clinic: 'Mumbai Flagship',
-  },
-  {
-    id: 'dr-vikram',
-    name: 'Dr. Vikramaditya Nair',
-    role: 'Contact Lens & Cornea Specialist',
-    credentials: 'Fellow, American Academy of Optometry',
-    specialty: 'Toric, multifocal & dry-eye contact lens fitting',
-    clinic: 'Bengaluru Lounge',
-  },
-  {
-    id: 'dr-meera',
-    name: 'Dr. Meera Kapoor',
-    role: 'Senior Vision Consultant',
-    credentials: 'B.Optom, Retinal Imaging Lead',
-    specialty: 'Preventive retinal screening & bespoke frame ergonomics',
-    clinic: 'New Delhi Atelier',
+    leadOptometrist: 'Certified Clinical Team',
   },
 ];

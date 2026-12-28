@@ -1,79 +1,60 @@
 'use client';
 
-import { createContext, useContext, useState, useCallback, useMemo } from 'react';
+import { createContext, useContext, useState, useCallback, useMemo, useEffect } from 'react';
 import { useLocalStorage } from '../hooks/useLocalStorage';
+import { PRODUCTS } from '../data/products';
 import { ACTIVE_OFFERS } from '../data/categories';
+import { useAuth } from './AuthContext';
+import {
+  generateOrderId,
+  generateTrackingId,
+  saveOrderToStore,
+  fetchRecentUserOrders,
+  cancelOrderInStore,
+} from '../lib/orders';
+import {
+  SYNC_EVENT,
+  DEFAULT_WEBSITE_CONFIG,
+  DEFAULT_DELIVERY_CONFIG,
+  adminFetchProducts,
+  adminFetchCoupons,
+  adminFetchSetting,
+  decrementCatalogStock,
+} from '../lib/adminStore';
 
 const StoreContext = createContext(null);
-
-const DEFAULT_USER = {
-  isLoggedIn: true,
-  name: 'Rohan Malhotra',
-  phone: '+91 98200 44120',
-  email: 'rohan.malhotra@example.com',
-};
 
 const DEFAULT_ADDRESSES = [
   {
     id: 'addr-1',
-    label: 'Home',
-    fullName: 'Rohan Malhotra',
-    phone: '+91 98200 44120',
-    street: '402, Silver Crest Residency, Pali Hill, Bandra West',
-    city: 'Mumbai',
-    pincode: '400050',
+    label: 'Default',
+    fullName: '',
+    phone: '',
+    street: '',
+    city: '',
+    pincode: '',
     isDefault: true,
   },
 ];
 
-const DEFAULT_PRESCRIPTIONS = [
-  {
-    id: 'rx-primary',
-    label: 'My Primary Distance Rx',
-    doctor: 'Dr. Ananya Deshmukh (Eyzora Bandra)',
-    date: '2026-10-12',
-    pd: '63 mm',
-    od: { sph: '-1.75', cyl: '-0.50', axis: '90°' },
-    os: { sph: '-2.00', cyl: '-0.25', axis: '85°' },
-    rxFileName: 'eye-test-report-oct2026.jpg',
-    verificationStatus: 'Verified by Shop Optician',
-  },
-];
-
-const DEFAULT_ORDERS = [
-  {
-    id: 'EYZ-90482',
-    date: '14 Nov 2026',
-    status: 'Delivered',
-    trackingId: 'EYZTRK882104IN',
-    paymentMethod: 'COD (Cash on Delivery)',
-    shippingAddress: '402, Silver Crest Residency, Mumbai - 400050',
-    total: 5290,
-    itemsSummary: 'Aurelia Titanium Round · Blue Cut (OD -1.75 / OS -2.00)',
-    prescriptionSnapshot: 'OD -1.75/-0.50×90° | OS -2.00/-0.25×85° | PD 63 mm',
-  },
-  {
-    id: 'EYZ-91840',
-    date: '23 Dec 2026',
-    status: 'Processing',
-    trackingId: 'EYZTRK991420IN',
-    paymentMethod: 'UPI Instant Pay',
-    shippingAddress: '402, Silver Crest Residency, Mumbai - 400050',
-    total: 3890,
-    itemsSummary: 'Soren Acetate Square · Anti-Glare HD',
-    prescriptionSnapshot: 'Zero Power (Plano)',
-  },
-];
-
 export function StoreProvider({ children }) {
-  const [user, setUser] = useLocalStorage('eyzora_user', DEFAULT_USER);
+  const { user: authUser, isAuthenticated } = useAuth();
+
   const [addresses, setAddresses] = useLocalStorage('eyzora_addresses', DEFAULT_ADDRESSES);
   const [cart, setCart] = useLocalStorage('eyzora_cart', []);
   const [wishlist, setWishlist] = useLocalStorage('eyzora_wishlist', ['eyz-aurelia-round']);
-  const [prescriptions, setPrescriptions] = useLocalStorage('eyzora_rx', DEFAULT_PRESCRIPTIONS);
+  const [prescriptions, setPrescriptions] = useLocalStorage('eyzora_rx', []);
   const [appointments, setAppointments] = useLocalStorage('eyzora_appointments', []);
-  const [orders, setOrders] = useLocalStorage('eyzora_orders', DEFAULT_ORDERS);
   const [appliedCoupon, setAppliedCoupon] = useLocalStorage('eyzora_coupon', null);
+
+  // Live Storefront <-> Admin synced states
+  const [catalogProducts, setCatalogProducts] = useState(PRODUCTS);
+  const [coupons, setCoupons] = useState(() => ACTIVE_OFFERS.map((o) => ({ ...o, active: true })));
+  const [websiteConfig, setWebsiteConfig] = useState(DEFAULT_WEBSITE_CONFIG);
+  const [deliveryConfig, setDeliveryConfig] = useState(DEFAULT_DELIVERY_CONFIG);
+
+  const [orders, setOrders] = useState([]);
+  const [ordersLoading, setOrdersLoading] = useState(false);
 
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -81,36 +62,90 @@ export function StoreProvider({ children }) {
   const [quickViewProduct, setQuickViewProduct] = useState(null);
   const [toast, setToast] = useState(null);
 
-  const showToast = useCallback((message, type = 'success') => {
-    setToast({ id: Date.now(), message, type });
-    setTimeout(() => {
-      setToast((prev) => (prev && Date.now() - prev.id >= 2800 ? null : prev));
-    }, 3000);
+  const syncStorefrontFromAdmin = useCallback(async () => {
+    try {
+      const [liveProds, liveCoupons, liveWebsite, liveDelivery] = await Promise.all([
+        adminFetchProducts(),
+        adminFetchCoupons(),
+        adminFetchSetting('website', DEFAULT_WEBSITE_CONFIG),
+        adminFetchSetting('delivery', DEFAULT_DELIVERY_CONFIG),
+      ]);
+      if (Array.isArray(liveProds) && liveProds.length > 0) setCatalogProducts(liveProds);
+      if (Array.isArray(liveCoupons)) setCoupons(liveCoupons);
+      if (liveWebsite) setWebsiteConfig(liveWebsite);
+      if (liveDelivery) setDeliveryConfig(liveDelivery);
+    } catch {
+      // keep safe defaults on transient failure
+    }
   }, []);
 
-  const loginWithOtp = useCallback(
-    ({ phone, name, email }) => {
-      setUser({
-        isLoggedIn: true,
-        phone,
-        name: name || 'Eyzora Member',
-        email: email || '',
-      });
-      setIsAuthOpen(false);
-      showToast(`Signed in via Mobile OTP (${phone})`);
-    },
-    [setUser, showToast]
-  );
+  useEffect(() => {
+    syncStorefrontFromAdmin();
+    const handleSyncEvent = () => {
+      syncStorefrontFromAdmin();
+    };
+    const handleStorage = (e) => {
+      if (e.key && e.key.startsWith('eyzora_admin_')) {
+        syncStorefrontFromAdmin();
+      }
+    };
+    window.addEventListener(SYNC_EVENT, handleSyncEvent);
+    window.addEventListener('storage', handleStorage);
+    return () => {
+      window.removeEventListener(SYNC_EVENT, handleSyncEvent);
+      window.removeEventListener('storage', handleStorage);
+    };
+  }, [syncStorefrontFromAdmin]);
 
-  const logout = useCallback(() => {
-    setUser({ isLoggedIn: false, name: '', phone: '', email: '' });
-    showToast('Signed out from Eyzora account', 'info');
-  }, [setUser, showToast]);
+  // Load up to the last 5 real orders for the authenticated user ID
+  useEffect(() => {
+    let active = true;
+    if (!authUser?.uid) {
+      setOrders([]);
+      setOrdersLoading(false);
+      return undefined;
+    }
+
+    setOrdersLoading(true);
+    fetchRecentUserOrders(authUser.uid, 5)
+      .then((recent) => {
+        if (active) setOrders(recent);
+      })
+      .finally(() => {
+        if (active) setOrdersLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [authUser?.uid]);
+
+  const dismissToast = useCallback(() => setToast(null), []);
+
+  const showToast = useCallback((message, type = 'success', action = null) => {
+    const id = Date.now();
+    setToast({
+      id,
+      message,
+      type,
+      actionHref: action?.href || '',
+      actionLabel: action?.label || '',
+    });
+    const duration = action ? 4800 : 3000;
+    setTimeout(() => {
+      setToast((prev) => (prev && Date.now() - prev.id >= duration - 200 ? null : prev));
+    }, duration);
+  }, []);
 
   const addAddress = useCallback(
     (addr) => {
       const entry = { ...addr, id: `addr-${Date.now()}` };
-      setAddresses((prev) => (addr.isDefault ? [entry, ...prev.map((a) => ({ ...a, isDefault: false }))] : [...prev, entry]));
+      setAddresses((prev) => {
+        const cleanPrev = prev.filter((a) => a.street);
+        return addr.isDefault
+          ? [entry, ...cleanPrev.map((a) => ({ ...a, isDefault: false }))]
+          : [...cleanPrev, entry];
+      });
       showToast('Delivery address saved');
       return entry;
     },
@@ -138,9 +173,17 @@ export function StoreProvider({ children }) {
         return [...prev, { ...item, lineKey, quantity: item.quantity || 1 }];
       });
       if (openDrawer) setIsCartOpen(true);
-      showToast(`${item.name} added to your optical bag`);
+
+      if (!isAuthenticated) {
+        showToast(`${item.name} added! Login to place order`, 'info', {
+          href: '/login?redirect=/cart',
+          label: 'Login',
+        });
+      } else {
+        showToast(`${item.name} added to your optical bag`);
+      }
     },
-    [setCart, showToast]
+    [setCart, isAuthenticated, showToast]
   );
 
   const updateCartQuantity = useCallback(
@@ -166,15 +209,20 @@ export function StoreProvider({ children }) {
     setAppliedCoupon(null);
   }, [setCart, setAppliedCoupon]);
 
+  const activeCoupons = useMemo(
+    () => coupons.filter((c) => c.active !== false),
+    [coupons]
+  );
+
   const applyCouponCode = useCallback(
     (rawCode, subtotal) => {
       const code = rawCode.trim().toUpperCase();
-      const offer = ACTIVE_OFFERS.find((o) => o.code === code);
+      const offer = activeCoupons.find((o) => o.code === code);
       if (!offer) {
-        showToast('Invalid coupon code. Try EYZORA20 or FIRST500.', 'info');
+        showToast('Invalid or inactive coupon code.', 'info');
         return false;
       }
-      if (subtotal < offer.minOrder) {
+      if (subtotal < Number(offer.minOrder || 0)) {
         showToast(`Minimum order of ₹${offer.minOrder} required for ${code}.`, 'info');
         return false;
       }
@@ -182,7 +230,7 @@ export function StoreProvider({ children }) {
       showToast(`Coupon ${offer.code} applied!`);
       return true;
     },
-    [setAppliedCoupon, showToast]
+    [activeCoupons, setAppliedCoupon, showToast]
   );
 
   const removeCoupon = useCallback(() => {
@@ -230,48 +278,89 @@ export function StoreProvider({ children }) {
   );
 
   const placeOrder = useCallback(
-    (orderPayload) => {
+    async (orderPayload) => {
+      if (!authUser?.uid) {
+        throw new Error('Please login first to place your order.');
+      }
+
+      const orderId = generateOrderId();
+      const trackingId = generateTrackingId();
+      const nowMs = Date.now();
+
       const order = {
-        id: `EYZ-${Math.floor(10000 + Math.random() * 90000)}`,
-        trackingId: `EYZTRK${Math.floor(100000 + Math.random() * 899999)}IN`,
-        date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+        id: orderId,
+        orderId,
+        userId: authUser.uid,
+        userEmail: authUser.email || '',
+        userName: authUser.name || orderPayload.customerName || 'Eyzora Member',
+        trackingId,
+        date: new Date(nowMs).toLocaleDateString('en-IN', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+        }),
+        createdAtMs: nowMs,
         status: 'Placed',
         ...orderPayload,
       };
-      setOrders((prev) => [order, ...prev]);
+
+      await saveOrderToStore(order);
+      if (Array.isArray(orderPayload.items) && orderPayload.items.length > 0) {
+        const updatedCatalog = await decrementCatalogStock(orderPayload.items);
+        if (updatedCatalog.length > 0) setCatalogProducts(updatedCatalog);
+      }
+      setOrders((prev) => [order, ...prev].slice(0, 5));
       clearCart();
-      showToast(`Order ${order.id} placed! SMS/WhatsApp alert queued.`);
+      showToast(`Order ${order.id} placed! Track ID: ${order.trackingId}`);
       return order;
     },
-    [setOrders, clearCart, showToast]
+    [authUser, clearCart, showToast]
   );
 
   const cancelOrder = useCallback(
-    (orderId) => {
+    async (orderId) => {
+      if (!authUser?.uid) return;
+      await cancelOrderInStore(orderId, authUser.uid);
       setOrders((prev) =>
         prev.map((o) => (o.id === orderId && o.status !== 'Delivered' ? { ...o, status: 'Cancelled' } : o))
       );
       showToast(`Order ${orderId} cancelled`, 'info');
     },
-    [setOrders, showToast]
+    [authUser?.uid, showToast]
   );
 
   const cartCount = useMemo(() => cart.reduce((sum, item) => sum + item.quantity, 0), [cart]);
   const cartSubtotal = useMemo(() => cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0), [cart]);
 
+  const calculateShipping = useCallback(
+    (subtotal) => {
+      if (subtotal <= 0) return 0;
+      const threshold = Number(deliveryConfig?.freeShippingThreshold ?? 2500);
+      const fee = Number(deliveryConfig?.standardShippingFee ?? 99);
+      return subtotal >= threshold ? 0 : fee;
+    },
+    [deliveryConfig]
+  );
+
   const couponDiscount = useMemo(() => {
-    if (!appliedCoupon || cartSubtotal < appliedCoupon.minOrder) return 0;
+    if (!appliedCoupon || cartSubtotal < Number(appliedCoupon.minOrder || 0)) return 0;
     if (appliedCoupon.type === 'percent') {
-      return Math.round((cartSubtotal * appliedCoupon.value) / 100);
+      return Math.round((cartSubtotal * Number(appliedCoupon.value || 0)) / 100);
     }
-    return appliedCoupon.value;
+    return Number(appliedCoupon.value || 0);
   }, [appliedCoupon, cartSubtotal]);
 
+  const validAddresses = useMemo(() => addresses.filter((a) => a.street), [addresses]);
+
   const value = {
-    user,
-    loginWithOtp,
-    logout,
-    addresses,
+    user: authUser,
+    catalogProducts,
+    coupons: activeCoupons,
+    websiteConfig,
+    deliveryConfig,
+    calculateShipping,
+    refreshStorefrontSync: syncStorefrontFromAdmin,
+    addresses: validAddresses,
     addAddress,
     removeAddress,
     cart,
@@ -285,6 +374,7 @@ export function StoreProvider({ children }) {
     prescriptions,
     appointments,
     orders,
+    ordersLoading,
     isCartOpen,
     setIsCartOpen,
     isSearchOpen,
@@ -295,6 +385,7 @@ export function StoreProvider({ children }) {
     setQuickViewProduct,
     toast,
     showToast,
+    dismissToast,
     addToCart,
     updateCartQuantity,
     removeFromCart,

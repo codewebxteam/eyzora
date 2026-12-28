@@ -1,11 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { User, CalendarCheck, LogOut, LogIn, Shield } from 'lucide-react';
+import { User, CalendarCheck, LogOut, LogIn } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
 export default function ProfileOverview({ ordersCount, rxCount, appointments }) {
-  const { user, isAdmin, logout } = useAuth();
+  const { user, logout } = useAuth();
 
   return (
     <div className="rounded-3xl border border-[#D4AF37]/40 bg-gradient-to-r from-[#233D30] via-[#1C3026] to-[#16261E] p-6 text-[#F3EADB] shadow-xl">
@@ -27,11 +27,7 @@ export default function ProfileOverview({ ordersCount, rxCount, appointments }) 
               <>
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 className="font-luxury text-2xl font-semibold text-[#F3EADB]">{user.name}</h2>
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${
-                      isAdmin ? 'bg-[#E55A2B] text-white' : 'border border-[#D4AF37]/40 bg-[#16261E] text-[#E8C468]'
-                    }`}
-                  >
+                  <span className="rounded-full border border-[#D4AF37]/40 bg-[#16261E] px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#E8C468]">
                     {user.role}
                   </span>
                 </div>
@@ -67,14 +63,6 @@ export default function ProfileOverview({ ordersCount, rxCount, appointments }) 
 
           {user ? (
             <div className="flex items-center gap-2">
-              {isAdmin && (
-                <Link
-                  href="/admin"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#E55A2B] px-4 py-2 text-xs font-bold text-white hover:bg-[#FF7F50]"
-                >
-                  <Shield size={13} /> Open Admin
-                </Link>
-              )}
               <button
                 type="button"
                 onClick={logout}

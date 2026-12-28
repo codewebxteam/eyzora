@@ -1,5 +1,6 @@
 'use client';
 
+import { MapPin } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 
 export default function ShippingAddressForm({ address, onChange }) {
@@ -14,17 +15,22 @@ export default function ShippingAddressForm({ address, onChange }) {
   };
 
   return (
-    <div className="rounded-3xl border border-[#355545] bg-[#1F352A] p-6">
+    <div className="rounded-3xl border border-[#D4AF37]/35 bg-[#1F352A] p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-display text-2xl font-semibold text-[#F3EADB]">1. Customer Address & Pincode</h2>
+        <h2 className="font-display text-2xl font-semibold text-[#F3EADB]">1. Delivery Details</h2>
         {addresses.length > 0 && (
-          <button
-            type="button"
-            onClick={() => handleSelectSaved(addresses[0])}
-            className="rounded-full border border-[#2D493B] px-3 py-1 text-[11px] font-semibold text-[#F3EADB] hover:bg-[#2D493B] hover:text-white"
-          >
-            Fill Saved ({addresses[0].label} - {addresses[0].pincode})
-          </button>
+          <div className="flex flex-wrap gap-1.5">
+            {addresses.slice(0, 3).map((saved) => (
+              <button
+                key={saved.id}
+                type="button"
+                onClick={() => handleSelectSaved(saved)}
+                className="inline-flex items-center gap-1 rounded-full border border-[#D4AF37]/45 bg-[#16261E] px-3 py-1 text-[11px] font-semibold text-[#E8C468] transition hover:border-[#E55A2B] hover:text-white"
+              >
+                <MapPin size={11} /> Use {saved.label || 'Saved'} ({saved.pincode})
+              </button>
+            ))}
+          </div>
         )}
       </div>
 
@@ -36,8 +42,8 @@ export default function ShippingAddressForm({ address, onChange }) {
             required
             value={address.fullName}
             onChange={(e) => onChange('fullName', e.target.value)}
-            placeholder="Rohan Malhotra"
-            className="mt-1.5 w-full rounded-xl border border-[#3B5C4B] bg-[#16261E] px-4 py-2.5 text-sm focus:border-[#2D493B] focus:outline-none"
+            placeholder="Your full name"
+            className="mt-1.5 w-full rounded-xl border border-[#3B5C4B] bg-[#16261E] px-4 py-2.5 text-sm text-[#F3EADB] placeholder-[#8CA094] focus:border-[#D4AF37] focus:outline-none"
           />
         </div>
         <div>
@@ -47,42 +53,43 @@ export default function ShippingAddressForm({ address, onChange }) {
             required
             value={address.phone}
             onChange={(e) => onChange('phone', e.target.value)}
-            placeholder="+91 98200 12345"
-            className="mt-1.5 w-full rounded-xl border border-[#3B5C4B] bg-[#16261E] px-4 py-2.5 text-sm focus:border-[#2D493B] focus:outline-none"
+            placeholder="+91 98XXXXXXXX"
+            className="mt-1.5 w-full rounded-xl border border-[#3B5C4B] bg-[#16261E] px-4 py-2.5 text-sm text-[#F3EADB] placeholder-[#8CA094] focus:border-[#D4AF37] focus:outline-none"
           />
         </div>
         <div className="sm:col-span-2">
-          <label className="block text-xs font-semibold text-[#F3EADB]">Street Address *</label>
+          <label className="block text-xs font-semibold text-[#F3EADB]">House / Street / Landmark *</label>
           <input
             type="text"
             required
             value={address.street}
             onChange={(e) => onChange('street', e.target.value)}
-            placeholder="402, Silver Crest Residency, Pali Hill"
-            className="mt-1.5 w-full rounded-xl border border-[#3B5C4B] bg-[#16261E] px-4 py-2.5 text-sm focus:border-[#2D493B] focus:outline-none"
+            placeholder="House no., street, nearby landmark"
+            className="mt-1.5 w-full rounded-xl border border-[#3B5C4B] bg-[#16261E] px-4 py-2.5 text-sm text-[#F3EADB] placeholder-[#8CA094] focus:border-[#D4AF37] focus:outline-none"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-[#F3EADB]">City *</label>
+          <label className="block text-xs font-semibold text-[#F3EADB]">City / Town *</label>
           <input
             type="text"
             required
             value={address.city}
             onChange={(e) => onChange('city', e.target.value)}
-            placeholder="Mumbai"
-            className="mt-1.5 w-full rounded-xl border border-[#3B5C4B] bg-[#16261E] px-4 py-2.5 text-sm focus:border-[#2D493B] focus:outline-none"
+            placeholder="City name"
+            className="mt-1.5 w-full rounded-xl border border-[#3B5C4B] bg-[#16261E] px-4 py-2.5 text-sm text-[#F3EADB] placeholder-[#8CA094] focus:border-[#D4AF37] focus:outline-none"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-[#F3EADB]">Pincode *</label>
+          <label className="block text-xs font-semibold text-[#F3EADB]">6-Digit Pincode *</label>
           <input
             type="text"
             required
             maxLength={6}
+            pattern="\d{6}"
             value={address.pincode}
-            onChange={(e) => onChange('pincode', e.target.value)}
-            placeholder="400050"
-            className="mt-1.5 w-full rounded-xl border border-[#3B5C4B] bg-[#16261E] px-4 py-2.5 text-sm focus:border-[#2D493B] focus:outline-none"
+            onChange={(e) => onChange('pincode', e.target.value.replace(/\D/g, ''))}
+            placeholder="274204"
+            className="mt-1.5 w-full rounded-xl border border-[#3B5C4B] bg-[#16261E] px-4 py-2.5 text-sm text-[#F3EADB] placeholder-[#8CA094] focus:border-[#D4AF37] focus:outline-none"
           />
         </div>
       </div>

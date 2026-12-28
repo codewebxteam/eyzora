@@ -2,14 +2,13 @@
 
 import Link from 'next/link';
 import { Heart } from 'lucide-react';
-import { PRODUCTS } from '../../../data/products';
 import { useStore } from '../../../context/StoreContext';
 import Breadcrumb from '../../../components/common/Breadcrumb';
 import ProductCard from '../../../components/common/ProductCard';
 
 export default function WishlistPage() {
-  const { wishlist } = useStore();
-  const savedItems = PRODUCTS.filter((p) => wishlist.includes(p.id));
+  const { wishlist, catalogProducts } = useStore();
+  const savedItems = catalogProducts.filter((p) => wishlist.includes(p.id));
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">

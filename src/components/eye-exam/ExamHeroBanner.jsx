@@ -1,4 +1,4 @@
-import { ScanEye, ShieldCheck, Sparkles } from 'lucide-react';
+import { ScanEye, ShieldCheck, Sparkles, MapPin } from 'lucide-react';
 
 export default function ExamHeroBanner() {
   return (
@@ -21,7 +21,27 @@ export default function ExamHeroBanner() {
             Conducted by certified optometrists using German wavefront autorefractors and non-contact retinal scanners. Zero exam fee with any frame purchase.
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-2.5">
+          {/* HIGHLIGHTED LOCATION NOTICE */}
+          <div className="mt-5 rounded-2xl border-2 border-[#E55A2B]/85 bg-gradient-to-r from-[#2D1F18] via-[#242E23] to-[#192D23] p-4 shadow-lg shadow-[#E55A2B]/15">
+            <div className="flex items-start gap-3">
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#E55A2B] text-white shadow-md">
+                <MapPin size={16} />
+              </span>
+              <div>
+                <span className="inline-block rounded-full bg-[#F3EADB] px-2.5 py-0.5 font-luxury text-[10px] font-bold tracking-wider text-[#16261E] uppercase">
+                  Clinic Availability Notice
+                </span>
+                <p className="mt-1.5 text-sm font-extrabold text-[#FFD79A] sm:text-base">
+                  Only available in Rudrapur, Deoria, Uttar Pradesh
+                </p>
+                <p className="mt-0.5 text-xs leading-relaxed text-[#E7DED0]">
+                  In-person eye exams &amp; walk-in vision checkups are exclusively offered at our Rudrapur (Deoria), U.P. studio.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-5 flex flex-wrap gap-2.5">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#3B5C4B] bg-[#16261E] px-3.5 py-1.5 text-xs font-semibold text-[#E8C468]">
               <ShieldCheck size={14} className="text-[#FF7F50]" /> 0.01D Rx Precision
             </span>
@@ -32,13 +52,13 @@ export default function ExamHeroBanner() {
         </div>
 
         {/* Right /home-images/test.png Visual */}
-        <div className="relative aspect-[16/10] w-full overflow-hidden lg:col-span-6 lg:aspect-auto lg:h-full lg:min-h-[340px]">
+        <div className="relative aspect-[4/3] w-full overflow-hidden lg:col-span-6 lg:aspect-auto lg:h-full lg:min-h-[380px]">
           <img
             src="/home-images/test.png"
-            alt="Optometrist performing 3D digital eye exam at Eyzora studio"
-            className="h-full w-full object-cover object-center"
+            alt="Optometrist performing 3D digital eye exam at Eyzora Rudrapur Deoria studio"
+            className="h-full w-full object-cover object-top"
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#1B2F25]/70 via-transparent to-transparent lg:block hidden" />
+          <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#1B2F25]/70 via-transparent to-transparent lg:block" />
         </div>
       </div>
     </section>

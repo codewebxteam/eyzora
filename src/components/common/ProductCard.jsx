@@ -25,6 +25,7 @@ export default function ProductCard({ product }) {
       slug: product.slug,
       name: product.name,
       shape: product.shape,
+      image: product.images?.[0] || '',
       colorName: activeColor.name,
       colorHex: activeColor.hex,
       lensTint: activeColor.lensTint,
@@ -36,8 +37,12 @@ export default function ProductCard({ product }) {
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#355545] bg-[#1F352A] transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37] hover:shadow-xl">
-      {/* Warm Cream Stage for Razor-Sharp Frame Visibility */}
-      <div className="relative aspect-[4/3] border-b border-[#D4AF37]/25 bg-[#F3EADB] p-6">
+      {/* Studio Photo Stage / Warm Cream Fallback */}
+      <div
+        className={`relative aspect-[4/3] overflow-hidden border-b border-[#D4AF37]/25 ${
+          product.images?.[0] ? 'bg-white' : 'bg-[#F3EADB] p-6'
+        }`}
+      >
         <div className="absolute top-3.5 left-3.5 z-10 flex flex-wrap items-center gap-1.5">
           {product.discountPercent && (
             <span className="rounded-full bg-[#E55A2B] px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">
@@ -57,12 +62,20 @@ export default function ProductCard({ product }) {
         </button>
 
         <Link href={`/product/${product.slug}`} className="flex h-full w-full items-center justify-center">
-          <EyewearVisual
-            shape={product.shape}
-            frameColor={activeColor.hex}
-            lensTint={activeColor.lensTint}
-            className="h-full w-full max-w-[240px] transition-transform duration-300 group-hover:scale-105"
-          />
+          {product.images?.[0] ? (
+            <img
+              src={product.images[0]}
+              alt={product.name}
+              className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+            />
+          ) : (
+            <EyewearVisual
+              shape={product.shape}
+              frameColor={activeColor.hex}
+              lensTint={activeColor.lensTint}
+              className="h-full w-full max-w-[240px] transition-transform duration-300 group-hover:scale-105"
+            />
+          )}
         </Link>
 
         <div className="pointer-events-none absolute inset-x-3 bottom-3 flex justify-center gap-2 opacity-0 transition-opacity duration-200 group-hover:pointer-events-auto group-hover:opacity-100">

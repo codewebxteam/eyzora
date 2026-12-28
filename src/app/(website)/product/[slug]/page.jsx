@@ -3,9 +3,9 @@
 import { useState, useEffect, use } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { PRODUCTS } from '../../../../data/products';
 import { LENS_TECHNOLOGIES } from '../../../../data/categories';
 import { useStore } from '../../../../context/StoreContext';
+import { useAuth } from '../../../../context/AuthContext';
 import Breadcrumb from '../../../../components/common/Breadcrumb';
 import ProductGallery from '../../../../components/product/ProductGallery';
 import ProductInfoPanel from '../../../../components/product/ProductInfoPanel';
@@ -17,9 +17,9 @@ import RelatedFrames from '../../../../components/product/RelatedFrames';
 export default function ProductDetailPage({ params }) {
   const { slug } = use(params);
   const router = useRouter();
-  const product = PRODUCTS.find((p) => p.slug === slug);
-
-  const { addToCart, wishlist, toggleWishlist } = useStore();
+  const { catalogProducts, addToCart, wishlist, toggleWishlist } = useStore();
+  const product = catalogProducts.find((p) => p.slug === slug);
+  const { isAuthenticated } = useAuth();
 
   const [activeColorIdx, setActiveColorIdx] = useState(0);
   const [selectedLens, setSelectedLens] = useState(LENS_TECHNOLOGIES[0]);
@@ -56,6 +56,7 @@ export default function ProductDetailPage({ params }) {
     slug: product.slug,
     name: product.name,
     shape: product.shape,
+    image: product.images?.[0] || '',
     colorName: activeColor.name,
     colorHex: activeColor.hex,
     lensTint: activeColor.lensTint,
@@ -70,7 +71,7 @@ export default function ProductDetailPage({ params }) {
   const handleAddToCart = () => addToCart(buildCartItem(), true);
   const handleBuyNow = () => {
     addToCart(buildCartItem(), false);
-    router.push('/checkout');
+    router.push(isAuthenticated ? '/checkout' : '/login?redirect=/checkout');
   };
 
   return (

@@ -2,16 +2,19 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ShieldCheck, Tag, X } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Tag, X, LogIn } from 'lucide-react';
 import { formatPrice } from '../../utils/formatPrice';
 import { useStore } from '../../context/StoreContext';
+import { useAuth } from '../../context/AuthContext';
 
 export default function CartSummary({ subtotal }) {
-  const { appliedCoupon, couponDiscount, applyCouponCode, removeCoupon } = useStore();
+  const { appliedCoupon, couponDiscount, applyCouponCode, removeCoupon, calculateShipping, deliveryConfig } = useStore();
+  const { isAuthenticated, user } = useAuth();
   const [couponInput, setCouponInput] = useState('');
 
-  const shipping = subtotal >= 2500 || subtotal === 0 ? 0 : 99;
+  const shipping = calculateShipping(subtotal);
   const total = Math.max(0, subtotal - couponDiscount + shipping);
+  const freeMin = Number(deliveryConfig?.freeShippingThreshold ?? 2500);
 
   const handleApply = (e) => {
     e.preventDefault();
@@ -65,7 +68,7 @@ export default function CartSummary({ subtotal }) {
           </div>
         )}
         <div className="flex justify-between text-[#CFC4B2]">
-          <span>Shipping Charges</span>
+          <span>Shipping Charges {subtotal > 0 && subtotal < freeMin ? `(Free above ₹${freeMin})` : ''}</span>
           <span className="font-semibold text-[#F3EADB]">{shipping === 0 ? 'Free' : formatPrice(shipping)}</span>
         </div>
       </div>
@@ -75,12 +78,32 @@ export default function CartSummary({ subtotal }) {
         <span className="font-display text-2xl font-bold text-[#F3EADB]">{formatPrice(total)}</span>
       </div>
 
-      <Link
-        href="/checkout"
-        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#2D493B] py-3.5 text-sm font-semibold text-white transition hover:bg-[#21372C]"
-      >
-        Proceed to Checkout (COD Ready) <ArrowRight size={16} />
-      </Link>
+      {isAuthenticated ? (
+        <>
+          <p className="mt-4 rounded-xl border border-[#D4AF37]/30 bg-[#16261E] px-3 py-2 text-[11px] text-[#CFC4B2]">
+            Ordering as <strong className="text-[#E8C468]">{user?.name}</strong> · ID:{' '}
+            <span className="font-mono text-[#F3EADB]">{user?.uid?.slice(0, 10)}...</span>
+          </p>
+          <Link
+            href="/checkout"
+            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#E55A2B] py-3.5 text-sm font-bold text-white shadow-md shadow-[#E55A2B]/30 transition hover:bg-[#FF7F50]"
+          >
+            Proceed to Checkout (COD Ready) <ArrowRight size={16} />
+          </Link>
+        </>
+      ) : (
+        <>
+          <div className="mt-4 rounded-2xl border border-[#E55A2B]/55 bg-[#2A1E19] p-3.5 text-xs text-[#FFD79A]">
+            Login to generate your <strong>User ID, Order ID</strong> and track your last 5 orders in My Orders.
+          </div>
+          <Link
+            href="/login?redirect=/checkout"
+            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#E55A2B] py-3.5 text-sm font-bold text-white shadow-md shadow-[#E55A2B]/30 transition hover:bg-[#FF7F50]"
+          >
+            <LogIn size={16} /> Go to Login Page to Checkout
+          </Link>
+        </>
+      )}
 
       <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-[#CFC4B2]">
         <ShieldCheck size={14} className="text-[#F3EADB]" /> Optician verified · Cash on Delivery supported

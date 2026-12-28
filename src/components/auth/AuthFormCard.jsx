@@ -6,7 +6,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useStore } from '../../context/StoreContext';
 
 export default function AuthFormCard({ redirectOnSuccess = '', onSuccessClose }) {
-  const { signInWithEmail, signUpWithEmail, signInWithGoogle, isFirebaseConfigured } = useAuth();
+  const { signInWithEmail, signUpWithEmail, signInWithGoogle, resetPassword, isFirebaseConfigured } = useAuth();
   const { showToast } = useStore();
 
   const [mode, setMode] = useState('login'); // 'login' | 'signup'
@@ -16,6 +16,7 @@ export default function AuthFormCard({ redirectOnSuccess = '', onSuccessClose })
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
   const [lockoutSeconds, setLockoutSeconds] = useState(0);
 
   useEffect(() => {
@@ -29,7 +30,21 @@ export default function AuthFormCard({ redirectOnSuccess = '', onSuccessClose })
         }
       })
       .catch(() => {});
-    return () => {
+    const handleResetPassword = async () => {
+    setError('');
+    setNotice('');
+    setSubmitting(true);
+    try {
+      await resetPassword(email);
+      setNotice(`Password reset link sent to ${email.trim()}. Check Inbox/Spam to set your password.`);
+    } catch (err) {
+      setError(err?.message || 'Could not send reset email.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return () => {
       active = false;
     };
   }, []);
@@ -45,7 +60,21 @@ export default function AuthFormCard({ redirectOnSuccess = '', onSuccessClose })
         return prev - 1;
       });
     }, 1000);
-    return () => clearInterval(timer);
+    const handleResetPassword = async () => {
+    setError('');
+    setNotice('');
+    setSubmitting(true);
+    try {
+      await resetPassword(email);
+      setNotice(`Password reset link sent to ${email.trim()}. Check Inbox/Spam to set your password.`);
+    } catch (err) {
+      setError(err?.message || 'Could not send reset email.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return () => clearInterval(timer);
   }, [lockoutSeconds]);
 
   const handleAfterLogin = (profile) => {
@@ -103,6 +132,20 @@ export default function AuthFormCard({ redirectOnSuccess = '', onSuccessClose })
     }
   };
 
+  const handleResetPassword = async () => {
+    setError('');
+    setNotice('');
+    setSubmitting(true);
+    try {
+      await resetPassword(email);
+      setNotice(`Password reset link sent to ${email.trim()}. Check Inbox/Spam to set your password.`);
+    } catch (err) {
+      setError(err?.message || 'Could not send reset email.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <div className="w-full">
       {/* Simple Mode Switcher */}
@@ -152,12 +195,19 @@ export default function AuthFormCard({ redirectOnSuccess = '', onSuccessClose })
           </span>
         </div>
       ) : (
-        error && (
-          <div className="mt-4 flex items-center gap-2 rounded-2xl border border-red-400/40 bg-red-950/50 px-3.5 py-2.5 text-xs text-red-200">
-            <AlertCircle size={14} className="shrink-0 text-red-400" />
-            <span>{error}</span>
-          </div>
-        )
+        <>
+          {error && (
+            <div className="mt-4 flex items-center gap-2 rounded-2xl border border-red-400/40 bg-red-950/50 px-3.5 py-2.5 text-xs text-red-200">
+              <AlertCircle size={14} className="shrink-0 text-red-400" />
+              <span>{error}</span>
+            </div>
+          )}
+          {notice && (
+            <div className="mt-4 rounded-2xl border border-[#D4AF37]/50 bg-[#16261E] px-3.5 py-2.5 text-xs text-[#E8C468]">
+              {notice}
+            </div>
+          )}
+        </>
       )}
 
       <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
@@ -194,7 +244,19 @@ export default function AuthFormCard({ redirectOnSuccess = '', onSuccessClose })
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#F3EADB]">Password</label>
+          <div className="flex items-center justify-between">
+            <label className="block text-xs font-semibold text-[#F3EADB]">Password</label>
+            {mode === 'login' && (
+              <button
+                type="button"
+                onClick={handleResetPassword}
+                disabled={submitting || lockoutSeconds > 0}
+                className="text-[11px] font-semibold text-[#E8C468] hover:text-[#FF7F50]"
+              >
+                Forgot Password?
+              </button>
+            )}
+          </div>
           <div className="relative mt-1">
             <Lock size={15} className="absolute top-1/2 left-3.5 -translate-y-1/2 text-[#E8C468]" />
             <input

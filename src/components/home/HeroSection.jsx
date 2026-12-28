@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, ShieldCheck, ChevronLeft, ChevronRight, Sparkles, Star } from 'lucide-react';
+import { useStore } from '../../context/StoreContext';
 
 const HERO_SLIDES = [
   {
@@ -51,26 +52,37 @@ const AVATAR_INITIALS = [
 ];
 
 export default function HeroSection() {
+  const { websiteConfig } = useStore();
+  const slides =
+    Array.isArray(websiteConfig?.heroSlides) && websiteConfig.heroSlides.length > 0
+      ? websiteConfig.heroSlides
+      : HERO_SLIDES;
+  const primaryCta = websiteConfig?.heroPrimaryCta || 'Shop Now';
+  const secondaryCta = websiteConfig?.heroSecondaryCta || 'Book Eye Exam';
+
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
     if (isPaused) return undefined;
     const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+      setActiveSlide((prev) => (prev + 1) % slides.length);
     }, 5500);
     return () => clearInterval(timer);
-  }, [isPaused]);
+  }, [isPaused, slides.length]);
 
-  const current = HERO_SLIDES[activeSlide];
-  const handlePrev = () => setActiveSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
-  const handleNext = () => setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+  const current = slides[activeSlide] || slides[0];
+  const handlePrev = () => setActiveSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  const handleNext = () => setActiveSlide((prev) => (prev + 1) % slides.length);
 
   return (
     <section
+      id="hero"
+      data-section="Hero Banner"
+      aria-label="Hero Banner"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative w-full overflow-hidden bg-[#16261E]"
+      className="relative w-full scroll-mt-24 overflow-hidden bg-[#16261E]"
     >
       {/* True Edge-to-Edge Full-Bleed Hero (No Outer Card Frame) */}
       <div className="relative w-full">
@@ -85,17 +97,17 @@ export default function HeroSection() {
             </span>
           </div>
 
-          {HERO_SLIDES.map((slide, idx) => (
+          {slides.map((slide, idx) => (
             <div
-              key={slide.src}
+              key={`${slide.src}-${idx}`}
               className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
                 idx === activeSlide ? 'opacity-100' : 'pointer-events-none opacity-0'
               }`}
             >
               <img
                 src={slide.src}
-                alt={slide.alt}
-                className={`h-full w-full object-cover ${slide.imgPosition} contrast-[1.05] saturate-[1.06]`}
+                alt={slide.alt || slide.title1}
+                className={`h-full w-full object-cover ${slide.imgPosition || 'object-top'} contrast-[1.05] saturate-[1.06]`}
               />
               {/* Deep Forest Green Scrim on Desktop Left Half Only (Right half 100% sharp) */}
               <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[48%] bg-gradient-to-r from-[#16261E]/95 via-[#16261E]/75 to-transparent md:block" />
@@ -104,9 +116,9 @@ export default function HeroSection() {
 
           {/* Mobile Dots + Arrows */}
           <div className="absolute bottom-3 left-3 z-30 flex items-center gap-1.5 rounded-full border border-[#385747] bg-[#16261E]/90 px-2.5 py-1.5 shadow-md md:hidden">
-            {HERO_SLIDES.map((slide, idx) => (
+            {slides.map((slide, idx) => (
               <button
-                key={slide.src}
+                key={`${slide.src}-dot-${idx}`}
                 type="button"
                 onClick={() => setActiveSlide(idx)}
                 aria-label={`Slide ${idx + 1}`}
@@ -119,9 +131,9 @@ export default function HeroSection() {
 
           <div className="absolute right-3 bottom-3 z-30 flex items-center gap-1.5 md:top-6 md:right-6 md:bottom-auto">
             <div className="mr-1 hidden items-center gap-1.5 rounded-full border border-[#385747] bg-[#16261E]/90 px-3 py-1.5 shadow-sm backdrop-blur-sm md:flex">
-              {HERO_SLIDES.map((slide, idx) => (
+              {slides.map((slide, idx) => (
                 <button
-                  key={slide.src}
+                  key={`${slide.src}-dd-${idx}`}
                   type="button"
                   onClick={() => setActiveSlide(idx)}
                   aria-label={`Slide ${idx + 1}`}
@@ -154,7 +166,7 @@ export default function HeroSection() {
             <div className="grid items-end gap-6 lg:grid-cols-12">
               <div className="pb-2 lg:col-span-5">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E55A2B] px-3.5 py-1 text-[11px] font-bold tracking-wider text-white shadow-md shadow-[#E55A2B]/35 uppercase">
-                  <Sparkles size={12} /> {current.badge}
+                  <Sparkles size={12} /> {activeSlide === 0 && websiteConfig?.heroTagline ? websiteConfig.heroTagline : current.badge}
                 </span>
 
                 <h1 className="mt-3 font-display text-4xl leading-[1.02] font-bold tracking-tight text-[#F3EADB] lg:text-6xl">
@@ -171,13 +183,13 @@ export default function HeroSection() {
                     href="/shop"
                     className="inline-flex items-center gap-2 rounded-full bg-[#E55A2B] px-7 py-3.5 text-xs font-bold text-white shadow-lg shadow-[#E55A2B]/35 transition hover:-translate-y-0.5 hover:bg-[#FF7F50]"
                   >
-                    Shop Now <ArrowRight size={15} />
+                    {primaryCta} <ArrowRight size={15} />
                   </Link>
                   <Link
                     href="/eye-exam"
                     className="inline-flex items-center rounded-full border border-[#F3EADB]/45 bg-[#16261E]/85 px-6 py-3.5 text-xs font-bold text-[#F3EADB] backdrop-blur-sm transition hover:border-[#F3EADB] hover:bg-[#2D493B]"
                   >
-                    Book Eye Exam
+                    {secondaryCta}
                   </Link>
                 </div>
               </div>
@@ -277,13 +289,13 @@ export default function HeroSection() {
                 href="/shop"
                 className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#E55A2B] py-2.5 text-xs font-bold text-white shadow-md shadow-[#E55A2B]/30"
               >
-                Shop Now <ArrowRight size={13} />
+                {primaryCta} <ArrowRight size={13} />
               </Link>
               <Link
                 href="/eye-exam"
                 className="inline-flex items-center justify-center rounded-full border border-[#F3EADB]/40 bg-[#16261E] py-2.5 text-xs font-bold text-[#F3EADB]"
               >
-                Book Eye Exam
+                {secondaryCta}
               </Link>
             </div>
           </div>

@@ -2,7 +2,8 @@
 
 import { Suspense, useState, useEffect, useMemo } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
-import { PRODUCTS, CONTACT_LENS_PRODUCTS } from '../../../data/products';
+import { CONTACT_LENS_PRODUCTS } from '../../../data/products';
+import { useStore } from '../../../context/StoreContext';
 import { filterAndSortProducts } from '../../../utils/filterProducts';
 import Breadcrumb from '../../../components/common/Breadcrumb';
 import FilterSidebar from '../../../components/shop/FilterSidebar';
@@ -29,6 +30,7 @@ const DEFAULT_FILTERS = {
 function ShopContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
+  const { catalogProducts } = useStore();
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [selectedContactId, setSelectedContactId] = useState(CONTACT_LENS_PRODUCTS[0].id);
   const selectedContactProduct =
@@ -37,7 +39,10 @@ function ShopContent() {
   const [filters, setFilters] = useState(() => ({
     ...DEFAULT_FILTERS,
     category: searchParams.get('category') || 'all',
+    frameType: searchParams.get('frameType') || 'all',
     shape: searchParams.get('shape') || 'all',
+    material: searchParams.get('material') || 'all',
+    lensType: searchParams.get('lensType') || 'all',
     gender: searchParams.get('gender') || 'all',
     search: searchParams.get('search') || '',
     sort: searchParams.get('sort') || 'popular',
@@ -47,7 +52,10 @@ function ShopContent() {
     setFilters((prev) => ({
       ...prev,
       category: searchParams.get('category') || 'all',
+      frameType: searchParams.get('frameType') || 'all',
       shape: searchParams.get('shape') || 'all',
+      material: searchParams.get('material') || 'all',
+      lensType: searchParams.get('lensType') || 'all',
       gender: searchParams.get('gender') || 'all',
       search: searchParams.get('search') || '',
       sort: searchParams.get('sort') || prev.sort,
@@ -73,7 +81,10 @@ function ShopContent() {
     router.replace('/shop');
   };
 
-  const filteredProducts = useMemo(() => filterAndSortProducts(PRODUCTS, filters), [filters]);
+  const filteredProducts = useMemo(
+    () => filterAndSortProducts(catalogProducts, filters),
+    [catalogProducts, filters]
+  );
 
   const pageHeading =
     filters.category === 'contact-lenses'

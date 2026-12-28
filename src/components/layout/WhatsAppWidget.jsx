@@ -7,7 +7,7 @@ export default function WhatsAppWidget() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat on WhatsApp"
-      className="fixed right-4 bottom-4 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#FF7F50]/60 bg-[#1F352A] text-[#F3EADB] shadow-xl transition hover:-translate-y-0.5 hover:border-[#FF7F50] hover:bg-[#E55A2B] hover:text-white sm:right-5 sm:bottom-5 sm:h-auto sm:w-auto sm:gap-2 sm:px-4 sm:py-3 sm:text-xs sm:font-bold"
+      className="fixed right-4 bottom-[86px] z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#FF7F50]/60 bg-[#1F352A] text-[#F3EADB] shadow-xl transition hover:-translate-y-0.5 hover:border-[#FF7F50] hover:bg-[#E55A2B] hover:text-white lg:right-5 lg:bottom-5 lg:h-auto lg:w-auto lg:gap-2 lg:px-4 lg:py-3 lg:text-xs lg:font-bold"
     >
       <MessageCircle size={19} className="text-[#FF7F50] sm:text-current" />
       <span className="hidden sm:inline">WhatsApp Rx Support</span>

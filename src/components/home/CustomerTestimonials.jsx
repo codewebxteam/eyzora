@@ -1,22 +1,41 @@
+'use client';
+
 import { Quote, CheckCircle2, Glasses } from 'lucide-react';
 import { CUSTOMER_REVIEWS } from '../../data/reviews';
+import { useStore } from '../../context/StoreContext';
 import SectionHeading from '../common/SectionHeading';
 import StarRating from '../common/StarRating';
+import SectionRefTag from './SectionRefTag';
 
 export default function CustomerTestimonials() {
+  const { websiteConfig } = useStore();
+  const reviews =
+    Array.isArray(websiteConfig?.testimonials) && websiteConfig.testimonials.length > 0
+      ? websiteConfig.testimonials
+      : CUSTOMER_REVIEWS;
+
   return (
-    <section className="border-t border-[#D9CCB3] bg-[#F3EADB] py-14 sm:py-20">
+    <section
+      id="testimonials"
+      data-section="Patient Stories"
+      aria-label="Customer Testimonials"
+      className="scroll-mt-28 border-t border-[#D9CCB3] bg-[#F3EADB] py-14 sm:scroll-mt-36 sm:py-20"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionRefTag num="09" label="Patient Stories" sectionId="testimonials" theme="light" />
         <SectionHeading
-          eyebrow="Patient Stories"
-          title="Trusted by"
-          accentWord="Wearers & Optometrists"
-          subtitle="Real feedback from customers wearing Eyzora frames and high-index lenses."
+          eyebrow={websiteConfig?.reviewsEyebrow || 'Patient Stories'}
+          title={websiteConfig?.reviewsTitle || 'Trusted by'}
+          accentWord={websiteConfig?.reviewsAccent || 'Wearers & Optometrists'}
+          subtitle={
+            websiteConfig?.reviewsSubtitle ||
+            'Real feedback from customers wearing Eyzora frames and high-index lenses.'
+          }
           theme="light"
         />
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:pb-4">
-          {CUSTOMER_REVIEWS.map((review, idx) => (
+          {reviews.map((review, idx) => (
             <article
               key={review.id}
               className={`flex flex-col justify-between rounded-3xl border border-[#DFD4C0] bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-[#D4AF37] hover:shadow-lg ${

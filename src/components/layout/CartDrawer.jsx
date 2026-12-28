@@ -1,13 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight, ShieldCheck } from 'lucide-react';
+import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight, ShieldCheck, LogIn } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
+import { useAuth } from '../../context/AuthContext';
 import { formatPrice } from '../../utils/formatPrice';
 import EyewearVisual from '../common/EyewearVisual';
 
 export default function CartDrawer() {
   const { cart, cartSubtotal, isCartOpen, setIsCartOpen, updateCartQuantity, removeFromCart } = useStore();
+  const { isAuthenticated, user } = useAuth();
 
   if (!isCartOpen) return null;
 
@@ -54,13 +56,17 @@ export default function CartDrawer() {
                   key={item.lineKey}
                   className="flex gap-4 rounded-2xl border border-[#355545] bg-[#1F352A] p-3.5"
                 >
-                  <div className="flex h-20 w-24 shrink-0 items-center justify-center rounded-xl bg-[#F7F3EA] p-2">
-                    <EyewearVisual
-                      shape={item.shape || 'Square'}
-                      frameColor={item.colorHex || '#2D493B'}
-                      lensTint={item.lensTint}
-                      showShadow={false}
-                    />
+                  <div className="flex h-20 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#F7F3EA] p-2">
+                    {item.image ? (
+                      <img src={item.image} alt={item.name} className="h-full w-full object-contain" />
+                    ) : (
+                      <EyewearVisual
+                        shape={item.shape || 'Square'}
+                        frameColor={item.colorHex || '#2D493B'}
+                        lensTint={item.lensTint}
+                        showShadow={false}
+                      />
+                    )}
                   </div>
                   <div className="flex flex-1 flex-col justify-between">
                     <div className="flex items-start justify-between gap-2">
@@ -119,7 +125,10 @@ export default function CartDrawer() {
               <span className="text-lg font-bold text-[#F3EADB]">{formatPrice(cartSubtotal)}</span>
             </div>
             <p className="mt-1 flex items-center gap-1.5 text-[11px] text-[#F3EADB]">
-              <ShieldCheck size={13} /> Cash on Delivery (COD) & 14-day fit guarantee
+              <ShieldCheck size={13} className="text-[#E8C468]" />
+              {isAuthenticated
+                ? `Signed in (${user?.name}) · Ready for Order ID & Tracking`
+                : 'Sign in required to place order & get live Order Tracking'}
             </p>
             <div className="mt-4 grid grid-cols-2 gap-2.5">
               <Link
@@ -129,13 +138,23 @@ export default function CartDrawer() {
               >
                 View Bag
               </Link>
-              <Link
-                href="/checkout"
-                onClick={() => setIsCartOpen(false)}
-                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#E55A2B] py-3 text-xs font-bold text-white transition hover:bg-[#FF7F50]"
-              >
-                Checkout <ArrowRight size={14} />
-              </Link>
+              {isAuthenticated ? (
+                <Link
+                  href="/checkout"
+                  onClick={() => setIsCartOpen(false)}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#E55A2B] py-3 text-xs font-bold text-white transition hover:bg-[#FF7F50]"
+                >
+                  Checkout <ArrowRight size={14} />
+                </Link>
+              ) : (
+                <Link
+                  href="/login?redirect=/checkout"
+                  onClick={() => setIsCartOpen(false)}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#E55A2B] py-3 text-xs font-bold text-white transition hover:bg-[#FF7F50]"
+                >
+                  <LogIn size={13} /> Login to Order
+                </Link>
+              )}
             </div>
           </div>
         )}

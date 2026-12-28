@@ -1,8 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { Check, Heart, ShoppingBag, Sliders, Zap, MapPin, CheckCircle2, AlertCircle } from 'lucide-react';
+import Link from 'next/link';
+import { Check, Heart, ShoppingBag, Sliders, Zap, MapPin, CheckCircle2, AlertCircle, LogIn } from 'lucide-react';
 import { formatPrice } from '../../utils/formatPrice';
+import { useAuth } from '../../context/AuthContext';
 import StarRating from '../common/StarRating';
 import Badge from '../common/Badge';
 
@@ -18,6 +20,7 @@ export default function ProductInfoPanel({
   isWishlisted,
   onToggleWishlist,
 }) {
+  const { isAuthenticated } = useAuth();
   const [pincode, setPincode] = useState('400050');
   const [pincodeStatus, setPincodeStatus] = useState({
     checked: true,
@@ -178,6 +181,18 @@ export default function ProductInfoPanel({
           <Heart size={18} className={isWishlisted ? 'fill-[#FF7F50] text-[#FF7F50]' : ''} />
         </button>
       </div>
+
+      {!isAuthenticated && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#D4AF37]/40 bg-[#1F352A] px-4 py-2.5 text-xs">
+          <span className="text-[#CFC4B2]">Sign in to save your order &amp; get Order Tracking ID.</span>
+          <Link
+            href="/login?redirect=/cart"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#F3EADB] px-3.5 py-1.5 text-[11px] font-bold text-[#16261E] transition hover:bg-[#E8C468]"
+          >
+            <LogIn size={12} /> Go to Login Page
+          </Link>
+        </div>
+      )}
 
       {/* Delivery Availability / Pincode Check */}
       <div className="rounded-2xl border border-[#355545] bg-[#1F352A] p-4">

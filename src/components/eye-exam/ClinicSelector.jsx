@@ -1,14 +1,19 @@
 'use client';
 
-import { MapPin, Clock, Phone, UserCheck } from 'lucide-react';
-import { OPTICAL_STORES } from '../../data/stores';
+import { MapPin, Clock, Phone, UserCheck, Sparkles } from 'lucide-react';
+import { EYE_EXAM_CLINICS } from '../../data/stores';
 
 export default function ClinicSelector({ selectedClinicId, onSelect }) {
   return (
     <div className="space-y-3">
-      <h2 className="font-luxury text-xl font-semibold text-[#F3EADB] sm:text-2xl">1. Select an Eyzora Clinic</h2>
+      <h2 className="font-luxury text-xl font-semibold text-[#F3EADB] sm:text-2xl">1. Eye Exam Studio Location</h2>
+      <div className="rounded-2xl border border-[#FF7F50]/60 bg-[#2A1E19] px-4 py-3 text-xs text-[#FFD79A]">
+        <p className="inline-flex items-center gap-1.5 font-bold">
+          <Sparkles size={13} className="text-[#FF7F50]" /> Only available in Rudrapur, Deoria, Uttar Pradesh
+        </p>
+      </div>
       <div className="space-y-3">
-        {OPTICAL_STORES.map((store) => {
+        {EYE_EXAM_CLINICS.map((store) => {
           const active = store.id === selectedClinicId;
           return (
             <button

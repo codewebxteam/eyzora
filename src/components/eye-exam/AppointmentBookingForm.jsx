@@ -2,14 +2,14 @@
 
 import { useState } from 'react';
 import { CalendarCheck, CheckCircle2 } from 'lucide-react';
-import { OPTICAL_STORES } from '../../data/stores';
+import { EYE_EXAM_CLINICS } from '../../data/stores';
 import { useStore } from '../../context/StoreContext';
 
 const TIME_SLOTS = ['10:30 AM', '11:30 AM', '01:00 PM', '03:30 PM', '05:00 PM', '06:30 PM'];
 
 export default function AppointmentBookingForm({ selectedClinicId }) {
   const { bookAppointment } = useStore();
-  const clinic = OPTICAL_STORES.find((s) => s.id === selectedClinicId) || OPTICAL_STORES[0];
+  const clinic = EYE_EXAM_CLINICS.find((s) => s.id === selectedClinicId) || EYE_EXAM_CLINICS[0];
 
   const [form, setForm] = useState({
     name: '',

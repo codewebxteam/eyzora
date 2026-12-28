@@ -24,6 +24,7 @@ export default function QuickViewModal() {
       slug: product.slug,
       name: product.name,
       shape: product.shape,
+      image: product.images?.[0] || '',
       colorName: activeColor.name,
       colorHex: activeColor.hex,
       lensTint: activeColor.lensTint,
@@ -47,12 +48,20 @@ export default function QuickViewModal() {
         </button>
 
         <div className="flex flex-col items-center justify-center bg-[#F3EADB] p-8">
-          <EyewearVisual
-            shape={product.shape}
-            frameColor={activeColor.hex}
-            lensTint={activeColor.lensTint}
-            className="w-full max-w-[280px]"
-          />
+          {product.images?.[0] ? (
+            <img
+              src={product.images[0]}
+              alt={product.name}
+              className="h-56 w-full max-w-[280px] object-contain"
+            />
+          ) : (
+            <EyewearVisual
+              shape={product.shape}
+              frameColor={activeColor.hex}
+              lensTint={activeColor.lensTint}
+              className="w-full max-w-[280px]"
+            />
+          )}
           <div className="mt-4 flex items-center gap-2 text-xs font-medium text-[#2D493B]">
             <Ruler size={14} className="text-[#FF7F50]" />
             <span>

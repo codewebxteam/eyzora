@@ -1,3 +1,5 @@
+'use client';
+
 import {
   ShieldCheck,
   Sparkles,
@@ -10,13 +12,14 @@ import {
   BadgePercent,
   HeartHandshake,
 } from 'lucide-react';
+import { useStore } from '../../context/StoreContext';
 
 const TICKER_ITEMS = [
   { icon: ShieldCheck, label: 'Optometrist Verified Rx', highlight: 'Every Prescription Checked' },
   { icon: Sparkles, label: 'German AR Coating', highlight: 'Anti-Glare & Smudge Shield' },
   { icon: Truck, label: 'Cash on Delivery (COD)', highlight: 'Available Across India' },
   { icon: RefreshCw, label: '14-Day Fit Guarantee', highlight: 'Free Exchange & Studio Tuning' },
-  { icon: ScanEye, label: 'Free 3D Eye Exam', highlight: 'Mumbai · Bengaluru · Delhi' },
+  { icon: ScanEye, label: 'Free 3D Eye Exam', highlight: 'Only in Rudrapur, Deoria, U.P.' },
   { icon: Glasses, label: 'Japanese Beta-Titanium', highlight: 'Featherlight 10g Frames' },
   { icon: Sun, label: 'UV400 Polarized Sun', highlight: 'Prescription Sun Ready' },
   { icon: BadgePercent, label: 'Flat 20% Off', highlight: 'Use Code EYZORA20' },
@@ -25,10 +28,16 @@ const TICKER_ITEMS = [
 ];
 
 export default function BrandPromiseStrip() {
-  const track = [...TICKER_ITEMS, ...TICKER_ITEMS];
+  const { websiteConfig } = useStore();
+  const liveNotice = websiteConfig?.announcementText
+    ? [{ icon: Sparkles, label: 'Atelier Update', highlight: websiteConfig.announcementText }, ...TICKER_ITEMS]
+    : TICKER_ITEMS;
+  const track = [...liveNotice, ...liveNotice];
 
   return (
     <section
+      id="brand-promises"
+      data-section="Brand Promises"
       aria-label="Eyzora Optical Promises"
       className="relative overflow-hidden border-y border-[#D4AF37]/50 bg-[#F3EADB] py-2.5 sm:py-3"
     >

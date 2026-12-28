@@ -26,7 +26,7 @@ function AccountContent() {
 
       <div className="flex flex-wrap gap-2">
         {[
-          { id: 'orders', label: 'Orders & Tracking' },
+          { id: 'orders', label: `My Orders (${Math.min(orders.length, 5)}/5)` },
           { id: 'prescriptions', label: 'Saved Prescriptions' },
           { id: 'addresses', label: 'Saved Addresses' },
         ].map((tab) => (

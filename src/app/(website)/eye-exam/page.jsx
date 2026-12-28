@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { OPTICAL_STORES } from '../../../data/stores';
+import { EYE_EXAM_CLINICS } from '../../../data/stores';
 import Breadcrumb from '../../../components/common/Breadcrumb';
 import ExamHeroBanner from '../../../components/eye-exam/ExamHeroBanner';
 import ExamServicesList from '../../../components/eye-exam/ExamServicesList';
@@ -9,7 +9,7 @@ import ClinicSelector from '../../../components/eye-exam/ClinicSelector';
 import AppointmentBookingForm from '../../../components/eye-exam/AppointmentBookingForm';
 
 export default function EyeExamPage() {
-  const [selectedClinicId, setSelectedClinicId] = useState(OPTICAL_STORES[0].id);
+  const [selectedClinicId, setSelectedClinicId] = useState(EYE_EXAM_CLINICS[0].id);
 
   return (
     <div className="mx-auto max-w-7xl space-y-10 px-4 py-10 sm:px-6 lg:px-8">

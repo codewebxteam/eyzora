@@ -4,8 +4,10 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Check, Layers, ArrowRight, Sparkles, ShieldCheck, Eye, SunMedium, Monitor } from 'lucide-react';
 import { LENS_TECHNOLOGIES } from '../../data/categories';
+import { useStore } from '../../context/StoreContext';
 import { formatPrice } from '../../utils/formatPrice';
 import SectionHeading from '../common/SectionHeading';
+import SectionRefTag from './SectionRefTag';
 
 const LENS_TELEMETRY = {
   'single-vision': {
@@ -82,6 +84,7 @@ const COATING_LAYERS = [
 ];
 
 export default function LensTechnologySection() {
+  const { websiteConfig } = useStore();
   const [selectedId, setSelectedId] = useState(LENS_TECHNOLOGIES[1].id);
   const [activeLayerId, setActiveLayerId] = useState(COATING_LAYERS[1].id);
   const [viewMode, setViewMode] = useState('coated'); // 'coated' | 'uncoated'
@@ -93,7 +96,9 @@ export default function LensTechnologySection() {
   return (
     <section
       id="lens-technology"
-      className="relative overflow-hidden bg-gradient-to-b from-[#16261E] via-[#192D23] to-[#14221B] py-16 sm:py-24"
+      data-section="Ophthalmic Engineering"
+      aria-label="Ophthalmic Engineering"
+      className="relative scroll-mt-28 overflow-hidden bg-gradient-to-b from-[#16261E] via-[#192D23] to-[#14221B] py-16 sm:scroll-mt-36 sm:py-24"
     >
       {/* Subtle Blueprint Grid + Ambient Royal Gold Glow */}
       <div
@@ -108,11 +113,15 @@ export default function LensTechnologySection() {
       <div className="pointer-events-none absolute top-10 right-0 h-80 w-80 rounded-full bg-[#D4AF37]/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionRefTag num="06" label="Ophthalmic Engineering" sectionId="lens-technology" />
         <SectionHeading
-          eyebrow="Ophthalmic Engineering"
-          title="Precision Lenses"
-          accentWord="Crafted in Our Lab"
-          subtitle="Select your visual lifestyle and inspect our 4-layer German optical coating architecture."
+          eyebrow={websiteConfig?.lensEyebrow || 'Ophthalmic Engineering'}
+          title={websiteConfig?.lensTitle || 'Precision Lenses'}
+          accentWord={websiteConfig?.lensAccent || 'Crafted in Our Lab'}
+          subtitle={
+            websiteConfig?.lensSubtitle ||
+            'Select your visual lifestyle and inspect our 4-layer German optical coating architecture.'
+          }
         />
 
         <div className="mt-10 grid items-stretch gap-7 lg:grid-cols-12">

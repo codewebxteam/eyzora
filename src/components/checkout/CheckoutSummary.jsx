@@ -3,9 +3,9 @@
 import { formatPrice } from '../../utils/formatPrice';
 import { useStore } from '../../context/StoreContext';
 
-export default function CheckoutSummary({ cart, subtotal }) {
-  const { couponDiscount, appliedCoupon } = useStore();
-  const shipping = subtotal >= 2500 || subtotal === 0 ? 0 : 99;
+export default function CheckoutSummary({ cart, subtotal, submitting = false }) {
+  const { couponDiscount, appliedCoupon, calculateShipping } = useStore();
+  const shipping = calculateShipping(subtotal);
   const total = Math.max(0, subtotal - couponDiscount + shipping);
 
   return (
@@ -51,9 +51,10 @@ export default function CheckoutSummary({ cart, subtotal }) {
 
       <button
         type="submit"
-        className="mt-6 w-full rounded-full bg-[#2D493B] py-3.5 text-sm font-bold text-white transition hover:bg-[#21372C]"
+        disabled={submitting}
+        className="mt-6 w-full rounded-full bg-[#E55A2B] py-3.5 text-sm font-bold text-white shadow-md shadow-[#E55A2B]/30 transition hover:bg-[#FF7F50] disabled:cursor-not-allowed disabled:opacity-60"
       >
-        Confirm & Place Order — {formatPrice(total)}
+        {submitting ? 'Generating Order ID...' : `Confirm & Place Order — ${formatPrice(total)}`}
       </button>
     </div>
   );

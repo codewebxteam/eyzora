@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, ArrowUpRight, Sparkles } from 'lucide-react';
-import { PRODUCTS } from '../../data/products';
+import { useStore } from '../../context/StoreContext';
 import { formatPrice } from '../../utils/formatPrice';
 import EyewearVisual from '../common/EyewearVisual';
+import SectionRefTag from './SectionRefTag';
 
 const EDITORIAL_PORTRAITS = [
   '/home-images/ifr6lmn12zvjzccoydbk.webp',
@@ -42,18 +43,28 @@ function getSlotStyle(offset) {
 }
 
 export default function FeaturedFrames() {
-  const featuredProducts = useMemo(
-    () =>
-      PRODUCTS.filter((p) => p.isFeatured).map((p, idx) => ({
-        ...p,
-        portrait: EDITORIAL_PORTRAITS[idx % EDITORIAL_PORTRAITS.length],
-        primaryColor: p.colors?.[0] || { hex: '#D4AF37', lensTint: 'rgba(218, 232, 240, 0.25)' },
-      })),
-    []
-  );
+  const { catalogProducts, websiteConfig } = useStore();
+
+  const featuredProducts = useMemo(() => {
+    const selectedIds = websiteConfig?.featuredProductIds || [];
+    const selectedList =
+      selectedIds.length > 0
+        ? catalogProducts.filter((p) => selectedIds.includes(p.id) || p.isFeatured)
+        : catalogProducts.filter((p) => p.isFeatured);
+    const base = selectedList.length > 0 ? selectedList : catalogProducts.slice(0, 6);
+    return base.map((p, idx) => ({
+      ...p,
+      portrait: p.images?.[0] || EDITORIAL_PORTRAITS[idx % EDITORIAL_PORTRAITS.length],
+      primaryColor: p.colors?.[0] || { hex: '#D4AF37', lensTint: 'rgba(218, 232, 240, 0.25)' },
+    }));
+  }, [catalogProducts, websiteConfig?.featuredProductIds]);
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const total = featuredProducts.length;
+  const total = Math.max(1, featuredProducts.length);
+
+  useEffect(() => {
+    if (activeIndex >= featuredProducts.length) setActiveIndex(0);
+  }, [featuredProducts.length, activeIndex]);
 
   const handlePrev = () => {
     setActiveIndex((prev) => (prev - 1 + total) % total);
@@ -67,8 +78,10 @@ export default function FeaturedFrames() {
 
   return (
     <section
+      id="featured-products"
+      data-section="Featured Products"
       aria-labelledby="featured-products-heading"
-      className="relative overflow-hidden border-y border-[#D4AF37]/30 bg-gradient-to-b from-[#16261E] via-[#1B2F25] to-[#14221B] py-14 sm:py-20"
+      className="relative scroll-mt-28 overflow-hidden border-y border-[#D4AF37]/30 bg-gradient-to-b from-[#16261E] via-[#1B2F25] to-[#14221B] py-14 sm:scroll-mt-36 sm:py-20"
     >
       {/* Subtle Concentric Golden Orbital Rings */}
       <div className="pointer-events-none absolute top-1/2 left-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#D4AF37]/10 sm:h-[780px] sm:w-[780px]" />
@@ -76,16 +89,20 @@ export default function FeaturedFrames() {
       <div className="pointer-events-none absolute top-1/3 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-[#D4AF37]/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionRefTag num="04" label="Featured Products" sectionId="featured-products" />
         {/* Centered Header */}
         <div className="flex flex-col items-center text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/40 bg-[#1F352A] px-3.5 py-1 font-luxury text-[10px] font-bold tracking-[0.22em] text-[#E8C468] uppercase">
-            <Sparkles size={11} className="text-[#FF7F50]" /> Signature Selection
+            <Sparkles size={11} className="text-[#FF7F50]" /> {websiteConfig?.featuredEyebrow || 'Signature Selection'}
           </span>
           <h2
             id="featured-products-heading"
             className="mt-2.5 font-sans text-3xl font-semibold tracking-tight text-[#F3EADB] sm:text-5xl"
           >
-            Featured <span className="font-serif italic font-semibold text-[#E8C468]">Products</span>
+            {websiteConfig?.featuredTitle || 'Featured'}{' '}
+            <span className="font-serif italic font-semibold text-[#E8C468]">
+              {websiteConfig?.featuredAccent || 'Products'}
+            </span>
           </h2>
         </div>
 

@@ -4,21 +4,20 @@ import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { Search, X, ArrowRight } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
-import { PRODUCTS } from '../../data/products';
 import { formatPrice } from '../../utils/formatPrice';
 import EyewearVisual from '../common/EyewearVisual';
 
 export default function SearchOverlay() {
-  const { isSearchOpen, setIsSearchOpen } = useStore();
+  const { isSearchOpen, setIsSearchOpen, catalogProducts } = useStore();
   const [query, setQuery] = useState('');
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return PRODUCTS.slice(0, 4);
-    return PRODUCTS.filter((p) =>
+    if (!q) return catalogProducts.slice(0, 4);
+    return catalogProducts.filter((p) =>
       `${p.name} ${p.brand} ${p.subtitle} ${p.shape} ${p.material} ${p.category} ${p.gender}`.toLowerCase().includes(q)
     );
-  }, [query]);
+  }, [query, catalogProducts]);
 
   if (!isSearchOpen) return null;
 
@@ -59,13 +58,17 @@ export default function SearchOverlay() {
                 className="flex items-center justify-between gap-4 rounded-2xl p-3 transition hover:bg-[#16261E]"
               >
                 <div className="flex items-center gap-3.5">
-                  <div className="flex h-14 w-20 items-center justify-center rounded-xl bg-[#F3EADB] p-1.5">
-                    <EyewearVisual
-                      shape={item.shape}
-                      frameColor={item.colors[0].hex}
-                      lensTint={item.colors[0].lensTint}
-                      showShadow={false}
-                    />
+                  <div className="flex h-14 w-20 items-center justify-center overflow-hidden rounded-xl bg-[#F3EADB] p-1.5">
+                    {item.images?.[0] ? (
+                      <img src={item.images[0]} alt={item.name} className="h-full w-full object-contain" />
+                    ) : (
+                      <EyewearVisual
+                        shape={item.shape}
+                        frameColor={item.colors?.[0]?.hex || '#161A20'}
+                        lensTint={item.colors?.[0]?.lensTint}
+                        showShadow={false}
+                      />
+                    )}
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-[#F3EADB]">{item.name}</p>

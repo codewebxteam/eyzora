@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { useStore } from '../../context/StoreContext';
+import SectionRefTag from './SectionRefTag';
 
 const AUDIENCE_TABS = [
   { id: 'all', label: 'All' },
@@ -12,6 +14,7 @@ const AUDIENCE_TABS = [
 ];
 
 export default function CategoryShowcase() {
+  const { websiteConfig } = useStore();
   const [audience, setAudience] = useState('all');
 
   const withAudience = (basePath) => {
@@ -32,24 +35,30 @@ export default function CategoryShowcase() {
 
   return (
     <section
+      id="categories"
+      data-section="Shop by Category"
       aria-labelledby="shop-by-category-heading"
-      className="relative overflow-x-clip border-y border-[#D4AF37]/40 bg-[radial-gradient(ellipse_at_top_center,#FAF6EE_0%,#F3EADB_55%,#E6D7BE_100%)] py-12 sm:py-16 lg:py-20"
+      className="relative scroll-mt-28 overflow-x-clip border-y border-[#D4AF37]/40 bg-[radial-gradient(ellipse_at_top_center,#FAF6EE_0%,#F3EADB_55%,#E6D7BE_100%)] py-12 sm:scroll-mt-36 sm:py-16 lg:py-20"
     >
       {/* Subtle Eyzora Gold & Forest Ambient Glows */}
       <div className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-[#D4AF37]/15 blur-3xl" />
       <div className="pointer-events-none absolute right-0 -bottom-24 h-72 w-72 rounded-full bg-[#2D493B]/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionRefTag num="03" label="Shop by Category" sectionId="categories" theme="light" />
         {/* Heading + Eyzora Pill Toggle */}
         <div className="flex flex-col items-center text-center">
           <p className="font-luxury text-[11px] font-bold tracking-[0.24em] text-[#9A6B16] uppercase">
-            Eyzora Optical Directory
+            {websiteConfig?.categoryEyebrow || 'Eyzora Optical Directory'}
           </p>
           <h2
             id="shop-by-category-heading"
             className="mt-1.5 font-sans text-2xl font-semibold tracking-tight text-[#16261E] sm:text-4xl"
           >
-            Shop by <span className="font-serif italic font-semibold text-[#2D493B]">Category</span>
+            {websiteConfig?.categoryTitle || 'Shop by'}{' '}
+            <span className="font-serif italic font-semibold text-[#2D493B]">
+              {websiteConfig?.categoryAccent || 'Category'}
+            </span>
           </h2>
 
           <div

@@ -17,7 +17,7 @@ export function proxy(request) {
     }
   }
 
-  if (pathname.startsWith('/account')) {
+  if (pathname.startsWith('/account') || pathname.startsWith('/checkout')) {
     if (!session) {
       const loginUrl = new URL('/login', request.url);
       loginUrl.searchParams.set('redirect', pathname);
@@ -38,5 +38,5 @@ export function proxy(request) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/account/:path*', '/login'],
+  matcher: ['/admin/:path*', '/account/:path*', '/checkout/:path*', '/login'],
 };
