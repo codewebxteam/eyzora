@@ -45,7 +45,7 @@ export default function CategoryShowcase() {
       <div className="pointer-events-none absolute right-0 -bottom-24 h-72 w-72 rounded-full bg-[#2D493B]/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionRefTag num="03" label="Shop by Category" sectionId="categories" theme="light" />
+        <SectionRefTag num="02" label="Shop by Category" sectionId="categories" theme="light" />
         {/* Heading + Eyzora Pill Toggle */}
         <div className="flex flex-col items-center text-center">
           <p className="font-luxury text-[11px] font-bold tracking-[0.24em] text-[#9A6B16] uppercase">

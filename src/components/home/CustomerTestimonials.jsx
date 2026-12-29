@@ -22,7 +22,7 @@ export default function CustomerTestimonials() {
       className="scroll-mt-28 border-t border-[#D9CCB3] bg-[#F3EADB] py-14 sm:scroll-mt-36 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionRefTag num="11" label="Patient Stories" sectionId="testimonials" theme="light" />
+        <SectionRefTag num="18" label="Patient Stories" sectionId="testimonials" theme="light" />
         <SectionHeading
           eyebrow={websiteConfig?.reviewsEyebrow || 'Patient Stories'}
           title={websiteConfig?.reviewsTitle || 'Trusted by'}

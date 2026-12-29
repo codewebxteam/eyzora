@@ -28,7 +28,7 @@ export default function TestYourEyeSection() {
       <div className="pointer-events-none absolute -top-24 left-1/3 h-80 w-80 rounded-full bg-[#D4AF37]/8 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionRefTag num="08" label="Eye Exam Studio" sectionId="eye-exam" />
+        <SectionRefTag num="17" label="Eye Exam Studio" sectionId="eye-exam" />
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left: Clinical Photo Stage (/home-images/test.png) */}
           <div className="relative lg:col-span-6">

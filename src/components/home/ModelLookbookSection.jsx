@@ -125,7 +125,7 @@ export default function ModelLookbookSection() {
       <div className="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-[#D4AF37]/15 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionRefTag num="07" label="Model Lookbook" sectionId="lookbook" theme="light" />
+        <SectionRefTag num="13" label="Model Lookbook" sectionId="lookbook" theme="light" />
         <div className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
           <SectionHeading
             eyebrow={websiteConfig?.lookbookEyebrow || 'Style Lookbook'}

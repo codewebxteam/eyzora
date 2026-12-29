@@ -38,7 +38,7 @@ export default function ContactLensesSection() {
       <div className="pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-[#D4AF37]/15 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionRefTag num="05" label="Contact Lenses" sectionId="contact-lenses" theme="light" />
+        <SectionRefTag num="06" label="Contact Lenses" sectionId="contact-lenses" theme="light" />
 
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div id="home-contact-lenses-heading">

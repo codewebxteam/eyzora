@@ -1,8 +1,7 @@
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
-import { Sparkles, ShoppingBag, MessageCircleHeart, MapPin, ArrowRight } from 'lucide-react';
+import { Sparkles, ShoppingBag, MessageCircleHeart, MapPin, ArrowUpRight } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import SectionRefTag from './SectionRefTag';
 
@@ -12,34 +11,30 @@ const WHY_PILLARS = [
   {
     num: '01',
     title: 'Premium style',
-    description: 'Frames for every mood and moment.',
+    description: 'Frames for every mood & moment.',
     href: '/shop',
-    icon: Sparkles,
-    tag: '140+ Curated Frames',
+    tag: '140+ Frames',
   },
   {
     num: '02',
     title: 'Easy shopping',
-    description: 'Simple browsing and secure checkout.',
+    description: 'Simple browsing & COD checkout.',
     href: '/cart',
-    icon: ShoppingBag,
-    tag: 'Simple COD Checkout',
+    tag: 'Quick Order',
   },
   {
     num: '03',
     title: 'Personal support',
-    description: 'Get help choosing the right frame.',
+    description: 'Optician & WhatsApp frame help.',
     href: '/contact',
-    icon: MessageCircleHeart,
-    tag: 'Optician & WhatsApp Help',
+    tag: 'Live Support',
   },
   {
     num: '04',
     title: 'Made for India',
-    description: 'Delivery across India.',
+    description: 'Fast doorstep delivery across India.',
     href: '/track-order',
-    icon: MapPin,
-    tag: 'Pan-India Shipping',
+    tag: 'Pan-India',
   },
 ];
 
@@ -52,156 +47,87 @@ export default function WhyEyzoraSection() {
           icon: PILLAR_ICONS[idx % PILLAR_ICONS.length],
           href: p.href || WHY_PILLARS[idx]?.href || '/shop',
         }))
-      : WHY_PILLARS;
-
-  const [activeIdx, setActiveIdx] = useState(0);
-  const current = pillars[activeIdx] || pillars[0];
-  const ActiveIcon = current.icon || Sparkles;
+      : WHY_PILLARS.map((p, idx) => ({
+          ...p,
+          icon: PILLAR_ICONS[idx % PILLAR_ICONS.length],
+        }));
 
   return (
     <section
       id="why-eyzora"
       data-section="Why Eyzora"
       aria-labelledby="why-eyzora-heading"
-      className="relative scroll-mt-28 overflow-hidden border-t border-[#D4AF37]/30 bg-[#16261E] py-16 sm:scroll-mt-36 sm:py-24"
+      className="relative scroll-mt-28 overflow-hidden border-t border-[#D4AF37]/30 bg-[#16261E] py-8 sm:scroll-mt-36 sm:py-11"
     >
-      {/* Subtle Ambient Golden Glow */}
-      <div className="pointer-events-none absolute top-1/2 left-1/4 h-80 w-80 -translate-y-1/2 rounded-full bg-[#D4AF37]/8 blur-3xl" />
+      {/* Subtle Ambient Gold Highlight */}
+      <div className="pointer-events-none absolute top-1/2 left-1/2 h-40 w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D4AF37]/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionRefTag num="10" label="Why Eyzora" sectionId="why-eyzora" />
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* LEFT: Typography + Circular Precision Optical Aperture Dial (No Cards) */}
-          <div className="lg:col-span-5">
-            <div className="flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-[#D4AF37]" />
-              <span className="font-luxury text-[11px] font-bold tracking-[0.28em] text-[#E8C468] uppercase">
+        <SectionRefTag num="19" label="Why Eyzora" sectionId="why-eyzora" />
+
+        {/* Compact Highlighted Header Strip */}
+        <div className="mb-5 flex flex-col gap-2 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <div className="flex items-center gap-2.5">
+              <span className="h-[1px] w-6 bg-[#D4AF37]" />
+              <span className="font-luxury text-[10px] font-bold tracking-[0.26em] text-[#E8C468] uppercase">
                 {websiteConfig?.whyEyebrow || 'Why Eyzora'}
               </span>
             </div>
-
             <h2
               id="why-eyzora-heading"
-              className="mt-3 font-display text-4xl leading-[1.05] font-semibold text-[#F3EADB] sm:text-5xl"
+              className="mt-1.5 font-display text-2xl font-semibold text-[#F3EADB] sm:text-3xl"
             >
               {websiteConfig?.whyTitleLine1 || 'Clear vision.'}{' '}
-              <span className="block italic text-gold-gradient">
+              <span className="italic text-gold-gradient">
                 {websiteConfig?.whyTitleLine2 || 'Confident you.'}
               </span>
             </h2>
-
-            {/* Circular Optometrist Trial-Lens Aperture Ring */}
-            <div className="mt-9 flex justify-center lg:justify-start">
-              <div className="relative flex h-64 w-64 items-center justify-center rounded-full border border-[#D4AF37]/45 p-4 sm:h-72 sm:w-72">
-                {/* Rotating / Dashed Outer Optical Degree Ring */}
-                <svg
-                  viewBox="0 0 240 240"
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 h-full w-full transition-transform duration-700"
-                  style={{ transform: `rotate(${activeIdx * 45}deg)` }}
-                >
-                  <circle
-                    cx="120"
-                    cy="120"
-                    r="112"
-                    fill="none"
-                    stroke="#D4AF37"
-                    strokeOpacity="0.35"
-                    strokeWidth="1"
-                    strokeDasharray="3 7"
-                  />
-                  <circle cx="120" cy="8" r="3.5" fill="#FF7F50" />
-                  <circle cx="232" cy="120" r="2.5" fill="#E8C468" />
-                </svg>
-
-                {/* Inner Focal Circle */}
-                <div className="relative flex h-full w-full flex-col items-center justify-center rounded-full border border-[#D4AF37]/30 bg-gradient-to-b from-[#1F352A]/85 to-[#13211A]/90 px-6 text-center shadow-2xl">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E55A2B]/15 text-[#FF7F50]">
-                    <ActiveIcon size={18} />
-                  </span>
-                  <span className="mt-2 font-luxury text-[10px] font-bold tracking-[0.22em] text-[#E8C468] uppercase">
-                    {current.num} · {current.tag}
-                  </span>
-                  <p className="mt-1.5 font-display text-2xl font-semibold text-[#F3EADB]">
-                    {current.title}
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#CFC4B2]">{current.description}</p>
-                </div>
-              </div>
-            </div>
           </div>
 
-          {/* RIGHT: Open Editorial Typographic Ledger Rows (Zero Cards / Zero Boxes) */}
-          <div className="lg:col-span-7">
-            <div className="border-t border-[#D4AF37]/30">
-              {pillars.map((item, idx) => {
-                const isActive = idx === activeIdx;
-                const Icon = item.icon || Sparkles;
-                return (
-                  <div
-                    key={item.num}
-                    onMouseEnter={() => setActiveIdx(idx)}
-                    onClick={() => setActiveIdx(idx)}
-                    className={`group relative cursor-pointer border-b py-6 transition-all duration-300 sm:py-7 ${
-                      isActive ? 'border-[#FF7F50]' : 'border-[#D4AF37]/25 hover:border-[#D4AF37]/65'
-                    }`}
-                  >
-                    {/* Animated Left Progress Hairline */}
-                    <span
-                      className={`absolute top-0 bottom-0 left-0 w-[3px] rounded-full transition-all duration-300 ${
-                        isActive ? 'bg-[#E55A2B] opacity-100' : 'opacity-0'
-                      }`}
+          <Link
+            href="/shop"
+            className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#D4AF37]/45 bg-[#1E3328] px-4 py-1.5 text-[11px] font-bold tracking-[0.12em] text-[#F3EADB] uppercase transition hover:border-[#E55A2B] hover:bg-[#E55A2B] hover:text-white"
+          >
+            Explore Collection <ArrowUpRight size={13} />
+          </Link>
+        </div>
+
+        {/* Highlighted 4-Pillar Editorial Divider Ribbon (Compact, Zero Tall Boxes) */}
+        <div className="grid grid-cols-1 divide-y divide-[#D4AF37]/20 border-y border-[#D4AF37]/35 bg-gradient-to-r from-[#1A2E24]/90 via-[#13211A]/95 to-[#1A2E24]/90 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+          {pillars.map((item, idx) => {
+            const Icon = item.icon || Sparkles;
+            return (
+              <Link
+                key={item.num || idx}
+                href={item.href}
+                className="group relative flex items-start gap-3.5 px-4 py-4 transition-colors duration-200 hover:bg-[#1F362A]/90 sm:px-5 sm:py-5"
+              >
+                {/* Top Active Gold Accent Line on Hover */}
+                <span className="pointer-events-none absolute top-0 right-4 left-4 h-[2px] scale-x-0 bg-gradient-to-r from-[#E55A2B] to-[#E8C468] transition-transform duration-300 group-hover:scale-x-100" />
+
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D4AF37]/40 bg-[#E55A2B]/15 text-[#FF7F50] transition group-hover:border-[#E55A2B] group-hover:bg-[#E55A2B] group-hover:text-white">
+                  <Icon size={16} />
+                </span>
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-luxury text-[10px] font-bold tracking-[0.18em] text-[#E8C468] uppercase">
+                      {item.num} · {item.tag}
+                    </span>
+                    <ArrowUpRight
+                      size={13}
+                      className="shrink-0 text-[#8CA094] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF7F50]"
                     />
-
-                    <div className="flex flex-col justify-between gap-3 pl-4 sm:flex-row sm:items-center sm:gap-6 sm:pl-6">
-                      <div className="flex items-baseline gap-4 sm:gap-6">
-                        <span
-                          className={`font-luxury text-xs font-bold tracking-widest transition ${
-                            isActive ? 'text-[#FF7F50]' : 'text-[#8CA094]'
-                          }`}
-                        >
-                          {item.num}
-                        </span>
-                        <div>
-                          <h3
-                            className={`font-display text-2xl font-semibold transition sm:text-3xl ${
-                              isActive ? 'text-[#E8C468]' : 'text-[#F3EADB] group-hover:text-[#E8C468]'
-                            }`}
-                          >
-                            {item.title}
-                          </h3>
-                          <p className="mt-1 text-xs text-[#CFC4B2] sm:text-sm">{item.description}</p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center justify-between gap-4 pl-8 sm:justify-end sm:pl-0">
-                        <span
-                          className={`inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider uppercase transition ${
-                            isActive ? 'text-[#F3EADB]' : 'text-[#7F988A]'
-                          }`}
-                        >
-                          <Icon size={13} className={isActive ? 'text-[#FF7F50]' : 'text-[#9BB0A3]'} />
-                          {item.tag}
-                        </span>
-
-                        <Link
-                          href={item.href}
-                          aria-label={`Explore ${item.title}`}
-                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition ${
-                            isActive
-                              ? 'bg-[#E55A2B] text-white'
-                              : 'border border-[#D4AF37]/35 text-[#E8C468] hover:border-[#E55A2B] hover:bg-[#E55A2B] hover:text-white'
-                          }`}
-                        >
-                          <ArrowRight size={15} />
-                        </Link>
-                      </div>
-                    </div>
                   </div>
-                );
-              })}
-            </div>
-          </div>
+                  <h3 className="mt-1 font-display text-lg font-semibold text-[#F3EADB] transition group-hover:text-[#E8C468]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-0.5 line-clamp-1 text-xs text-[#CFC4B2]">{item.description}</p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -2,8 +2,30 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, ShieldCheck, ChevronLeft, ChevronRight, Sparkles, Star } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Sparkles, Star } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
+
+const HERO_STYLISH_GLASSES = [
+  {
+    src: '/products/wiki-tortoise.jpg',
+    alt: 'Amber Tortoise Acetate Frame',
+    label: 'Acetate Rx',
+    href: '/eyeglasses',
+  },
+  {
+    src: '/products/dj-classic-sun.webp',
+    alt: 'Gold Polarized Aviator Sunglasses',
+    label: 'Polarized Sun',
+    href: '/sunglasses',
+    elevated: true,
+  },
+  {
+    src: '/products/fl-eyewear.jpg',
+    alt: 'Double-Bridge Gold Titanium Frame',
+    label: 'Titanium Edit',
+    href: '/shop',
+  },
+];
 
 const HERO_SLIDES = [
   {
@@ -217,49 +239,32 @@ export default function HeroSection() {
                 </div>
 
                 <div className="grid grid-cols-3 items-stretch gap-3.5">
-                  <Link
-                    href="/eyeglasses"
-                    className="group flex min-h-[142px] flex-col justify-between rounded-2xl border border-[#3B5A49] bg-[#16261E]/92 p-4 text-[#F3EADB] shadow-xl backdrop-blur-md transition hover:-translate-y-1 hover:border-[#FF7F50]/60"
-                  >
-                    <div className="flex items-start justify-between">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#E55A2B] px-2.5 py-0.5 text-[10px] font-bold text-white">
-                        <ShieldCheck size={11} /> Rx Ready
-                      </span>
-                      <ArrowUpRight size={16} className="text-[#FF7F50] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </div>
-                    <p className="mt-5 text-xs leading-snug font-semibold text-[#F3EADB]">
-                      Optician-verified Rx &amp; free 1.60 thin lenses.
-                    </p>
-                  </Link>
-
-                  <Link
-                    href="/blue-cut"
-                    className="group flex min-h-[142px] -translate-y-2 flex-col justify-between rounded-2xl border border-[#FF7F50]/50 bg-[#2D493B]/95 p-4 text-[#F3EADB] shadow-2xl backdrop-blur-md transition hover:-translate-y-3 hover:border-[#FF7F50]"
-                  >
-                    <div className="flex items-start justify-between">
-                      <span className="h-10 w-10 rounded-full bg-gradient-to-br from-[#FF7F50] via-[#E55A2B] to-[#C24016] shadow-lg shadow-[#E55A2B]/50 ring-4 ring-[#FF7F50]/20" />
-                      <ArrowUpRight size={16} className="text-[#FF7F50]" />
-                    </div>
-                    <div className="mt-3">
-                      <p className="text-xs font-bold text-[#F3EADB]">Blue-Cut &amp; UV400</p>
-                      <p className="mt-0.5 text-[11px] leading-snug text-[#D8CEBC]">
-                        Filters 420nm digital strain &amp; glare cleanly.
-                      </p>
-                    </div>
-                  </Link>
-
-                  <Link
-                    href="/checkout"
-                    className="group flex min-h-[142px] flex-col justify-between rounded-2xl border border-[#3B5A49] bg-[#16261E]/92 p-4 text-[#F3EADB] shadow-xl backdrop-blur-md transition hover:-translate-y-1 hover:border-[#FF7F50]/60"
-                  >
-                    <div className="flex items-start justify-between">
-                      <span className="font-display text-4xl leading-none font-bold text-[#FF7F50]">20%</span>
-                      <ArrowUpRight size={16} className="text-[#FF7F50] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </div>
-                    <p className="mt-4 text-[11px] leading-snug text-[#D8CEBC]">
-                      Off with <strong className="text-[#F3EADB]">EYZORA20</strong> &amp; Cash on Delivery across India.
-                    </p>
-                  </Link>
+                  {HERO_STYLISH_GLASSES.map((glass) => (
+                    <Link
+                      key={glass.label}
+                      href={glass.href}
+                      className={`group relative h-[142px] overflow-hidden rounded-2xl border bg-white shadow-2xl transition duration-300 ${
+                        glass.elevated
+                          ? '-translate-y-2 border-[#D4AF37]/80 hover:-translate-y-3 hover:border-[#FF7F50]'
+                          : 'border-[#D4AF37]/50 hover:-translate-y-1 hover:border-[#FF7F50]'
+                      }`}
+                    >
+                      <img
+                        src={glass.src}
+                        alt={glass.alt}
+                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#121F18]/90 via-[#16261E]/45 to-transparent" />
+                      <div className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-between gap-1.5">
+                        <span className="truncate font-luxury text-[10px] font-bold tracking-wider text-[#F3EADB] uppercase">
+                          {glass.label}
+                        </span>
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E55A2B] text-white shadow-xs transition group-hover:bg-[#FF7F50]">
+                          <ArrowUpRight size={12} />
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
               </div>
             </div>
@@ -300,48 +305,24 @@ export default function HeroSection() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5">
-            <Link
-              href="/eyeglasses"
-              className="flex min-h-[116px] flex-col justify-between rounded-2xl border border-[#385747] bg-[#16261E] p-3.5 text-[#F3EADB] shadow-md"
-            >
-              <div className="flex items-start justify-between">
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#E55A2B] px-2 py-0.5 text-[9px] font-bold text-white">
-                  <ShieldCheck size={10} /> Rx Ready
+          <div className="grid grid-cols-3 gap-2">
+            {HERO_STYLISH_GLASSES.map((glass) => (
+              <Link
+                key={`mobile-${glass.label}`}
+                href={glass.href}
+                className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-[#D4AF37]/50 bg-white shadow-md"
+              >
+                <img
+                  src={glass.src}
+                  alt={glass.alt}
+                  className="h-full w-full object-cover object-center"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#121F18]/90 to-transparent" />
+                <span className="absolute inset-x-1.5 bottom-1 truncate text-center font-luxury text-[8.5px] font-bold tracking-wider text-[#F3EADB] uppercase">
+                  {glass.label}
                 </span>
-                <ArrowUpRight size={14} className="text-[#FF7F50]" />
-              </div>
-              <p className="text-[11px] leading-snug font-semibold">
-                Optician-verified Rx &amp; free 1.60 thin lenses.
-              </p>
-            </Link>
-
-            <Link
-              href="/blue-cut"
-              className="flex min-h-[116px] flex-col justify-between rounded-2xl border border-[#FF7F50]/45 bg-[#2D493B] p-3.5 text-[#F3EADB] shadow-md"
-            >
-              <div className="flex items-start justify-between">
-                <span className="h-7 w-7 rounded-full bg-gradient-to-br from-[#FF7F50] to-[#C24016] shadow-md shadow-[#E55A2B]/40" />
-                <ArrowUpRight size={14} className="text-[#FF7F50]" />
-              </div>
-              <div>
-                <p className="text-[11px] font-bold">Blue-Cut &amp; UV400</p>
-                <p className="mt-0.5 text-[10px] leading-tight text-[#D8CEBC]">420nm digital strain shield</p>
-              </div>
-            </Link>
-
-            <Link
-              href="/checkout"
-              className="col-span-2 flex items-center justify-between rounded-2xl border border-[#385747] bg-[#16261E] px-4 py-3 text-[#F3EADB] shadow-md"
-            >
-              <div className="flex items-baseline gap-3">
-                <span className="font-display text-2xl font-bold text-[#FF7F50]">20%</span>
-                <span className="text-[11px] text-[#D8CEBC]">
-                  Off with <strong className="text-[#F3EADB]">EYZORA20</strong> · Cash on Delivery
-                </span>
-              </div>
-              <ArrowUpRight size={15} className="shrink-0 text-[#FF7F50]" />
-            </Link>
+              </Link>
+            ))}
           </div>
         </div>
       </div>

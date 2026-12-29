@@ -93,7 +93,7 @@ export default function OffersDiscountsSection() {
       <div className="pointer-events-none absolute top-0 left-1/3 h-72 w-72 rounded-full bg-[#D4AF37]/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionRefTag num="02" label="Offers & Discounts" sectionId="offers" />
+        <SectionRefTag num="05" label="Offers & Discounts" sectionId="offers" />
         <div id="offers-heading" className="mb-8">
           <SectionHeading
             eyebrow={websiteConfig?.offersEyebrow || 'Privileged Offers'}

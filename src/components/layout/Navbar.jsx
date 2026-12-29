@@ -14,6 +14,9 @@ import {
   ChevronDown,
   Package,
   ArrowUpRight,
+  Eye,
+  SunMedium,
+  Droplets,
 } from 'lucide-react';
 import { HEADER_NAV_LINKS, FRAME_GLASS_DROPDOWN_GROUPS } from '../../data/navigation';
 import { useStore } from '../../context/StoreContext';
@@ -55,7 +58,7 @@ export default function Navbar() {
 
   const isLinkActive = (item) => {
     if (item.hasDropdown) {
-      return pathname === '/shop' || pathname === '/blue-cut';
+      return pathname === '/shop';
     }
     const path = item.path;
     if (path === '/') return pathname === '/';
@@ -140,52 +143,62 @@ export default function Navbar() {
                     />
                   </button>
 
-                  {/* Multi-Column Architectural Frames & Lens Types Dropdown */}
+                  {/* Sleek Minimal Cream & Emerald Optical Lens Dropdown */}
                   {framesMenuOpen && (
-                    <div className="absolute top-full left-1/2 z-50 w-[740px] -translate-x-1/2 pt-3">
-                      <div className="overflow-hidden rounded-3xl border border-[#D4AF37]/55 bg-[#16261E] p-5 text-[#F3EADB] shadow-2xl">
-                        <div className="mb-4 flex items-center justify-between border-b border-[#355545] pb-3">
-                          <div>
-                            <p className="font-luxury text-[10px] font-bold tracking-[0.22em] text-[#E8C468] uppercase">
-                              Eyzora Frame &amp; Lens Guide
-                            </p>
-                            <p className="mt-0.5 text-xs text-[#CFC4B2]">
-                              Browse by frame silhouette, rim architecture, chassis material &amp; optical glass type
-                            </p>
-                          </div>
+                    <div className="absolute top-full right-0 z-50 w-[560px] pt-2.5">
+                      <div className="overflow-hidden rounded-2xl border border-[#D4AF37]/65 bg-[#FAF6EE]/98 p-4 text-[#16261E] shadow-[0_24px_60px_rgba(12,24,18,0.38)] backdrop-blur-xl">
+                        {/* Minimal Top Strip */}
+                        <div className="mb-3 flex items-center justify-between border-b border-[#D4AF37]/30 pb-2.5">
+                          <span className="font-luxury text-[10px] font-bold tracking-[0.22em] text-[#9A6B16] uppercase">
+                            Select Lens Type
+                          </span>
                           <Link
                             href="/shop"
                             onClick={() => setFramesMenuOpen(false)}
-                            className="inline-flex items-center gap-1 rounded-full bg-[#E55A2B] px-3.5 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#FF7F50]"
+                            className="inline-flex items-center gap-1 rounded-full bg-[#E55A2B] px-3 py-1 text-[11px] font-bold text-white transition hover:bg-[#FF7F50]"
                           >
-                            All Frames <ArrowUpRight size={13} />
+                            All Optics <ArrowUpRight size={12} />
                           </Link>
                         </div>
 
-                        <div className="grid grid-cols-3 gap-5">
-                          {FRAME_GLASS_DROPDOWN_GROUPS.map((group) => (
-                            <div key={group.title}>
-                              <p className="mb-2.5 font-luxury text-[11px] font-bold tracking-wider text-[#E8C468] uppercase">
-                                {group.title}
-                              </p>
-                              <ul className="space-y-1">
-                                {group.items.map((sub) => (
-                                  <li key={sub.label}>
-                                    <Link
-                                      href={sub.path}
-                                      onClick={() => setFramesMenuOpen(false)}
-                                      className="group block rounded-xl border border-transparent px-2.5 py-1.5 transition hover:border-[#D4AF37]/35 hover:bg-[#1F352A]"
-                                    >
-                                      <span className="block text-xs font-semibold text-[#F3EADB] group-hover:text-[#FF7F50]">
-                                        {sub.label}
-                                      </span>
-                                      <span className="block text-[10px] text-[#9BB0A3]">{sub.desc}</span>
-                                    </Link>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          ))}
+                        {/* 3 Clean Columns — Zero Extra Text */}
+                        <div className="grid grid-cols-3 gap-3.5">
+                          {FRAME_GLASS_DROPDOWN_GROUPS.map((group, gIdx) => {
+                            const GroupIcon = gIdx === 0 ? Eye : gIdx === 1 ? SunMedium : Droplets;
+                            return (
+                              <div
+                                key={group.title}
+                                className="rounded-xl border border-[#D4AF37]/25 bg-white/80 p-2.5 shadow-xs"
+                              >
+                                <div className="mb-2 flex items-center gap-1.5 border-b border-[#E8DFCF] pb-1.5">
+                                  <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#16261E] text-[#E8C468]">
+                                    <GroupIcon size={11} />
+                                  </span>
+                                  <p className="font-luxury text-[10px] font-bold tracking-wider text-[#16261E] uppercase">
+                                    {group.title}
+                                  </p>
+                                </div>
+
+                                <ul className="space-y-0.5">
+                                  {group.items.map((sub) => (
+                                    <li key={sub.label}>
+                                      <Link
+                                        href={sub.path}
+                                        onClick={() => setFramesMenuOpen(false)}
+                                        className="group flex items-center justify-between gap-1 rounded-lg px-2 py-1.5 text-[11.5px] font-semibold text-[#23392E] transition hover:bg-[#16261E] hover:text-[#F3EADB]"
+                                      >
+                                        <span className="truncate">{sub.label}</span>
+                                        <ArrowUpRight
+                                          size={11}
+                                          className="shrink-0 opacity-0 transition group-hover:text-[#FF7F50] group-hover:opacity-100"
+                                        />
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            );
+                          })}
                         </div>
                       </div>
                     </div>

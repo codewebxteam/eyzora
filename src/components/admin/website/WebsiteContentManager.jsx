@@ -27,15 +27,14 @@ const WEB_UI_TABS = [
   { id: 'products', num: '01', label: 'Products & Strip', anchor: '#products' },
   { id: 'offers', num: '02', label: 'Offers Section', anchor: '#offers' },
   { id: 'categories', num: '03', label: 'Categories', anchor: '#categories' },
-  { id: 'featured', num: '04', label: 'Featured Frames', anchor: '#featured-products' },
-  { id: 'contactlenses', num: '05', label: 'Contact Lenses', anchor: '#contact-lenses' },
-  { id: 'lens', num: '06', label: 'Lens Tech Lab', anchor: '#lens-technology' },
-  { id: 'lookbook', num: '07', label: 'Model Lookbook', anchor: '#lookbook' },
+  { id: 'featured', num: '06', label: 'Featured Frames', anchor: '#featured-products' },
+  { id: 'contactlenses', num: '07', label: 'Contact Lenses', anchor: '#contact-lenses' },
   { id: 'eyeexam', num: '08', label: 'Eye Exam Studio', anchor: '#eye-exam' },
-  { id: 'fitguide', num: '09', label: 'Fit Guide', anchor: '#face-shape-guide' },
-  { id: 'whyeyzora', num: '10', label: 'Why Eyzora', anchor: '#why-eyzora' },
-  { id: 'reviews', num: '11', label: 'Patient Stories', anchor: '#testimonials' },
-  { id: 'newsletter', num: '12', label: 'Newsletter Club', anchor: '#newsletter' },
+  { id: 'lookbook', num: '09', label: 'Model Lookbook', anchor: '#lookbook' },
+  { id: 'fitguide', num: '11', label: 'Fit Guide', anchor: '#face-shape-guide' },
+  { id: 'whyeyzora', num: '12', label: 'Why Eyzora', anchor: '#why-eyzora' },
+  { id: 'reviews', num: '13', label: 'Patient Stories', anchor: '#testimonials' },
+  { id: 'newsletter', num: '14', label: 'Newsletter Club', anchor: '#newsletter' },
 ];
 
 const inputClass =
