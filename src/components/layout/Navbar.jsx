@@ -29,7 +29,7 @@ export default function Navbar() {
   const [currentSearch, setCurrentSearch] = useState('');
   const dropdownRef = useRef(null);
 
-  const { cartCount, wishlist, setIsCartOpen, setIsSearchOpen } = useStore();
+  const { cartCount, wishlist, setIsCartOpen, setIsSearchOpen, currency, setCurrency } = useStore();
   const { user } = useAuth();
   const pathname = usePathname();
 
@@ -223,8 +223,38 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Right: Utilities + Role-Based Account / Admin + Coral Bag CTA */}
+        {/* Right: Currency Toggle + Utilities + Role-Based Account / Admin + Coral Bag CTA */}
         <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* Currency Switcher: INR Default + USD Toggle */}
+          <div
+            role="group"
+            aria-label="Currency selector"
+            className="inline-flex h-8 items-center rounded-full border border-[#D4AF37]/55 bg-white/85 p-0.5 text-[10px] font-bold shadow-xs sm:h-9 sm:text-[11px]"
+          >
+            <button
+              type="button"
+              onClick={() => setCurrency('INR')}
+              className={`rounded-full px-2 py-1 transition sm:px-2.5 ${
+                currency !== 'USD'
+                  ? 'bg-[#16261E] text-[#E8C468] shadow-xs'
+                  : 'text-[#2D493B] hover:text-[#E55A2B]'
+              }`}
+            >
+              ₹ <span className="hidden md:inline">INR</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setCurrency('USD')}
+              className={`rounded-full px-2 py-1 transition sm:px-2.5 ${
+                currency === 'USD'
+                  ? 'bg-[#16261E] text-[#E8C468] shadow-xs'
+                  : 'text-[#2D493B] hover:text-[#E55A2B]'
+              }`}
+            >
+              $ <span className="hidden md:inline">USD</span>
+            </button>
+          </div>
+
           <button
             type="button"
             onClick={() => setIsSearchOpen(true)}

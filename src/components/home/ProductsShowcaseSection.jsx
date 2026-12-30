@@ -31,7 +31,7 @@ export default function ProductsShowcaseSection() {
       className="relative scroll-mt-28 border-b border-[#D4AF37]/40 bg-[#FAF6EE] py-7 sm:scroll-mt-36 sm:py-9"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionRefTag num="01" label="Products" sectionId="products" theme="light" />
+        <SectionRefTag num="02" label="Products" sectionId="products" theme="light" />
 
         {/* Compact Header + Arrows + Shop CTA */}
         <div className="flex items-center justify-between gap-3">
@@ -94,6 +94,8 @@ export default function ProductsShowcaseSection() {
                     <img
                       src={product.images[0]}
                       alt={product.name}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                     />
                   ) : (

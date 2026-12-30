@@ -22,7 +22,7 @@ export default function ContactLensHero() {
             </h1>
 
             <p className="mt-3 text-sm leading-relaxed text-[#CFC4B2] sm:text-base">
-              High oxygen permeability (110+ Dk/t) engineered with hyaluronic moisture lock for 16-hour comfort across Indian weather and AC office environments.
+              High oxygen permeability (110+ Dk/t) engineered with hyaluronic moisture lock for 16-hour comfort in warm humid climates and AC office environments worldwide.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2.5">

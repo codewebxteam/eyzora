@@ -9,7 +9,7 @@ const CRAFT_PANELS = [
     tag: 'Signature Kit',
     title: 'Atelier Case & Cloth',
     href: '/shop',
-    span: 'lg:col-span-6',
+    span: 'sm:col-span-2 lg:col-span-6',
   },
   {
     src: '/home-images/posters/poster-craft-hinge.jpg',
@@ -40,16 +40,18 @@ export default function FrameCraftVisualShowcase() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionRefTag num="14" label="Craft & Packaging" sectionId="material-craft" />
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
           {CRAFT_PANELS.map((panel) => (
             <Link
               key={panel.title}
               href={panel.href}
-              className={`group relative block aspect-[16/10] overflow-hidden rounded-3xl border border-[#D4AF37]/50 bg-[#0F1B15] shadow-xl transition duration-300 hover:border-[#FF7F50] lg:aspect-auto lg:h-[300px] ${panel.span}`}
+              className={`group relative block aspect-[4/3] overflow-hidden rounded-2xl border border-[#D4AF37]/50 bg-[#0F1B15] shadow-xl transition duration-300 hover:border-[#FF7F50] sm:aspect-[16/10] sm:rounded-3xl lg:aspect-auto lg:h-[300px] ${panel.span}`}
             >
               <img
                 src={panel.src}
                 alt={panel.alt}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1712]/90 via-transparent to-transparent" />

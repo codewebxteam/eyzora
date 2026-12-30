@@ -40,8 +40,8 @@ export const POLICIES = {
         body: 'Non-prescription frames ship within 24 hours. Single Vision & Blue-Cut prescription glasses ship within 2–3 business days after optician verification.',
       },
       {
-        heading: '2. Delivery Coverage & Charges',
-        body: 'Free insured shipping on orders above ₹2,500. Orders below ₹2,500 carry a flat ₹99 shipping fee. Metro cities receive delivery in 2–4 days with live tracking IDs.',
+        heading: '2. India & International Delivery Coverage',
+        body: 'Free insured shipping within India on orders above ₹2,500 (approx. $29 USD); standard domestic fee is ₹99. Metro Indian cities receive delivery in 2–4 days, and international DHL/FedEx express shipments arrive in 5–8 business days with live tracking IDs.',
       },
     ],
   },

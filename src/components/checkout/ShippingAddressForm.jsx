@@ -47,13 +47,13 @@ export default function ShippingAddressForm({ address, onChange }) {
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-[#F3EADB]">Mobile Number *</label>
+          <label className="block text-xs font-semibold text-[#F3EADB]">Mobile / Phone Number *</label>
           <input
             type="tel"
             required
             value={address.phone}
             onChange={(e) => onChange('phone', e.target.value)}
-            placeholder="+91 98XXXXXXXX"
+            placeholder="+91 98XXXXXXXX / +1 555..."
             className="mt-1.5 w-full rounded-xl border border-[#3B5C4B] bg-[#16261E] px-4 py-2.5 text-sm text-[#F3EADB] placeholder-[#8CA094] focus:border-[#D4AF37] focus:outline-none"
           />
         </div>
@@ -80,15 +80,14 @@ export default function ShippingAddressForm({ address, onChange }) {
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-[#F3EADB]">6-Digit Pincode *</label>
+          <label className="block text-xs font-semibold text-[#F3EADB]">Pincode / Postal ZIP Code *</label>
           <input
             type="text"
             required
-            maxLength={6}
-            pattern="\d{6}"
+            maxLength={12}
             value={address.pincode}
-            onChange={(e) => onChange('pincode', e.target.value.replace(/\D/g, ''))}
-            placeholder="274204"
+            onChange={(e) => onChange('pincode', e.target.value.toUpperCase())}
+            placeholder="274204 / 10001 / SW1A"
             className="mt-1.5 w-full rounded-xl border border-[#3B5C4B] bg-[#16261E] px-4 py-2.5 text-sm text-[#F3EADB] placeholder-[#8CA094] focus:border-[#D4AF37] focus:outline-none"
           />
         </div>

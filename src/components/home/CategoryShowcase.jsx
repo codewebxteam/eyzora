@@ -45,7 +45,7 @@ export default function CategoryShowcase() {
       <div className="pointer-events-none absolute right-0 -bottom-24 h-72 w-72 rounded-full bg-[#2D493B]/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionRefTag num="02" label="Shop by Category" sectionId="categories" theme="light" />
+        <SectionRefTag num="04" label="Shop by Category" sectionId="categories" theme="light" />
         {/* Heading + Eyzora Pill Toggle */}
         <div className="flex flex-col items-center text-center">
           <p className="font-luxury text-[11px] font-bold tracking-[0.24em] text-[#9A6B16] uppercase">
@@ -288,7 +288,7 @@ export default function CategoryShowcase() {
               </Link>
             </div>
 
-            {/* Sub-Column 2: Women (Cream-Gold), Kids (Deep Forest), Contact Lenses (Ivory) */}
+            {/* Sub-Column 2: Women (Cream-Gold), Kids (Deep Forest), Reading Glasses (Ivory) */}
             <div className="flex flex-col justify-between gap-3.5 sm:col-span-6">
               {/* WOMEN Card — Warm Cream & Royal Gold Card */}
               <Link
@@ -352,27 +352,27 @@ export default function CategoryShowcase() {
                 </div>
               </Link>
 
-              {/* Contact Lenses — Cream & Hydrogel Real Photo */}
+              {/* Reading & Power Glasses — Cream Real Optical Photo */}
               <Link
-                href="/shop?category=contact-lenses"
+                href={withAudience('/shop?category=eyeglasses')}
                 className={`group relative flex min-h-[104px] flex-1 origin-center items-center justify-between gap-3 overflow-hidden rounded-2xl border bg-gradient-to-r from-[#FFFFFF] via-[#FAF6EE] to-[#ECE0CA] p-3.5 transition-all duration-300 ease-out ${getCardMotionClass(
-                  'contacts',
+                  'reading',
                   'border-[#D4AF37]/50'
                 )}`}
               >
                 <div className="relative z-10 pr-1">
                   <h3 className="leading-tight text-[#16261E]">
                     <span className="block font-serif text-lg font-semibold italic text-[#2D493B] sm:text-xl">
-                      Contact
+                      Reading
                     </span>
-                    <span className="block text-sm font-medium sm:text-base">Lenses</span>
+                    <span className="block text-sm font-medium sm:text-base">Glasses</span>
                   </h3>
                 </div>
 
                 <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-[#D4AF37]/45 bg-white shadow-xs">
                   <img
-                    src="/products/contact-lens.jpg"
-                    alt="Hydrogel Contact Lenses"
+                    src="/products/fl-reading.jpg"
+                    alt="Lightweight Reading & Power Glasses"
                     className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>

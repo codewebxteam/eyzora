@@ -65,7 +65,7 @@ export default function InteractiveLookStoryReel() {
       className="relative scroll-mt-28 border-y border-[#D4AF37]/30 bg-[#16261E] py-12 sm:scroll-mt-36 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionRefTag num="08" label="Editorial Gallery" />
+        <SectionRefTag num="06" label="Editorial Gallery" />
 
         <div className="mb-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
@@ -99,31 +99,33 @@ export default function InteractiveLookStoryReel() {
           {/* Main Interactive Poster Stage */}
           <Link
             href={active.href}
-            className="group relative block aspect-[4/3] overflow-hidden rounded-3xl border border-[#D4AF37]/55 bg-[#0F1B15] shadow-2xl lg:col-span-7 lg:aspect-auto lg:h-[440px]"
+            className="group relative block aspect-[4/3] overflow-hidden rounded-2xl border border-[#D4AF37]/55 bg-[#0F1B15] shadow-2xl sm:rounded-3xl lg:col-span-7 lg:aspect-auto lg:h-[440px]"
           >
             <img
               src={active.src}
               alt={active.title}
-              className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover object-[center_20%] transition-transform duration-700 group-hover:scale-105"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1712]/90 via-transparent to-[#0D1712]/15" />
 
-            <span className="absolute top-4 left-4 rounded-full border border-[#D4AF37]/55 bg-[#16261E]/85 px-3 py-1 font-luxury text-[10px] font-bold tracking-wider text-[#E8C468] uppercase backdrop-blur-sm">
+            <span className="absolute top-3 left-3 rounded-full border border-[#D4AF37]/55 bg-[#16261E]/85 px-3 py-1 font-luxury text-[10px] font-bold tracking-wider text-[#E8C468] uppercase backdrop-blur-sm sm:top-4 sm:left-4">
               {active.tag}
             </span>
 
-            <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3">
-              <h3 className="font-display text-3xl font-semibold text-[#F3EADB] sm:text-4xl">
+            <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 sm:inset-x-5 sm:bottom-5">
+              <h3 className="font-display text-2xl font-semibold text-[#F3EADB] sm:text-4xl">
                 {active.title}
               </h3>
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#E55A2B] px-4 py-2 text-xs font-bold text-white shadow-lg transition group-hover:bg-[#FF7F50]">
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#E55A2B] px-3.5 py-2 text-[11px] font-bold text-white shadow-lg transition group-hover:bg-[#FF7F50] sm:px-4 sm:text-xs">
                 Shop Look <ArrowUpRight size={14} />
               </span>
             </div>
           </Link>
 
           {/* Right: 6 Interactive Click-to-Preview Poster Thumbnails */}
-          <div className="grid grid-cols-3 gap-3 lg:col-span-5 lg:grid-cols-2">
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:col-span-5 lg:grid-cols-2">
             {STORY_POSTERS.map((poster, idx) => {
               const selected = idx === activeIdx;
               return (
@@ -131,7 +133,7 @@ export default function InteractiveLookStoryReel() {
                   key={poster.id}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
-                  className={`group relative aspect-[4/3] overflow-hidden rounded-2xl border text-left transition duration-300 ${
+                  className={`group relative aspect-[4/3] overflow-hidden rounded-xl border text-left transition duration-300 sm:rounded-2xl ${
                     selected
                       ? 'border-[#E55A2B] ring-2 ring-[#E55A2B]/80 shadow-xl'
                       : 'border-[#355545] opacity-80 hover:border-[#D4AF37] hover:opacity-100'
@@ -140,10 +142,12 @@ export default function InteractiveLookStoryReel() {
                   <img
                     src={poster.src}
                     alt={poster.title}
-                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#0D1712]/90 to-transparent" />
-                  <span className="absolute inset-x-2.5 bottom-2 truncate text-[11px] font-bold text-[#F3EADB]">
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0D1712]/95 via-[#0D1712]/45 to-transparent" />
+                  <span className="absolute inset-x-2 bottom-1.5 truncate text-[10px] font-bold text-[#F3EADB] sm:inset-x-2.5 sm:bottom-2 sm:text-[11px]">
                     {poster.title}
                   </span>
                 </button>

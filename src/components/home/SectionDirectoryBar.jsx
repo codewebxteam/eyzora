@@ -5,18 +5,18 @@ import { Compass } from 'lucide-react';
 
 export const HOME_SECTIONS = [
   { id: 'hero', num: '00', label: 'Hero' },
-  { id: 'products', num: '01', label: 'Products' },
-  { id: 'categories', num: '02', label: 'Categories' },
+  { id: 'offers', num: '01', label: 'Offers' },
+  { id: 'products', num: '02', label: 'Products' },
   { id: 'atelier-campaigns', num: '03', label: 'Campaigns' },
-  { id: 'wear-the-trend', num: '04', label: 'Trends' },
-  { id: 'offers', num: '05', label: 'Offers' },
-  { id: 'contact-lenses', num: '06', label: 'Contact Lenses' },
+  { id: 'categories', num: '04', label: 'Categories' },
+  { id: 'contact-lenses', num: '05', label: 'Contact Lenses' },
+  { id: 'visual-stories', num: '06', label: 'Spotlight' },
   { id: 'kids-and-screen', num: '07', label: 'Kids & Screen' },
-  { id: 'visual-stories', num: '08', label: 'Spotlight' },
-  { id: 'sun-and-street', num: '09', label: 'Street & Sun' },
-  { id: 'featured-products', num: '10', label: 'Featured' },
-  { id: 'visual-moods', num: '11', label: 'Style Posters' },
-  { id: 'editorial-filmstrip', num: '12', label: 'Filmstrip' },
+  { id: 'featured-products', num: '08', label: 'Featured' },
+  { id: 'wear-the-trend', num: '09', label: 'Trends' },
+  { id: 'editorial-filmstrip', num: '10', label: 'Filmstrip' },
+  { id: 'sun-and-street', num: '11', label: 'Street & Sun' },
+  { id: 'visual-moods', num: '12', label: 'Style Posters' },
   { id: 'lookbook', num: '13', label: 'Lookbook' },
   { id: 'material-craft', num: '14', label: 'Craft' },
   { id: 'frame-archetypes', num: '15', label: 'Archetypes' },
@@ -28,7 +28,7 @@ export const HOME_SECTIONS = [
 ];
 
 export default function SectionDirectoryBar() {
-  const [activeId, setActiveId] = useState('products');
+  const [activeId, setActiveId] = useState('offers');
 
   useEffect(() => {
     const observer = new IntersectionObserver(

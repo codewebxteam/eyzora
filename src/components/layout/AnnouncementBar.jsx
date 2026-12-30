@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Sparkles, Truck } from 'lucide-react';
+import { Sparkles, Globe2 } from 'lucide-react';
 
 export default function AnnouncementBar() {
   return (
@@ -13,8 +13,8 @@ export default function AnnouncementBar() {
         </span>
         <span className="text-[#F3EADB]/40">·</span>
         <span className="inline-flex items-center gap-1 truncate font-medium text-[#F3EADB]">
-          <Truck size={12} className="shrink-0 text-[#FF7F50]" />
-          <span>COD Available</span>
+          <Globe2 size={12} className="shrink-0 text-[#FF7F50]" />
+          <span>India &amp; Global Delivery · ₹ / $</span>
         </span>
         <span className="hidden text-[#F3EADB]/40 md:inline">|</span>
         <Link href="/account?tab=orders" className="hidden font-semibold text-[#FF7F50] underline-offset-4 hover:underline md:inline">

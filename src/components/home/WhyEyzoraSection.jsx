@@ -31,10 +31,10 @@ const WHY_PILLARS = [
   },
   {
     num: '04',
-    title: 'Made for India',
-    description: 'Fast doorstep delivery across India.',
+    title: 'India & Global',
+    description: 'Doorstep delivery in India & worldwide.',
     href: '/track-order',
-    tag: 'Pan-India',
+    tag: 'Worldwide',
   },
 ];
 

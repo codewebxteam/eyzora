@@ -30,9 +30,20 @@ export const metadata = {
   },
   description:
     'Eyzora International: Prescription eyeglasses, polarized sunglasses, blue-cut computer frames, contact lenses, Cash on Delivery & clinical eye exams.',
-  icons: {
-    icon: '/logo.png',
+  manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    title: 'Eyzora',
+    statusBarStyle: 'black-translucent',
   },
+  icons: {
+    icon: '/icon-192.png',
+    apple: '/icon-192.png',
+  },
+};
+
+export const viewport = {
+  themeColor: '#16261E',
 };
 
 export default async function RootLayout({ children }) {

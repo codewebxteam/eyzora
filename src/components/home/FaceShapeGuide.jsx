@@ -88,6 +88,8 @@ export default function FaceShapeGuide() {
         <img
           src={fitBg}
           alt=""
+          loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover object-center md:h-[100vw] md:w-[1020px] md:max-w-none md:shrink-0 md:rotate-90 lg:w-[900px]"
         />
       </div>
@@ -195,6 +197,8 @@ export default function FaceShapeGuide() {
               <img
                 src={matchPhoto.src}
                 alt={matchPhoto.alt}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover object-center transition-all duration-300"
               />
             </div>

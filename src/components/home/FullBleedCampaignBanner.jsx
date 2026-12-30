@@ -12,6 +12,7 @@ export default function FullBleedCampaignBanner({
   ctaLabel = 'Shop Collection',
   ctaHref = '/shop',
   tagBadge,
+  imagePosition = 'object-right sm:object-center',
 }) {
   return (
     <section
@@ -20,15 +21,17 @@ export default function FullBleedCampaignBanner({
       aria-label={sectionName}
       className="relative w-full scroll-mt-28 overflow-hidden border-y border-[#D4AF37]/35 bg-[#0F1B15] sm:scroll-mt-36"
     >
-      <Link href={ctaHref} className="group relative block h-[290px] w-full sm:h-[390px] lg:h-[460px]">
+      <Link href={ctaHref} className="group relative block h-[280px] w-full sm:h-[390px] lg:h-[460px]">
         <img
           src={imageSrc}
           alt={imageAlt}
-          className="h-full w-full object-cover object-right transition-transform duration-700 group-hover:scale-[1.03] sm:object-center"
+          loading="lazy"
+          decoding="async"
+          className={`h-full w-full object-cover ${imagePosition} transition-transform duration-700 group-hover:scale-[1.03]`}
         />
 
         {/* Subtle Left Gradient Scrim so White/Gold Text Reads Effortlessly Over Negative Space */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0E1913]/95 via-[#0E1913]/65 to-transparent sm:w-[75%]" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0E1913]/95 via-[#0E1913]/70 to-[#0E1913]/20 sm:w-[75%] sm:via-[#0E1913]/65 sm:to-transparent" />
 
         <div className="absolute inset-0 mx-auto flex max-w-7xl flex-col justify-center px-5 sm:px-8 lg:px-10">
           <div className="max-w-md space-y-2.5 sm:space-y-3.5">

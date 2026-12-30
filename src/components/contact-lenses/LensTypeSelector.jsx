@@ -4,8 +4,10 @@ import Badge from '../common/Badge';
 import StarRating from '../common/StarRating';
 import EyewearVisual from '../common/EyewearVisual';
 import { formatPrice } from '../../utils/formatPrice';
+import { useStore } from '../../context/StoreContext';
 
 export default function LensTypeSelector({ products, selectedId, onSelect }) {
+  useStore();
   return (
     <div className="grid gap-5 md:grid-cols-3">
       {products.map((item) => {

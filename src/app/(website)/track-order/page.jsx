@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Search, Truck, Package, CheckCircle2, Copy, Check, ArrowRight, User, ShoppingBag } from 'lucide-react';
 import { useAuth } from '../../../context/AuthContext';
+import { useStore } from '../../../context/StoreContext';
 import { searchUserOrders } from '../../../lib/orders';
 import { formatPrice } from '../../../utils/formatPrice';
 import Breadcrumb from '../../../components/common/Breadcrumb';
@@ -13,6 +14,7 @@ const ORDER_STEPS = ['Placed', 'Confirmed', 'Processing', 'Shipped', 'Delivered'
 
 function TrackOrderContent() {
   const { user, isAuthenticated } = useAuth();
+  useStore();
   const searchParams = useSearchParams();
   const initialQuery = searchParams.get('id') || '';
 

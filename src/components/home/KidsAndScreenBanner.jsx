@@ -35,12 +35,14 @@ export default function KidsAndScreenBanner() {
             <Link
               key={poster.title}
               href={poster.href}
-              className="group relative block aspect-[16/10] overflow-hidden rounded-3xl border border-[#D4AF37]/55 bg-[#16261E] shadow-xl transition duration-500 hover:border-[#E55A2B]"
+              className="group relative block aspect-[4/3] overflow-hidden rounded-2xl border border-[#D4AF37]/55 bg-[#16261E] shadow-xl transition duration-500 hover:border-[#E55A2B] sm:aspect-[16/10] sm:rounded-3xl"
             >
               <img
                 src={poster.src}
                 alt={poster.alt}
-                className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover object-[center_20%] transition-transform duration-700 group-hover:scale-105"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1712]/90 via-transparent to-[#0D1712]/10" />
 

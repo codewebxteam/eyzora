@@ -35,11 +35,13 @@ export default function AtelierPosterBanner() {
             <Link
               key={poster.title}
               href={poster.href}
-              className="group relative block aspect-[16/10] overflow-hidden rounded-3xl border border-[#D4AF37]/50 bg-[#0F1B15] shadow-2xl transition duration-500 hover:border-[#FF7F50]"
+              className="group relative block aspect-[4/3] overflow-hidden rounded-2xl border border-[#D4AF37]/50 bg-[#0F1B15] shadow-2xl transition duration-500 hover:border-[#FF7F50] sm:aspect-[16/10] sm:rounded-3xl"
             >
               <img
                 src={poster.src}
                 alt={poster.alt}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1712]/90 via-transparent to-[#0D1712]/15" />

@@ -64,7 +64,7 @@ export default function FounderSpotlight() {
               Eyzora International began with a straightforward observation: for too long, eyewear buyers had to choose between inflated boutique markups and hastily fitted prescription glasses that fatigued their eyes by evening.
             </p>
             <p>
-              Our mission was to unite clinical-grade optometry with refined, architectural frame design—pairing lightweight Japanese beta-titanium and cured Italian acetate with optometrist-checked 0.01D prescriptions and German multi-layer coatings, delivered transparently across India.
+              Our mission was to unite clinical-grade optometry with refined, architectural frame design—pairing lightweight Japanese beta-titanium and cured Italian acetate with optometrist-checked 0.01D prescriptions and German multi-layer coatings, delivered transparently across India and international markets.
             </p>
           </div>
 

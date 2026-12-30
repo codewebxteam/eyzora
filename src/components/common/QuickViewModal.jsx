@@ -4,13 +4,13 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { X, Check, Ruler, ArrowRight } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
-import { formatPrice } from '../../utils/formatPrice';
+import { formatPrice, formatUsdApprox } from '../../utils/formatPrice';
 import EyewearVisual from './EyewearVisual';
 import StarRating from './StarRating';
 import Badge from './Badge';
 
 export default function QuickViewModal() {
-  const { quickViewProduct, setQuickViewProduct, addToCart } = useStore();
+  const { quickViewProduct, setQuickViewProduct, addToCart, currency } = useStore();
   const [colorIdx, setColorIdx] = useState(0);
 
   if (!quickViewProduct) return null;
@@ -85,6 +85,11 @@ export default function QuickViewModal() {
                 <span className="text-xl font-bold text-[#F3EADB]">{formatPrice(product.price)}</span>
                 {product.mrp && (
                   <span className="text-xs text-[#9BB0A3] line-through">{formatPrice(product.mrp)}</span>
+                )}
+                {currency !== 'USD' && (
+                  <span className="text-[11px] font-semibold text-[#E8C468]">
+                    ({formatUsdApprox(product.price)})
+                  </span>
                 )}
               </div>
               <StarRating rating={product.rating} count={product.reviewCount} />

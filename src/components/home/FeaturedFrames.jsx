@@ -4,7 +4,7 @@ import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, ArrowUpRight, Sparkles } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
-import { formatPrice } from '../../utils/formatPrice';
+import { formatPrice, formatUsdApprox } from '../../utils/formatPrice';
 import EyewearVisual from '../common/EyewearVisual';
 import SectionRefTag from './SectionRefTag';
 
@@ -43,7 +43,7 @@ function getSlotStyle(offset) {
 }
 
 export default function FeaturedFrames() {
-  const { catalogProducts, websiteConfig } = useStore();
+  const { catalogProducts, websiteConfig, currency } = useStore();
 
   const featuredProducts = useMemo(() => {
     const selectedIds = websiteConfig?.featuredProductIds || [];
@@ -89,7 +89,7 @@ export default function FeaturedFrames() {
       <div className="pointer-events-none absolute top-1/3 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-[#D4AF37]/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionRefTag num="10" label="Featured Products" sectionId="featured-products" />
+        <SectionRefTag num="08" label="Featured Products" sectionId="featured-products" />
         {/* Centered Header */}
         <div className="flex flex-col items-center text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/40 bg-[#1F352A] px-3.5 py-1 font-luxury text-[10px] font-bold tracking-[0.22em] text-[#E8C468] uppercase">
@@ -131,6 +131,8 @@ export default function FeaturedFrames() {
                     <img
                       src={product.portrait}
                       alt={product.name}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0D1712] via-[#16261E]/35 to-transparent" />
@@ -176,6 +178,11 @@ export default function FeaturedFrames() {
                             {product.mrp > product.price && (
                               <span className="ml-1 text-[10px] font-normal text-[#6B7A72] line-through">
                                 {formatPrice(product.mrp)}
+                              </span>
+                            )}
+                            {currency !== 'USD' && (
+                              <span className="ml-1.5 text-[10px] font-bold text-[#9A6B16]">
+                                ({formatUsdApprox(product.price)})
                               </span>
                             )}
                           </p>

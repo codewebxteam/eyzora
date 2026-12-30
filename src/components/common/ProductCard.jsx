@@ -4,13 +4,13 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Eye, Heart, ShoppingBag } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
-import { formatPrice } from '../../utils/formatPrice';
+import { formatPrice, formatUsdApprox } from '../../utils/formatPrice';
 import EyewearVisual from './EyewearVisual';
 import Badge from './Badge';
 import StarRating from './StarRating';
 
 export default function ProductCard({ product }) {
-  const { wishlist, toggleWishlist, addToCart, setQuickViewProduct } = useStore();
+  const { wishlist, toggleWishlist, addToCart, setQuickViewProduct, currency } = useStore();
   const [selectedColorIdx, setSelectedColorIdx] = useState(0);
 
   const activeColor = product.colors[selectedColorIdx] || product.colors[0];
@@ -130,10 +130,15 @@ export default function ProductCard({ product }) {
 
         <div className="mt-4 flex items-center justify-between border-t border-[#355545] pt-3.5">
           <div>
-            <div className="flex items-baseline gap-2">
+            <div className="flex flex-wrap items-baseline gap-1.5">
               <span className="text-base font-bold text-[#F3EADB]">{formatPrice(product.price)}</span>
               {product.mrp && (
                 <span className="text-xs text-[#9BB0A3] line-through">{formatPrice(product.mrp)}</span>
+              )}
+              {currency !== 'USD' && (
+                <span className="rounded bg-[#16261E] px-1.5 py-0.5 text-[10px] font-semibold text-[#E8C468]">
+                  {formatUsdApprox(product.price)}
+                </span>
               )}
             </div>
             <p className={`text-[10px] font-semibold ${outOfStock ? 'text-[#FF7F50]' : 'text-[#A6D3BA]'}`}>

@@ -21,6 +21,7 @@ import {
   adminFetchSetting,
   decrementCatalogStock,
 } from '../lib/adminStore';
+import { setActiveCurrency } from '../utils/formatPrice';
 
 const StoreContext = createContext(null);
 
@@ -46,6 +47,23 @@ export function StoreProvider({ children }) {
   const [prescriptions, setPrescriptions] = useLocalStorage('eyzora_rx', []);
   const [appointments, setAppointments] = useLocalStorage('eyzora_appointments', []);
   const [appliedCoupon, setAppliedCoupon] = useLocalStorage('eyzora_coupon', null);
+  const [currency, setCurrencyState] = useLocalStorage('eyzora_currency', 'INR');
+
+  useEffect(() => {
+    setActiveCurrency(currency);
+  }, [currency]);
+
+  const setCurrency = useCallback(
+    (next) => {
+      const normalized = next === 'USD' ? 'USD' : 'INR';
+      setActiveCurrency(normalized);
+      setCurrencyState(normalized);
+    },
+    [setCurrencyState]
+  );
+
+  // Sync module formatter on mount/render in case hydration switches back to stored preference
+  setActiveCurrency(currency);
 
   // Live Storefront <-> Admin synced states
   const [catalogProducts, setCatalogProducts] = useState(PRODUCTS);
@@ -354,6 +372,8 @@ export function StoreProvider({ children }) {
 
   const value = {
     user: authUser,
+    currency,
+    setCurrency,
     catalogProducts,
     coupons: activeCoupons,
     websiteConfig,

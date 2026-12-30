@@ -44,7 +44,7 @@ export default function WearTheTrendStrip() {
       className="relative scroll-mt-28 border-y border-[#D4AF37]/40 bg-[#FAF6EE] py-10 sm:scroll-mt-36 sm:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionRefTag num="04" label="Wear The Trend" theme="light" />
+        <SectionRefTag num="09" label="Wear The Trend" theme="light" />
 
         <div className="flex items-end justify-between gap-4">
           <h2 className="font-sans text-2xl font-semibold tracking-tight text-[#16261E] sm:text-4xl">
@@ -59,7 +59,7 @@ export default function WearTheTrendStrip() {
         </div>
 
         {/* 6-Card Horizontal / Grid Visual Trend Gallery */}
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
+        <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-6 lg:gap-4">
           {TREND_CARDS.map((card) => (
             <Link
               key={card.title}
@@ -69,11 +69,13 @@ export default function WearTheTrendStrip() {
               <img
                 src={card.src}
                 alt={card.title}
-                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-105"
               />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0D1712]/95 via-[#16261E]/50 to-transparent" />
-              <div className="absolute inset-x-2.5 bottom-3 flex items-center justify-between gap-1.5">
-                <span className="truncate font-display text-base font-semibold text-[#F3EADB] sm:text-lg">
+              <div className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-between gap-1.5 sm:bottom-3">
+                <span className="truncate font-display text-sm font-semibold text-[#F3EADB] sm:text-lg">
                   {card.title}
                 </span>
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E55A2B] text-white transition group-hover:bg-[#FF7F50]">

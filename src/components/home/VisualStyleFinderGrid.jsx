@@ -64,30 +64,32 @@ export default function VisualStyleFinderGrid() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:gap-5">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:gap-5">
           {ARCHETYPES.map((item) => (
             <Link
               key={item.title}
               href={item.href}
-              className="group relative block aspect-[16/10] overflow-hidden rounded-2xl border border-[#D4AF37]/50 bg-[#16261E] shadow-md transition duration-300 hover:-translate-y-1 hover:border-[#E55A2B] hover:shadow-xl sm:rounded-3xl"
+              className="group relative block aspect-[4/3] overflow-hidden rounded-2xl border border-[#D4AF37]/50 bg-[#16261E] shadow-md transition duration-300 hover:-translate-y-1 hover:border-[#E55A2B] hover:shadow-xl sm:aspect-[16/10] sm:rounded-3xl"
             >
               <img
                 src={item.src}
                 alt={item.title}
-                className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover object-[center_20%] transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1712]/90 via-[#16261E]/20 to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1712]/90 via-[#16261E]/25 to-transparent" />
 
-              <span className="absolute top-2.5 left-2.5 rounded-full border border-[#D4AF37]/55 bg-[#16261E]/85 px-2.5 py-0.5 font-luxury text-[9px] font-bold tracking-wider text-[#E8C468] uppercase backdrop-blur-xs">
+              <span className="absolute top-2 left-2 rounded-full border border-[#D4AF37]/55 bg-[#16261E]/85 px-2 py-0.5 font-luxury text-[8.5px] font-bold tracking-wider text-[#E8C468] uppercase backdrop-blur-xs sm:top-2.5 sm:left-2.5 sm:px-2.5 sm:text-[9px]">
                 {item.tag}
               </span>
 
-              <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2">
-                <span className="truncate font-display text-base font-semibold text-[#F3EADB] sm:text-xl">
+              <div className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-between gap-1.5 sm:inset-x-3 sm:bottom-3 sm:gap-2">
+                <span className="truncate font-display text-sm font-semibold text-[#F3EADB] sm:text-xl">
                   {item.title}
                 </span>
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E55A2B] text-white transition group-hover:bg-[#FF7F50]">
-                  <ArrowUpRight size={13} />
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E55A2B] text-white transition group-hover:bg-[#FF7F50] sm:h-7 sm:w-7">
+                  <ArrowUpRight size={12} />
                 </span>
               </div>
             </Link>

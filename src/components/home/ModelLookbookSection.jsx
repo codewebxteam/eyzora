@@ -162,7 +162,7 @@ export default function ModelLookbookSection() {
         </div>
 
         {/* 8-Model Staggered Editorial Grid */}
-        <div className="mt-10 grid grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-4 md:pb-6">
+        <div className="mt-8 grid grid-cols-2 gap-2.5 sm:mt-10 sm:gap-5 md:grid-cols-4 md:pb-6">
           {visibleLooks.map((look, idx) => (
             <article
               key={look.id}
@@ -174,6 +174,8 @@ export default function ModelLookbookSection() {
                 <img
                   src={look.src}
                   alt={look.title}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E1913] via-[#16261E]/25 to-transparent" />
@@ -186,9 +188,10 @@ export default function ModelLookbookSection() {
                 />
 
                 {/* Top Tag + Quick Zoom Button */}
-                <div className="pointer-events-none absolute inset-x-2.5 top-2.5 z-20 flex items-center justify-between gap-1.5 sm:inset-x-3.5 sm:top-3.5">
-                  <span className="inline-flex items-center gap-1 rounded-full border border-[#D4AF37]/55 bg-[#16261E]/85 px-2.5 py-0.5 font-luxury text-[9px] font-bold tracking-wider text-[#E8C468] uppercase backdrop-blur-sm sm:text-[10px]">
-                    <Sparkles size={10} className="text-[#FF7F50]" /> {look.tag}
+                <div className="pointer-events-none absolute inset-x-2 top-2 z-20 flex items-center justify-between gap-1 sm:inset-x-3.5 sm:top-3.5 sm:gap-1.5">
+                  <span className="inline-flex max-w-[75%] items-center gap-1 truncate rounded-full border border-[#D4AF37]/55 bg-[#16261E]/85 px-2 py-0.5 font-luxury text-[8.5px] font-bold tracking-wider text-[#E8C468] uppercase backdrop-blur-sm sm:px-2.5 sm:text-[10px]">
+                    <Sparkles size={9} className="shrink-0 text-[#FF7F50]" />
+                    <span className="truncate">{look.tag}</span>
                   </span>
 
                   <button
@@ -199,19 +202,19 @@ export default function ModelLookbookSection() {
                       setLightboxIdx(idx);
                     }}
                     aria-label={`Preview ${look.title}`}
-                    className="pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full border border-white/40 bg-[#16261E]/80 text-[#F3EADB] backdrop-blur-sm transition hover:border-[#E55A2B] hover:bg-[#E55A2B]"
+                    className="pointer-events-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/40 bg-[#16261E]/80 text-[#F3EADB] backdrop-blur-sm transition hover:border-[#E55A2B] hover:bg-[#E55A2B] sm:h-8 sm:w-8"
                   >
-                    <Eye size={14} />
+                    <Eye size={13} />
                   </button>
                 </div>
 
                 {/* Bottom Caption + Shop Link Indicator */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-3 sm:p-4">
-                  <h3 className="font-display text-base leading-tight font-semibold text-[#F3EADB] sm:text-xl">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-2.5 sm:p-4">
+                  <h3 className="truncate font-display text-sm leading-tight font-semibold text-[#F3EADB] sm:text-xl">
                     {look.title}
                   </h3>
-                  <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-[#FF7F50] transition group-hover:text-[#E8C468] sm:text-xs">
-                    Shop This Look <ArrowUpRight size={13} />
+                  <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold text-[#FF7F50] transition group-hover:text-[#E8C468] sm:mt-2 sm:text-xs">
+                    Shop This Look <ArrowUpRight size={12} />
                   </span>
                 </div>
               </div>

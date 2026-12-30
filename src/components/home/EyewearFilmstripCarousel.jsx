@@ -26,7 +26,7 @@ export default function EyewearFilmstripCarousel() {
       className="relative scroll-mt-28 overflow-hidden border-y border-[#D4AF37]/30 bg-[#121F18] py-10 sm:scroll-mt-36 sm:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionRefTag num="12" label="Visual Filmstrip" />
+        <SectionRefTag num="10" label="Visual Filmstrip" />
         <div className="mb-6 flex items-end justify-between gap-4">
           <h2 className="font-sans text-2xl font-semibold tracking-tight text-[#F3EADB] sm:text-4xl">
             Optical <span className="font-serif italic text-[#E8C468]">Filmstrip</span>
@@ -42,21 +42,23 @@ export default function EyewearFilmstripCarousel() {
 
       {/* Smooth Continuous Poster Reel */}
       <div className="relative w-full overflow-hidden">
-        <div className="animate-eyzora-marquee gap-4 px-2">
+        <div className="animate-eyzora-marquee gap-3 px-2 sm:gap-4">
           {loop.map((item, idx) => (
             <Link
               key={`${item.title}-${idx}`}
               href={item.href}
-              className="group relative block h-[210px] w-[280px] shrink-0 overflow-hidden rounded-2xl border border-[#D4AF37]/45 bg-[#16261E] shadow-xl sm:h-[250px] sm:w-[340px]"
+              className="group relative block h-[195px] w-[250px] shrink-0 overflow-hidden rounded-2xl border border-[#D4AF37]/45 bg-[#16261E] shadow-xl sm:h-[250px] sm:w-[340px]"
             >
               <img
                 src={item.src}
                 alt={item.title}
-                className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover object-[center_20%] transition-transform duration-700 group-hover:scale-105"
               />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0D1712]/90 via-[#16261E]/35 to-transparent" />
-              <div className="absolute inset-x-3.5 bottom-3 flex items-center justify-between gap-2">
-                <span className="font-display text-lg font-semibold text-[#F3EADB] sm:text-xl">
+              <div className="absolute inset-x-3 bottom-2.5 flex items-center justify-between gap-2 sm:inset-x-3.5 sm:bottom-3">
+                <span className="truncate font-display text-base font-semibold text-[#F3EADB] sm:text-xl">
                   {item.title}
                 </span>
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E55A2B] text-white transition group-hover:bg-[#FF7F50]">

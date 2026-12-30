@@ -61,7 +61,7 @@ const HERO_SLIDES = [
     badge: 'Optician Verified Rx',
     title1: 'Clinical Care',
     title2: '& Digital Comfort',
-    subtitle: 'Upload your Rx online or book a complimentary 3D eye exam across India.',
+    subtitle: 'Upload your Rx online or book an eye exam — shipped across India & worldwide.',
     imgPosition: 'object-[64%_top] md:object-top',
   },
 ];
@@ -108,7 +108,7 @@ export default function HeroSection() {
     >
       {/* True Edge-to-Edge Full-Bleed Hero (No Outer Card Frame) */}
       <div className="relative w-full">
-        <div className="relative aspect-[16/10] min-h-[235px] w-full overflow-hidden md:aspect-auto md:h-[620px] lg:h-[calc(100vh-112px)] lg:min-h-[580px] lg:max-h-[860px]">
+        <div className="relative aspect-[4/3] min-h-[250px] w-full overflow-hidden sm:aspect-[16/10] md:aspect-auto md:h-[620px] lg:h-[calc(100vh-112px)] lg:min-h-[580px] lg:max-h-[860px]">
           {/* Responsive Watermark: Deep Forest Green on mobile's bright wall, Cream+Coral on desktop's dark scrim */}
           <div
             aria-hidden="true"
@@ -129,6 +129,8 @@ export default function HeroSection() {
               <img
                 src={slide.src}
                 alt={slide.alt || slide.title1}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                decoding="async"
                 className={`h-full w-full object-cover ${slide.imgPosition || 'object-top'} contrast-[1.05] saturate-[1.06]`}
               />
               {/* Deep Forest Green Scrim on Desktop Left Half Only (Right half 100% sharp) */}
@@ -252,6 +254,8 @@ export default function HeroSection() {
                       <img
                         src={glass.src}
                         alt={glass.alt}
+                        loading="eager"
+                        decoding="async"
                         className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#121F18]/90 via-[#16261E]/45 to-transparent" />
@@ -315,10 +319,12 @@ export default function HeroSection() {
                 <img
                   src={glass.src}
                   alt={glass.alt}
+                  loading="eager"
+                  decoding="async"
                   className="h-full w-full object-cover object-center"
                 />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#121F18]/90 to-transparent" />
-                <span className="absolute inset-x-1.5 bottom-1 truncate text-center font-luxury text-[8.5px] font-bold tracking-wider text-[#F3EADB] uppercase">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#121F18]/92 to-transparent" />
+                <span className="absolute inset-x-1.5 bottom-1.5 truncate text-center font-luxury text-[9.5px] font-bold tracking-wider text-[#F3EADB] uppercase">
                   {glass.label}
                 </span>
               </Link>

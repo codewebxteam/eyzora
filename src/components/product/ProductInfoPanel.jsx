@@ -3,8 +3,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Check, Heart, ShoppingBag, Sliders, Zap, MapPin, CheckCircle2, AlertCircle, LogIn } from 'lucide-react';
-import { formatPrice } from '../../utils/formatPrice';
+import { formatPrice, formatUsdApprox } from '../../utils/formatPrice';
 import { useAuth } from '../../context/AuthContext';
+import { useStore } from '../../context/StoreContext';
 import StarRating from '../common/StarRating';
 import Badge from '../common/Badge';
 
@@ -21,11 +22,12 @@ export default function ProductInfoPanel({
   onToggleWishlist,
 }) {
   const { isAuthenticated } = useAuth();
+  const { currency } = useStore();
   const [pincode, setPincode] = useState('400050');
   const [pincodeStatus, setPincodeStatus] = useState({
     checked: true,
     deliverable: true,
-    message: 'Delivery in 2–4 days · Cash on Delivery (COD) available at 400050',
+    message: 'India COD (2–4 days) & Worldwide Express (5–7 days) available',
   });
 
   const activeColor = product.colors[activeColorIdx] || product.colors[0];
@@ -35,11 +37,21 @@ export default function ProductInfoPanel({
   const handleCheckPincode = (e) => {
     e.preventDefault();
     const clean = pincode.trim();
-    if (!/^\d{6}$/.test(clean)) {
+    const isIndiaPin = /^\d{6}$/.test(clean);
+    const isGlobalPostal = /^[A-Za-z0-9][A-Za-z0-9\s-]{2,9}$/.test(clean);
+    if (!isIndiaPin && !isGlobalPostal) {
       setPincodeStatus({
         checked: true,
         deliverable: false,
-        message: 'Please enter a valid 6-digit Indian pincode.',
+        message: 'Enter a valid 6-digit Indian pincode or international postal/ZIP code.',
+      });
+      return;
+    }
+    if (!isIndiaPin) {
+      setPincodeStatus({
+        checked: true,
+        deliverable: true,
+        message: `Express International shipping in 5–7 business days to ${clean.toUpperCase()}`,
       });
       return;
     }
@@ -48,8 +60,8 @@ export default function ProductInfoPanel({
       checked: true,
       deliverable: true,
       message: metroFast
-        ? `Express delivery in 2–3 days · COD available for ${clean}`
-        : `Standard delivery in 4–6 days · COD available for ${clean}`,
+        ? `Express India delivery in 2–3 days · COD available for ${clean}`
+        : `Standard India delivery in 4–6 days · COD available for ${clean}`,
     });
   };
 
@@ -86,6 +98,11 @@ export default function ProductInfoPanel({
               {formatPrice(product.mrp + (selectedLens?.priceDelta || 0))}
             </span>
           )}
+          <span className="rounded-full border border-[#D4AF37]/40 bg-[#1F352A] px-2.5 py-0.5 text-xs font-semibold text-[#E8C468]">
+            {currency !== 'USD'
+              ? `≈ ${formatUsdApprox(totalUnitPrice)} USD`
+              : `≈ ${formatPrice(totalUnitPrice, 'INR')} INR`}
+          </span>
           {product.discountPercent && (
             <span className="rounded-full bg-[#2D493B]/12 px-2.5 py-0.5 text-xs font-bold text-[#F3EADB]">
               Save {product.discountPercent}%
@@ -194,23 +211,23 @@ export default function ProductInfoPanel({
         </div>
       )}
 
-      {/* Delivery Availability / Pincode Check */}
+      {/* Delivery Availability / Pincode & Postal Code Check */}
       <div className="rounded-2xl border border-[#355545] bg-[#1F352A] p-4">
         <form onSubmit={handleCheckPincode} className="flex items-center gap-2">
           <MapPin size={16} className="shrink-0 text-[#FF7F50]" />
           <input
             type="text"
-            maxLength={6}
+            maxLength={10}
             value={pincode}
             onChange={(e) => setPincode(e.target.value)}
-            placeholder="Enter 6-digit Pincode"
+            placeholder="Pincode (e.g. 400050) or ZIP (10001)"
             className="w-full bg-transparent text-xs font-medium text-[#F3EADB] focus:outline-none"
           />
           <button
             type="submit"
             className="shrink-0 rounded-full border border-[#2D493B] px-3.5 py-1 text-[11px] font-bold text-[#F3EADB] hover:bg-[#2D493B] hover:text-white"
           >
-            Check Pincode
+            Check Delivery
           </button>
         </form>
         {pincodeStatus.checked && (

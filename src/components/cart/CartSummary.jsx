@@ -68,7 +68,7 @@ export default function CartSummary({ subtotal }) {
           </div>
         )}
         <div className="flex justify-between text-[#CFC4B2]">
-          <span>Shipping Charges {subtotal > 0 && subtotal < freeMin ? `(Free above ₹${freeMin})` : ''}</span>
+          <span>Shipping Charges {subtotal > 0 && subtotal < freeMin ? `(Free above ${formatPrice(freeMin)})` : ''}</span>
           <span className="font-semibold text-[#F3EADB]">{shipping === 0 ? 'Free' : formatPrice(shipping)}</span>
         </div>
       </div>

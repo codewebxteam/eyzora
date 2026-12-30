@@ -3,9 +3,11 @@
 import { Plus, Minus, Trash2, ShieldCheck, Paperclip } from 'lucide-react';
 import Link from 'next/link';
 import { formatPrice } from '../../utils/formatPrice';
+import { useStore } from '../../context/StoreContext';
 import EyewearVisual from '../common/EyewearVisual';
 
 export default function CartItemCard({ item, onUpdateQty, onRemove }) {
+  useStore();
   return (
     <div className="flex flex-col gap-4 rounded-3xl border border-[#355545] bg-[#1F352A] p-5 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-center gap-4">

@@ -19,7 +19,7 @@ import { FOOTER_COLUMNS } from '../../data/navigation';
 const ATELIER_PILLARS = [
   { icon: Eye, label: '0.01D Rx Precision', sub: 'Rudrapur Studio Exam' },
   { icon: ShieldCheck, label: '1-Year Coating Warranty', sub: 'Anti-Scratch & UV400' },
-  { icon: Truck, label: 'Pan-India Free COD', sub: 'Pay at Doorstep' },
+  { icon: Truck, label: 'India & Global Shipping', sub: 'COD in India · Express Worldwide' },
   { icon: Sparkles, label: '14-Day Easy Trial', sub: 'Hassle-Free Exchange' },
 ];
 
@@ -63,7 +63,7 @@ export default function Footer() {
               />
             ))}
           </div>
-          <span>Optician Verified · Pan-India Delivery</span>
+          <span>Optician Verified · India &amp; Global Delivery</span>
         </div>
       </div>
 
@@ -108,7 +108,7 @@ export default function Footer() {
             </Link>
 
             <p className="mt-4 max-w-md text-sm leading-relaxed text-[#F3EADB]/80">
-              Precision prescription eyewear, polarized sunglasses, blue-cut computer shields, and verified optical craftsmanship delivered across India with Cash on Delivery.
+              Precision prescription eyewear, polarized sunglasses, blue-cut computer shields, and verified optical craftsmanship delivered across India &amp; worldwide with Cash on Delivery in India and dual ₹ / $ pricing.
             </p>
 
             {/* Concierge Contact Box */}
@@ -118,7 +118,7 @@ export default function Footer() {
                   <MapPin size={15} className="mt-0.5 shrink-0 text-[#E8C468]" />
                   <span>
                     <strong className="font-semibold text-[#F3EADB]">Eye Exam Studio:</strong> Rudrapur, Deoria (U.P.) ·{' '}
-                    <span className="text-[#F3EADB]/70">Pan-India Online Delivery</span>
+                    <span className="text-[#F3EADB]/70">India &amp; Worldwide Shipping</span>
                   </span>
                 </p>
                 <p className="flex items-center gap-2.5">

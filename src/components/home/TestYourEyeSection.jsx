@@ -15,7 +15,7 @@ const QUICK_STEPS = [
 export default function TestYourEyeSection() {
   const { websiteConfig } = useStore();
   const examNotice = websiteConfig?.eyeExamNotice || 'Only available in Rudrapur, Deoria, Uttar Pradesh';
-  const examHours = websiteConfig?.examHoursText || 'Mon–Sun: 10 AM – 8 PM · Online frames ship pan-India';
+  const examHours = websiteConfig?.examHoursText || 'Mon–Sun: 10 AM – 8 PM · Online frames ship across India & worldwide';
   const examImage = websiteConfig?.examImage || '/home-images/test.png';
 
   return (
@@ -37,6 +37,8 @@ export default function TestYourEyeSection() {
                 <img
                   src={examImage}
                   alt="Certified Optometrist Conducting 3D Eye Exam at Eyzora Rudrapur Deoria Clinic"
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-top"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#16261E]/85 via-transparent to-[#16261E]/25" />

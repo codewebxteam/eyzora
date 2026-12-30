@@ -17,7 +17,7 @@ import { useStore } from '../../context/StoreContext';
 const TICKER_ITEMS = [
   { icon: ShieldCheck, label: 'Optometrist Verified Rx', highlight: 'Every Prescription Checked' },
   { icon: Sparkles, label: 'German AR Coating', highlight: 'Anti-Glare & Smudge Shield' },
-  { icon: Truck, label: 'Cash on Delivery (COD)', highlight: 'Available Across India' },
+  { icon: Truck, label: 'India & Global Shipping', highlight: 'COD in India · Express Worldwide' },
   { icon: RefreshCw, label: '14-Day Fit Guarantee', highlight: 'Free Exchange & Studio Tuning' },
   { icon: ScanEye, label: 'Free 3D Eye Exam', highlight: 'Only in Rudrapur, Deoria, U.P.' },
   { icon: Glasses, label: 'Japanese Beta-Titanium', highlight: 'Featherlight 10g Frames' },

@@ -67,7 +67,7 @@ export const DEFAULT_WEBSITE_CONFIG = {
       badge: 'Optician Verified Rx',
       title1: 'Clinical Care',
       title2: '& Digital Comfort',
-      subtitle: 'Upload your Rx online or book a complimentary 3D eye exam across India.',
+      subtitle: 'Upload your Rx online or book an eye exam — shipped across India & worldwide.',
       imgPosition: 'object-[64%_top] md:object-top',
     },
   ],
@@ -100,7 +100,7 @@ export const DEFAULT_WEBSITE_CONFIG = {
   contactLensesEyebrow: 'Hydrogel & Color Optics',
   contactLensesTitle: 'Contact Lenses',
   contactLensesAccent: '& Care',
-  contactLensesSubtitle: '6 breathable daily, monthly, toric, colored & lens-care essentials ready for Pan-India dispatch.',
+  contactLensesSubtitle: '6 breathable daily, monthly, toric, colored & lens-care essentials ready for India & worldwide dispatch.',
 
   // 05. Model Lookbook
   lookbookEyebrow: 'Style Lookbook',
@@ -193,7 +193,7 @@ export const DEFAULT_WEBSITE_CONFIG = {
   examAccent: 'Get Your Frame',
   examSubtitle: 'Free 12-step eye test & custom-edged frames in one visit.',
   eyeExamNotice: 'Only available in Rudrapur, Deoria, Uttar Pradesh',
-  examHoursText: 'Mon–Sun: 10 AM – 8 PM · Online frames ship pan-India',
+  examHoursText: 'Mon–Sun: 10 AM – 8 PM · Online frames ship across India & worldwide',
   examImage: '/home-images/test.png',
   examCtaPrimary: 'Book Free Eye Test',
   examCtaSecondary: 'Browse Frames',
@@ -213,7 +213,7 @@ export const DEFAULT_WEBSITE_CONFIG = {
     { num: '01', title: 'Premium style', description: 'Frames for every mood and moment.', href: '/shop', tag: '140+ Curated Frames' },
     { num: '02', title: 'Easy shopping', description: 'Simple browsing and secure checkout.', href: '/cart', tag: 'Simple COD Checkout' },
     { num: '03', title: 'Personal support', description: 'Get help choosing the right frame.', href: '/contact', tag: 'Optician & WhatsApp Help' },
-    { num: '04', title: 'Made for India', description: 'Delivery across India.', href: '/track-order', tag: 'Pan-India Shipping' },
+    { num: '04', title: 'India & Global', description: 'Doorstep delivery in India & worldwide.', href: '/track-order', tag: 'Worldwide Shipping' },
   ],
 
   // 11. Private Atelier Club / Newsletter
