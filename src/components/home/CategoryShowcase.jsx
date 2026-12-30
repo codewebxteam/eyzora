@@ -224,160 +224,164 @@ export default function CategoryShowcase() {
             </div>
           </div>
 
-          {/* RIGHT: 5 Eyzora-Themed Bento Cards */}
-          <div className="grid gap-3.5 py-2 sm:grid-cols-12 lg:col-span-6">
-            {/* Sub-Column 1: Men's Frames (Forest) + Computer Blue-Cut (Cream) */}
-            <div className="flex flex-col gap-3.5 sm:col-span-6">
-              {/* MEN Card — Deep Forest Green & Royal Gold Pedestal */}
-              <Link
-                href="/shop?gender=men"
-                className={`group relative flex min-h-[210px] flex-1 origin-center flex-col justify-between overflow-hidden rounded-2xl border bg-gradient-to-br from-[#233D30] via-[#1B2F25] to-[#16261E] p-5 transition-all duration-300 ease-out sm:min-h-[235px] ${getCardMotionClass(
-                  'men',
-                  'border-[#D4AF37]/50'
-                )}`}
-              >
-                {audience === 'men' && (
-                  <span className="inline-flex w-fit items-center gap-1 rounded-full bg-[#E55A2B] px-2.5 py-1 text-[10px] font-bold text-white shadow-sm">
-                    Explore Men <ArrowUpRight size={11} />
+          {/* RIGHT: 5 Eyzora-Themed Bento Cards (Mobile order: Men -> Women -> Kids -> Computer -> Reading) */}
+          <div className="grid grid-cols-1 gap-3.5 py-2 sm:grid-cols-2 sm:grid-rows-6 lg:col-span-6">
+            {/* 1. MEN Card — Deep Forest Green & Royal Gold Pedestal */}
+            <Link
+              href="/shop?gender=men"
+              className={`group relative flex min-h-[210px] origin-center flex-col justify-between overflow-hidden rounded-2xl border bg-gradient-to-br from-[#233D30] via-[#1B2F25] to-[#16261E] p-5 transition-all duration-300 ease-out sm:col-start-1 sm:row-span-4 sm:row-start-1 sm:min-h-[235px] ${getCardMotionClass(
+                'men',
+                'border-[#D4AF37]/50'
+              )}`}
+            >
+              {audience === 'men' && (
+                <span className="inline-flex w-fit items-center gap-1 rounded-full bg-[#E55A2B] px-2.5 py-1 text-[10px] font-bold text-white shadow-sm">
+                  Explore Men <ArrowUpRight size={11} />
+                </span>
+              )}
+
+              <div className="my-3 overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-white shadow-inner">
+                <img
+                  src="/products/fl-eyewear.jpg"
+                  alt="Men's Wide-Bridge Titanium Frames"
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[16/10] w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+
+              <div className="flex items-end justify-between">
+                <div>
+                  <h3 className="text-base font-medium text-[#F3EADB] sm:text-lg">
+                    <span className="font-serif italic font-semibold text-[#E8C468]">Men&apos;s</span> Frames
+                  </h3>
+                  <p className="text-[11px] text-[#CFC4B2]">Wide-Bridge &amp; Titanium</p>
+                </div>
+                <ArrowUpRight size={15} className="text-[#E8C468] transition group-hover:text-[#FF7F50]" />
+              </div>
+            </Link>
+
+            {/* 2. WOMEN Card — Warm Cream & Royal Gold Card */}
+            <Link
+              href="/shop?gender=women"
+              className={`group relative flex min-h-[104px] origin-center items-center justify-between gap-3 overflow-hidden rounded-2xl border bg-gradient-to-r from-[#FFFDF9] via-[#F7EFE0] to-[#EAD7B6] p-3.5 transition-all duration-300 ease-out sm:col-start-2 sm:row-span-2 sm:row-start-1 ${getCardMotionClass(
+                'women',
+                'border-[#D4AF37]/55'
+              )}`}
+            >
+              <div className="relative z-10 pr-1">
+                {audience === 'women' && (
+                  <span className="mb-1 inline-flex items-center gap-1 rounded-full bg-[#E55A2B] px-2 py-0.5 text-[10px] font-bold text-white shadow-sm">
+                    Explore Women <ArrowUpRight size={10} />
                   </span>
                 )}
+                <h3 className="leading-tight text-[#16261E]">
+                  <span className="block font-serif text-lg font-semibold italic text-[#9A6B16] sm:text-xl">
+                    Women&apos;s
+                  </span>
+                  <span className="block text-sm font-medium sm:text-base">Eyewear</span>
+                </h3>
+              </div>
 
-                <div className="my-3 overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-white shadow-inner">
-                  <img
-                    src="/products/fl-eyewear.jpg"
-                    alt="Men's Wide-Bridge Titanium Frames"
-                    className="aspect-[16/10] w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
+              <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-[#D4AF37]/45 bg-white shadow-xs">
+                <img
+                  src="/products/wiki-tortoise.jpg"
+                  alt="Women's Tortoise & Gold Eyewear"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+            </Link>
 
-                <div className="flex items-end justify-between">
-                  <div>
-                    <h3 className="text-base font-medium text-[#F3EADB] sm:text-lg">
-                      <span className="font-serif italic font-semibold text-[#E8C468]">Men&apos;s</span> Frames
-                    </h3>
-                    <p className="text-[11px] text-[#CFC4B2]">Wide-Bridge &amp; Titanium</p>
-                  </div>
-                  <ArrowUpRight size={15} className="text-[#E8C468] transition group-hover:text-[#FF7F50]" />
-                </div>
-              </Link>
+            {/* 3. KIDS Card — Deep Forest Green + Real Round Frame */}
+            <Link
+              href="/shop?gender=kids"
+              className={`group relative flex min-h-[104px] origin-center items-center justify-between gap-3 overflow-hidden rounded-2xl border bg-gradient-to-r from-[#233D30] via-[#1B2F25] to-[#16261E] p-3.5 transition-all duration-300 ease-out sm:col-start-2 sm:row-span-2 sm:row-start-3 ${getCardMotionClass(
+                'kids',
+                'border-[#D4AF37]/50'
+              )}`}
+            >
+              <div className="relative z-10 pr-1">
+                {audience === 'kids' && (
+                  <span className="mb-1 inline-flex items-center gap-1 rounded-full bg-[#E55A2B] px-2 py-0.5 text-[10px] font-bold text-white shadow-sm">
+                    Explore Kids <ArrowUpRight size={10} />
+                  </span>
+                )}
+                <h3 className="leading-tight text-[#F3EADB]">
+                  <span className="block font-serif text-lg font-semibold italic text-[#FF7F50] sm:text-xl">
+                    Kids
+                  </span>
+                  <span className="block text-sm font-medium sm:text-base">Frames</span>
+                </h3>
+              </div>
 
-              {/* Computer / Blue-Cut Glasses — Warm Cream Card */}
-              <Link
-                href={withAudience('/shop?category=blue-light')}
-                className={`group relative flex min-h-[104px] origin-center items-center justify-between gap-3 overflow-hidden rounded-2xl border bg-gradient-to-br from-[#FFFFFF] via-[#FAF6EE] to-[#EDE0C8] p-3.5 transition-all duration-300 ease-out ${getCardMotionClass(
-                  'bluecut',
-                  'border-[#D4AF37]/50'
-                )}`}
-              >
-                <div className="relative z-10 pr-1">
-                  <h3 className="leading-tight text-[#16261E]">
-                    <span className="block font-serif text-lg font-semibold italic text-[#2D493B] sm:text-xl">
-                      Computer
-                    </span>
-                    <span className="block text-sm font-medium sm:text-base">Blue-Cut</span>
-                  </h3>
-                </div>
+              <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-[#D4AF37]/45 bg-white shadow-xs">
+                <img
+                  src="/products/pd-round.jpg"
+                  alt="Kids Colorful Flexible Round Frames"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+            </Link>
 
-                <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-[#D4AF37]/40 bg-white shadow-xs">
-                  <img
-                    src="/products/fl-macbook.jpg"
-                    alt="Computer Blue-Cut Eyewear"
-                    className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-              </Link>
-            </div>
+            {/* 4. Computer / Blue-Cut Glasses — Warm Cream Card */}
+            <Link
+              href={withAudience('/shop?category=blue-light')}
+              className={`group relative flex min-h-[104px] origin-center items-center justify-between gap-3 overflow-hidden rounded-2xl border bg-gradient-to-br from-[#FFFFFF] via-[#FAF6EE] to-[#EDE0C8] p-3.5 transition-all duration-300 ease-out sm:col-start-1 sm:row-span-2 sm:row-start-5 ${getCardMotionClass(
+                'bluecut',
+                'border-[#D4AF37]/50'
+              )}`}
+            >
+              <div className="relative z-10 pr-1">
+                <h3 className="leading-tight text-[#16261E]">
+                  <span className="block font-serif text-lg font-semibold italic text-[#2D493B] sm:text-xl">
+                    Computer
+                  </span>
+                  <span className="block text-sm font-medium sm:text-base">Blue-Cut</span>
+                </h3>
+              </div>
 
-            {/* Sub-Column 2: Women (Cream-Gold), Kids (Deep Forest), Reading Glasses (Ivory) */}
-            <div className="flex flex-col justify-between gap-3.5 sm:col-span-6">
-              {/* WOMEN Card — Warm Cream & Royal Gold Card */}
-              <Link
-                href="/shop?gender=women"
-                className={`group relative flex min-h-[104px] flex-1 origin-center items-center justify-between gap-3 overflow-hidden rounded-2xl border bg-gradient-to-r from-[#FFFDF9] via-[#F7EFE0] to-[#EAD7B6] p-3.5 transition-all duration-300 ease-out ${getCardMotionClass(
-                  'women',
-                  'border-[#D4AF37]/55'
-                )}`}
-              >
-                <div className="relative z-10 pr-1">
-                  {audience === 'women' && (
-                    <span className="mb-1 inline-flex items-center gap-1 rounded-full bg-[#E55A2B] px-2 py-0.5 text-[10px] font-bold text-white shadow-sm">
-                      Explore Women <ArrowUpRight size={10} />
-                    </span>
-                  )}
-                  <h3 className="leading-tight text-[#16261E]">
-                    <span className="block font-serif text-lg font-semibold italic text-[#9A6B16] sm:text-xl">
-                      Women&apos;s
-                    </span>
-                    <span className="block text-sm font-medium sm:text-base">Eyewear</span>
-                  </h3>
-                </div>
+              <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-[#D4AF37]/40 bg-white shadow-xs">
+                <img
+                  src="/products/fl-macbook.jpg"
+                  alt="Computer Blue-Cut Eyewear"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+            </Link>
 
-                <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-[#D4AF37]/45 bg-white shadow-xs">
-                  <img
-                    src="/products/wiki-tortoise.jpg"
-                    alt="Women's Tortoise & Gold Eyewear"
-                    className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-              </Link>
+            {/* 5. Reading & Power Glasses — Cream Real Optical Photo */}
+            <Link
+              href={withAudience('/shop?category=eyeglasses')}
+              className={`group relative flex min-h-[104px] origin-center items-center justify-between gap-3 overflow-hidden rounded-2xl border bg-gradient-to-r from-[#FFFFFF] via-[#FAF6EE] to-[#ECE0CA] p-3.5 transition-all duration-300 ease-out sm:col-start-2 sm:row-span-2 sm:row-start-5 ${getCardMotionClass(
+                'reading',
+                'border-[#D4AF37]/50'
+              )}`}
+            >
+              <div className="relative z-10 pr-1">
+                <h3 className="leading-tight text-[#16261E]">
+                  <span className="block font-serif text-lg font-semibold italic text-[#2D493B] sm:text-xl">
+                    Reading
+                  </span>
+                  <span className="block text-sm font-medium sm:text-base">Glasses</span>
+                </h3>
+              </div>
 
-              {/* KIDS Card — Deep Forest Green + Real Round Frame */}
-              <Link
-                href="/shop?gender=kids"
-                className={`group relative flex min-h-[104px] flex-1 origin-center items-center justify-between gap-3 overflow-hidden rounded-2xl border bg-gradient-to-r from-[#233D30] via-[#1B2F25] to-[#16261E] p-3.5 transition-all duration-300 ease-out ${getCardMotionClass(
-                  'kids',
-                  'border-[#D4AF37]/50'
-                )}`}
-              >
-                <div className="relative z-10 pr-1">
-                  {audience === 'kids' && (
-                    <span className="mb-1 inline-flex items-center gap-1 rounded-full bg-[#E55A2B] px-2 py-0.5 text-[10px] font-bold text-white shadow-sm">
-                      Explore Kids <ArrowUpRight size={10} />
-                    </span>
-                  )}
-                  <h3 className="leading-tight text-[#F3EADB]">
-                    <span className="block font-serif text-lg font-semibold italic text-[#FF7F50] sm:text-xl">
-                      Kids
-                    </span>
-                    <span className="block text-sm font-medium sm:text-base">Frames</span>
-                  </h3>
-                </div>
-
-                <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-[#D4AF37]/45 bg-white shadow-xs">
-                  <img
-                    src="/products/pd-round.jpg"
-                    alt="Kids Colorful Flexible Round Frames"
-                    className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-              </Link>
-
-              {/* Reading & Power Glasses — Cream Real Optical Photo */}
-              <Link
-                href={withAudience('/shop?category=eyeglasses')}
-                className={`group relative flex min-h-[104px] flex-1 origin-center items-center justify-between gap-3 overflow-hidden rounded-2xl border bg-gradient-to-r from-[#FFFFFF] via-[#FAF6EE] to-[#ECE0CA] p-3.5 transition-all duration-300 ease-out ${getCardMotionClass(
-                  'reading',
-                  'border-[#D4AF37]/50'
-                )}`}
-              >
-                <div className="relative z-10 pr-1">
-                  <h3 className="leading-tight text-[#16261E]">
-                    <span className="block font-serif text-lg font-semibold italic text-[#2D493B] sm:text-xl">
-                      Reading
-                    </span>
-                    <span className="block text-sm font-medium sm:text-base">Glasses</span>
-                  </h3>
-                </div>
-
-                <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-[#D4AF37]/45 bg-white shadow-xs">
-                  <img
-                    src="/products/fl-reading.jpg"
-                    alt="Lightweight Reading & Power Glasses"
-                    className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-              </Link>
-            </div>
+              <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-[#D4AF37]/45 bg-white shadow-xs">
+                <img
+                  src="/products/fl-reading.jpg"
+                  alt="Lightweight Reading & Power Glasses"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+            </Link>
           </div>
         </div>
       </div>

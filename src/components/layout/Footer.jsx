@@ -93,18 +93,19 @@ export default function Footer() {
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Left: Brand Atelier Identity + Contact Concierge */}
           <div className="lg:col-span-5">
-            <Link href="/" className="group inline-flex items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/65 bg-[#16261E] p-1.5 shadow-sm transition group-hover:border-[#E55A2B]">
-                <img src="/logo.png" alt="Eyzora Logo" className="h-full w-full object-contain" />
+            <Link
+              href="/"
+              className="group inline-flex flex-col items-start rounded-2xl border border-[#D4AF37]/65 bg-[#16261E] px-4 py-2.5 shadow-lg transition hover:border-[#FF7F50]"
+              aria-label="Eyzora International Home"
+            >
+              <img
+                src="/logo-eyzora.png?v=3"
+                alt="Eyzora"
+                className="h-9 w-auto object-contain sm:h-10"
+              />
+              <span className="mt-1 pl-0.5 font-sans text-[9px] font-bold tracking-[0.38em] text-[#E8C468] uppercase">
+                International
               </span>
-              <div className="flex flex-col leading-none">
-                <span className="font-serif text-3xl font-bold tracking-[0.06em] text-[#F3EADB]">
-                  Eyzora
-                </span>
-                <span className="mt-1 font-sans text-[9px] font-bold tracking-[0.36em] text-[#E8C468] uppercase">
-                  International
-                </span>
-              </div>
             </Link>
 
             <p className="mt-4 max-w-md text-sm leading-relaxed text-[#F3EADB]/80">

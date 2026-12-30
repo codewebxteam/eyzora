@@ -13,7 +13,7 @@ export default function AuthModal() {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#16261E]/75 p-4 backdrop-blur-sm">
       <div className="relative w-full max-w-md overflow-hidden rounded-3xl border border-[#D4AF37]/45 bg-[#1F352A] shadow-2xl">
         <div className="flex items-center justify-between border-b border-[#355545] bg-[#16261E] px-6 py-4">
-          <img src="/logo.png" alt="Eyzora International" className="h-9 w-auto object-contain" />
+          <img src="/logo-eyzora.png?v=3" alt="Eyzora International" className="h-8 w-auto object-contain" />
           <button
             type="button"
             onClick={() => setAuthModalOpen(false)}

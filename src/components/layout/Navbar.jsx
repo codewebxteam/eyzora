@@ -85,27 +85,14 @@ export default function Navbar() {
 
           <Link
             href="/"
-            className="group flex items-center gap-2 py-0.5 sm:gap-2.5"
+            className="group relative inline-flex shrink-0 items-center rounded-xl border border-[#D4AF37]/80 bg-[#16261E] px-2.5 py-1.5 shadow-[0_6px_18px_rgba(22,38,30,0.22)] ring-1 ring-[#D4AF37]/30 transition duration-200 hover:border-[#FF7F50] hover:shadow-[0_6px_22px_rgba(229,90,43,0.28)] sm:px-3.5 sm:py-1.5"
             aria-label="Eyzora International Home"
           >
-            {/* Dark Architectural Box with Compact Emblem Logo */}
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#D4AF37]/65 bg-[#16261E] p-1 shadow-xs transition group-hover:border-[#E55A2B] sm:h-9 sm:w-9">
-              <img
-                src="/logo.png"
-                alt="Eyzora Logo"
-                className="h-full w-full object-contain"
-              />
-            </span>
-
-            {/* Solid Editorial Serif Brand Name (Zero Gradients) */}
-            <div className="flex flex-col leading-none">
-              <span className="font-serif text-[21px] font-bold tracking-[0.06em] text-[#16261E] sm:text-[24px]">
-                Eyzora
-              </span>
-              <span className="mt-0.5 font-sans text-[7.5px] font-bold tracking-[0.34em] text-[#9A6B16] uppercase sm:text-[8px]">
-                International
-              </span>
-            </div>
+            <img
+              src="/logo-eyzora.png?v=3"
+              alt="Eyzora"
+              className="h-6 w-auto object-contain sm:h-7"
+            />
           </Link>
         </div>
 

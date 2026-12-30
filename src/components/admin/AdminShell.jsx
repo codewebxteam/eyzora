@@ -53,7 +53,7 @@ export default function AdminShell({ children }) {
               {sidebarOpen ? <X size={17} /> : <Menu size={17} />}
             </button>
             <Link href="/admin" className="flex items-center gap-2.5">
-              <img src="/logo.png" alt="Eyzora International" className="h-9 w-auto object-contain" />
+              <img src="/logo-eyzora.png?v=3" alt="Eyzora International" className="h-8 w-auto object-contain" />
               <span className="hidden rounded-full border border-[#D4AF37]/50 bg-[#2D493B] px-3 py-0.5 font-luxury text-[10px] font-bold tracking-wider text-[#E8C468] uppercase sm:inline-block">
                 Admin Panel
               </span>
