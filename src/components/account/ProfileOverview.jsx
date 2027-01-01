@@ -1,10 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { User, CalendarCheck, LogOut, LogIn } from 'lucide-react';
+import { User, LogOut, LogIn } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
-export default function ProfileOverview({ ordersCount, rxCount, appointments }) {
+export default function ProfileOverview({ ordersCount, rxCount }) {
   const { user, logout } = useAuth();
 
   return (
@@ -56,10 +56,6 @@ export default function ProfileOverview({ ordersCount, rxCount, appointments }) 
             <p className="font-display text-2xl font-bold text-[#FF7F50]">{rxCount}</p>
             <p className="text-[11px] text-[#CFC4B2]">Saved Rx</p>
           </div>
-          <div className="text-center">
-            <p className="font-display text-2xl font-bold text-[#F3EADB]">{appointments.length}</p>
-            <p className="text-[11px] text-[#CFC4B2]">Eye Exams</p>
-          </div>
 
           {user ? (
             <div className="flex items-center gap-2">
@@ -82,17 +78,6 @@ export default function ProfileOverview({ ordersCount, rxCount, appointments }) 
         </div>
       </div>
 
-      {appointments.length > 0 && (
-        <div className="mt-5 rounded-2xl border border-[#D4AF37]/30 bg-[#16261E]/90 p-4 text-xs text-[#F3EADB]">
-          <p className="flex items-center gap-1.5 font-bold text-[#E8C468]">
-            <CalendarCheck size={14} className="text-[#FF7F50]" /> Upcoming Eye Exam: {appointments[0].date} at{' '}
-            {appointments[0].slot}
-          </p>
-          <p className="mt-0.5 text-[#CFC4B2]">
-            {appointments[0].clinicName} — {appointments[0].examType}
-          </p>
-        </div>
-      )}
     </div>
   );
 }

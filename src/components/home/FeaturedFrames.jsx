@@ -89,7 +89,7 @@ export default function FeaturedFrames() {
       <div className="pointer-events-none absolute top-1/3 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-[#D4AF37]/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionRefTag num="08" label="Featured Products" sectionId="featured-products" />
+        <SectionRefTag num="10" label="Featured Products" sectionId="featured-products" />
         {/* Centered Header */}
         <div className="flex flex-col items-center text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/40 bg-[#1F352A] px-3.5 py-1 font-luxury text-[10px] font-bold tracking-[0.22em] text-[#E8C468] uppercase">

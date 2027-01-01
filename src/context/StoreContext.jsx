@@ -45,7 +45,6 @@ export function StoreProvider({ children }) {
   const [cart, setCart] = useLocalStorage('eyzora_cart', []);
   const [wishlist, setWishlist] = useLocalStorage('eyzora_wishlist', ['eyz-aurelia-round']);
   const [prescriptions, setPrescriptions] = useLocalStorage('eyzora_rx', []);
-  const [appointments, setAppointments] = useLocalStorage('eyzora_appointments', []);
   const [appliedCoupon, setAppliedCoupon] = useLocalStorage('eyzora_coupon', null);
   const [currency, setCurrencyState] = useLocalStorage('eyzora_currency', 'INR');
 
@@ -285,16 +284,6 @@ export function StoreProvider({ children }) {
     [setPrescriptions, showToast]
   );
 
-  const bookAppointment = useCallback(
-    (appointment) => {
-      const entry = { ...appointment, id: `APT-${Math.floor(10000 + Math.random() * 90000)}`, status: 'Confirmed' };
-      setAppointments((prev) => [entry, ...prev]);
-      showToast('Eye exam appointment confirmed');
-      return entry;
-    },
-    [setAppointments, showToast]
-  );
-
   const placeOrder = useCallback(
     async (orderPayload) => {
       if (!authUser?.uid) {
@@ -392,7 +381,6 @@ export function StoreProvider({ children }) {
     removeCoupon,
     wishlist,
     prescriptions,
-    appointments,
     orders,
     ordersLoading,
     isCartOpen,
@@ -412,7 +400,6 @@ export function StoreProvider({ children }) {
     clearCart,
     toggleWishlist,
     addPrescription,
-    bookAppointment,
     placeOrder,
     cancelOrder,
   };

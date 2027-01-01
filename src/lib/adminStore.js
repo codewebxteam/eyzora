@@ -32,7 +32,7 @@ export const DEFAULT_WEBSITE_CONFIG = {
   // 00. Hero Banner
   heroTagline: 'Precision Optics & Pure Clarity',
   heroPrimaryCta: 'Shop Now',
-  heroSecondaryCta: 'Book Eye Exam',
+  heroSecondaryCta: 'Eyewear Vlog',
   heroSlides: [
     {
       src: '/home-images/ifr6lmn12zvjzccoydbk.webp',
@@ -67,7 +67,7 @@ export const DEFAULT_WEBSITE_CONFIG = {
       badge: 'Optician Verified Rx',
       title1: 'Clinical Care',
       title2: '& Digital Comfort',
-      subtitle: 'Upload your Rx online or book an eye exam — shipped across India & worldwide.',
+      subtitle: 'Upload your Rx online & get precision eyewear shipped across India & worldwide.',
       imgPosition: 'object-[64%_top] md:object-top',
     },
   ],
@@ -187,21 +187,18 @@ export const DEFAULT_WEBSITE_CONFIG = {
   fitSubtitle: 'Select your facial geometry to preview matching frame silhouettes recommended by our stylists.',
   fitBgImage: '/home-images/glass-img/glass-bg.png',
 
-  // 08. Eye Exam Studio
-  examEyebrow: 'In-Studio Optometry',
-  examTitle: 'Test Your Eyes &',
-  examAccent: 'Get Your Frame',
-  examSubtitle: 'Free 12-step eye test & custom-edged frames in one visit.',
-  eyeExamNotice: 'Only available in Rudrapur, Deoria, Uttar Pradesh',
-  examHoursText: 'Mon–Sun: 10 AM – 8 PM · Online frames ship across India & worldwide',
-  examImage: '/home-images/test.png',
-  examCtaPrimary: 'Book Free Eye Test',
-  examCtaSecondary: 'Browse Frames',
+  // 08. Eyzora Flagship Store
+  storeEyebrow: 'Visit Our Flagship Boutique',
+  storeTitle: 'Experience the',
+  storeAccent: 'Eyzora Store',
+  storeSubtitle: 'Step inside our branded emerald-and-gold eyewear store — browse titanium frames, test styles in person, or shop online globally.',
+  storeNotice: 'Flagship Studio: Rudrapur, Deoria, Uttar Pradesh',
+  storeHoursText: 'Mon–Sun: 10 AM – 8 PM · Online frames ship across India & worldwide',
 
   // 09. Patient Stories / Reviews
   reviewsEyebrow: 'Patient Stories',
-  reviewsTitle: 'Trusted by',
-  reviewsAccent: 'Wearers & Optometrists',
+  reviewsTitle: 'Words we',
+  reviewsAccent: 'live by',
   reviewsSubtitle: 'Real feedback from customers wearing Eyzora frames and high-index lenses.',
   testimonials: CUSTOMER_REVIEWS,
 

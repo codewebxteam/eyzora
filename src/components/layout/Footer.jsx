@@ -17,7 +17,7 @@ import {
 import { FOOTER_COLUMNS } from '../../data/navigation';
 
 const ATELIER_PILLARS = [
-  { icon: Eye, label: '0.01D Rx Precision', sub: 'Rudrapur Studio Exam' },
+  { icon: Eye, label: '0.01D Rx Precision', sub: 'Optician Verified Lab' },
   { icon: ShieldCheck, label: '1-Year Coating Warranty', sub: 'Anti-Scratch & UV400' },
   { icon: Truck, label: 'India & Global Shipping', sub: 'COD in India · Express Worldwide' },
   { icon: Sparkles, label: '14-Day Easy Trial', sub: 'Hassle-Free Exchange' },
@@ -118,7 +118,7 @@ export default function Footer() {
                 <p className="flex items-start gap-2.5">
                   <MapPin size={15} className="mt-0.5 shrink-0 text-[#E8C468]" />
                   <span>
-                    <strong className="font-semibold text-[#F3EADB]">Eye Exam Studio:</strong> Rudrapur, Deoria (U.P.) ·{' '}
+                    <strong className="font-semibold text-[#F3EADB]">Flagship Store:</strong> Rudrapur, Deoria (U.P.) ·{' '}
                     <span className="text-[#F3EADB]/70">India &amp; Worldwide Shipping</span>
                   </span>
                 </p>
@@ -149,10 +149,10 @@ export default function Footer() {
                   WhatsApp Rx Support
                 </a>
                 <Link
-                  href="/eye-exam"
+                  href="/vlog"
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/45 bg-[#121F18] px-3.5 py-2 text-xs font-semibold text-[#E8C468] transition hover:border-[#E8C468] hover:text-[#F3EADB]"
                 >
-                  Book Eye Exam
+                  Eyewear Vlog
                 </Link>
               </div>
             </div>

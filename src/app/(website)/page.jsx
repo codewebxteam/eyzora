@@ -6,6 +6,7 @@ import FullBleedCampaignBanner from '../../components/home/FullBleedCampaignBann
 import ProductsShowcaseSection from '../../components/home/ProductsShowcaseSection';
 import AtelierPosterBanner from '../../components/home/AtelierPosterBanner';
 import CategoryShowcase from '../../components/home/CategoryShowcase';
+import ShopByFrameSection from '../../components/home/ShopByFrameSection';
 import ContactLensesSection from '../../components/home/ContactLensesSection';
 import InteractiveLookStoryReel from '../../components/home/InteractiveLookStoryReel';
 import KidsAndScreenBanner from '../../components/home/KidsAndScreenBanner';
@@ -18,7 +19,7 @@ import ModelLookbookSection from '../../components/home/ModelLookbookSection';
 import FrameCraftVisualShowcase from '../../components/home/FrameCraftVisualShowcase';
 import VisualStyleFinderGrid from '../../components/home/VisualStyleFinderGrid';
 import FaceShapeGuide from '../../components/home/FaceShapeGuide';
-import TestYourEyeSection from '../../components/home/TestYourEyeSection';
+import EyzoraStoreSection from '../../components/common/EyzoraStoreSection';
 import CustomerTestimonials from '../../components/home/CustomerTestimonials';
 import WhyEyzoraSection from '../../components/home/WhyEyzoraSection';
 import NewsletterSection from '../../components/home/NewsletterSection';
@@ -57,6 +58,10 @@ export default function HomePage() {
       <AtelierPosterBanner />
       {/* 4. Shop by Category */}
       <CategoryShowcase />
+      {/* 5. Shop by Frame Types & Shapes */}
+      <ShopByFrameSection />
+      {/* 6. Contact Lenses Showcase */}
+      <ContactLensesSection />
       {/* Wide Panoramic Campaign Poster #2 (Polarized Sun Drive Banner) */}
       <FullBleedCampaignBanner
         id="sun-drive"
@@ -70,21 +75,19 @@ export default function HomePage() {
         ctaLabel="Explore Sunglasses"
         ctaHref="/sunglasses"
       />
-      {/* 5. Contact Lenses Showcase */}
-      <ContactLensesSection />
-      {/* 6. Interactive Visual Spotlight Story Reel */}
-      <InteractiveLookStoryReel />
       {/* 7. Kids & Screen Comfort Dual Posters */}
       <KidsAndScreenBanner />
-      {/* 8. Featured Products */}
-      <FeaturedFrames />
+      {/* 8. Interactive Visual Spotlight Story Reel */}
+      <InteractiveLookStoryReel />
       {/* 9. Wear The Trend Poster Strip */}
       <WearTheTrendStrip />
-      {/* 10. Visual Filmstrip Gallery */}
-      <EyewearFilmstripCarousel />
+      {/* 10. Featured Products */}
+      <FeaturedFrames />
       {/* 11. Street & Sun Campaign Posters */}
       <InteractiveMoodGallery />
-      {/* 12. Style Mood Poster Grid */}
+      {/* 12. Visual Filmstrip Gallery */}
+      <EyewearFilmstripCarousel />
+      {/* 13. Style Mood Poster Grid */}
       <LifestyleVisualGrid />
       {/* Wide Panoramic Campaign Poster #3 (Coastal Mirror Sun Campaign) */}
       <FullBleedCampaignBanner
@@ -100,21 +103,21 @@ export default function HomePage() {
         ctaLabel="Shop Mirror Shades"
         ctaHref="/sunglasses"
       />
-      {/* 13. Model Lookbook */}
+      {/* 14. Model Lookbook */}
       <ModelLookbookSection />
-      {/* 14. Craft & Packaging Posters */}
+      {/* 15. Craft & Packaging Posters */}
       <FrameCraftVisualShowcase />
-      {/* 15. Visual Style Archetypes Grid */}
+      {/* 16. Visual Style Archetypes Grid */}
       <VisualStyleFinderGrid />
-      {/* 16. Ergonomic Fit / Face Shape Guide */}
+      {/* 17. Ergonomic Fit / Face Shape Guide */}
       <FaceShapeGuide />
-      {/* 17. Eye Exam Studio */}
-      <TestYourEyeSection />
-      {/* 18. Customer Testimonials */}
+      {/* 18. Eyzora Flagship Store */}
+      <EyzoraStoreSection />
+      {/* 19. Customer Testimonials */}
       <CustomerTestimonials />
-      {/* 19. Why Eyzora */}
+      {/* 20. Why Eyzora */}
       <WhyEyzoraSection />
-      {/* 20. Newsletter Club */}
+      {/* 21. Newsletter Club */}
       <NewsletterSection />
     </>
   );

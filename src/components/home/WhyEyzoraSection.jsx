@@ -63,7 +63,7 @@ export default function WhyEyzoraSection() {
       <div className="pointer-events-none absolute top-1/2 left-1/2 h-40 w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D4AF37]/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionRefTag num="19" label="Why Eyzora" sectionId="why-eyzora" />
+        <SectionRefTag num="20" label="Why Eyzora" sectionId="why-eyzora" />
 
         {/* Compact Highlighted Header Strip */}
         <div className="mb-5 flex flex-col gap-2 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">

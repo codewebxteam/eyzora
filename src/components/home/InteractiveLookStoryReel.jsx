@@ -65,7 +65,7 @@ export default function InteractiveLookStoryReel() {
       className="relative scroll-mt-28 border-y border-[#D4AF37]/30 bg-[#16261E] py-12 sm:scroll-mt-36 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionRefTag num="06" label="Editorial Gallery" />
+        <SectionRefTag num="08" label="Editorial Gallery" />
 
         <div className="mb-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">

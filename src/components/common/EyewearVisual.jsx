@@ -151,6 +151,52 @@ export default function EyewearVisual({
             <path d="M202 80L218 68" stroke="#FFFFFF" strokeOpacity="0.65" strokeWidth="3" strokeLinecap="round" />
           </>
         );
+      case 'Half Rim':
+        return (
+          <>
+            {/* Lower rimless lenses with subtle translucent bevel */}
+            <path
+              d="M46 72 C46 66, 138 66, 140 78 L138 112 C136 128, 52 128, 48 112 Z"
+              fill={lensTint}
+              stroke="#9BB0A3"
+              strokeOpacity="0.55"
+              strokeWidth="1.5"
+            />
+            <path
+              d="M180 78 C182 66, 274 66, 274 72 L272 112 C268 128, 184 128, 182 112 Z"
+              fill={lensTint}
+              stroke="#9BB0A3"
+              strokeOpacity="0.55"
+              strokeWidth="1.5"
+            />
+            {/* Bold architectural upper brow bar */}
+            <path d="M42 74 C60 63, 126 63, 143 74" stroke={frameColor} strokeWidth="7.5" strokeLinecap="round" />
+            <path d="M177 74 C194 63, 260 63, 278 74" stroke={frameColor} strokeWidth="7.5" strokeLinecap="round" />
+            <path d="M142 76 C152 70, 168 70, 178 76" stroke="#D4AF37" strokeWidth="4.5" strokeLinecap="round" />
+            <path d="M28 76 L45 75" stroke={frameColor} strokeWidth="5.5" strokeLinecap="round" />
+            <path d="M275 75 L292 76" stroke={frameColor} strokeWidth="5.5" strokeLinecap="round" />
+            <path d="M62 90 L80 78" stroke="#FFFFFF" strokeOpacity="0.6" strokeWidth="3" strokeLinecap="round" />
+            <path d="M196 90 L214 78" stroke="#FFFFFF" strokeOpacity="0.6" strokeWidth="3" strokeLinecap="round" />
+          </>
+        );
+      case 'Rimless':
+        return (
+          <>
+            {/* Zero-rim frameless bevel glass lenses */}
+            <rect x="48" y="68" width="92" height="62" rx="14" fill={lensTint} stroke="#B8C7BF" strokeOpacity="0.7" strokeWidth="1.8" />
+            <rect x="180" y="68" width="92" height="62" rx="14" fill={lensTint} stroke="#B8C7BF" strokeOpacity="0.7" strokeWidth="1.8" />
+            {/* Minimalist titanium nose bridge & screw drill mounts */}
+            <path d="M138 86 C150 78, 170 78, 182 86" stroke={frameColor} strokeWidth="3.2" strokeLinecap="round" />
+            <circle cx="136" cy="86" r="2.6" fill={frameColor} />
+            <circle cx="184" cy="86" r="2.6" fill={frameColor} />
+            <path d="M28 84 L52 84" stroke={frameColor} strokeWidth="3.2" strokeLinecap="round" />
+            <circle cx="54" cy="84" r="2.6" fill={frameColor} />
+            <path d="M268 84 L292 84" stroke={frameColor} strokeWidth="3.2" strokeLinecap="round" />
+            <circle cx="266" cy="84" r="2.6" fill={frameColor} />
+            <path d="M64 88 L82 76" stroke="#FFFFFF" strokeOpacity="0.75" strokeWidth="3" strokeLinecap="round" />
+            <path d="M196 88 L214 76" stroke="#FFFFFF" strokeOpacity="0.75" strokeWidth="3" strokeLinecap="round" />
+          </>
+        );
       case 'Rectangle':
         return (
           <>

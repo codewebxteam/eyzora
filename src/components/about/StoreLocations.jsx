@@ -9,7 +9,7 @@ export default function StoreLocations() {
       <SectionHeading
         eyebrow="Boutique Studios"
         title="Visit an Eyzora Optical Lounge"
-        subtitle="Walk in for ultrasonic frame cleaning, nose-pad tuning, or a complimentary 3D eye test."
+        subtitle="Walk in for ultrasonic frame cleaning, nose-pad tuning & personalized frame styling."
       />
       <div className="grid gap-5 md:grid-cols-3">
         {OPTICAL_STORES.map((store) => (
@@ -33,10 +33,10 @@ export default function StoreLocations() {
             </div>
 
             <Link
-              href="/eye-exam"
+              href="/shop"
               className="mt-5 block rounded-full border border-[#2D493B] bg-[#1F352A] py-2.5 text-center text-xs font-semibold text-[#F3EADB] transition hover:bg-[#2D493B] hover:text-white"
             >
-              Book Studio Exam
+              Browse Store Frames
             </Link>
           </div>
         ))}

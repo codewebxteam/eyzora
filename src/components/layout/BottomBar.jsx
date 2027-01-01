@@ -2,14 +2,14 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Glasses, Heart, Package, User } from 'lucide-react';
+import { Home, Glasses, ShoppingBag, Package, User } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useStore } from '../../context/StoreContext';
 
 export default function BottomBar() {
   const pathname = usePathname();
   const { user, isAuthenticated } = useAuth();
-  const { wishlist } = useStore();
+  const { cartCount } = useStore();
 
   const items = [
     {
@@ -34,11 +34,11 @@ export default function BottomBar() {
       badge: 0,
     },
     {
-      label: 'Wishlist',
-      href: '/wishlist',
-      icon: Heart,
-      active: pathname.startsWith('/wishlist'),
-      badge: wishlist.length,
+      label: 'Cart',
+      href: '/cart',
+      icon: ShoppingBag,
+      active: pathname.startsWith('/cart') || pathname.startsWith('/checkout'),
+      badge: cartCount,
     },
     {
       label: 'Orders',

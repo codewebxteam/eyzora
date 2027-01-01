@@ -10,7 +10,7 @@ import OrderHistoryList from '../../../components/account/OrderHistoryList';
 import SavedAddresses from '../../../components/account/SavedAddresses';
 
 function AccountContent() {
-  const { orders, prescriptions, appointments } = useStore();
+  const { orders, prescriptions } = useStore();
   const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState(searchParams.get('tab') || 'orders');
 
@@ -22,7 +22,7 @@ function AccountContent() {
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
       <Breadcrumb items={[{ label: 'Customer Account' }]} />
-      <ProfileOverview ordersCount={orders.length} rxCount={prescriptions.length} appointments={appointments} />
+      <ProfileOverview ordersCount={orders.length} rxCount={prescriptions.length} />
 
       <div className="flex flex-wrap gap-2">
         {[

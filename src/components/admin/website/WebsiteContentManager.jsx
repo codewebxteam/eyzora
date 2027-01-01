@@ -29,7 +29,7 @@ const WEB_UI_TABS = [
   { id: 'categories', num: '03', label: 'Categories', anchor: '#categories' },
   { id: 'featured', num: '06', label: 'Featured Frames', anchor: '#featured-products' },
   { id: 'contactlenses', num: '07', label: 'Contact Lenses', anchor: '#contact-lenses' },
-  { id: 'eyeexam', num: '08', label: 'Eye Exam Studio', anchor: '#eye-exam' },
+  { id: 'eyzorastore', num: '08', label: 'Eyzora Store', anchor: '#eyzora-store' },
   { id: 'lookbook', num: '09', label: 'Model Lookbook', anchor: '#lookbook' },
   { id: 'fitguide', num: '11', label: 'Fit Guide', anchor: '#face-shape-guide' },
   { id: 'whyeyzora', num: '12', label: 'Why Eyzora', anchor: '#why-eyzora' },
@@ -297,16 +297,13 @@ export default function WebsiteContentManager() {
         fitSubtitle: DEFAULT_WEBSITE_CONFIG.fitSubtitle,
         fitBgImage: DEFAULT_WEBSITE_CONFIG.fitBgImage,
       },
-      eyeexam: {
-        examEyebrow: DEFAULT_WEBSITE_CONFIG.examEyebrow,
-        examTitle: DEFAULT_WEBSITE_CONFIG.examTitle,
-        examAccent: DEFAULT_WEBSITE_CONFIG.examAccent,
-        examSubtitle: DEFAULT_WEBSITE_CONFIG.examSubtitle,
-        eyeExamNotice: DEFAULT_WEBSITE_CONFIG.eyeExamNotice,
-        examHoursText: DEFAULT_WEBSITE_CONFIG.examHoursText,
-        examImage: DEFAULT_WEBSITE_CONFIG.examImage,
-        examCtaPrimary: DEFAULT_WEBSITE_CONFIG.examCtaPrimary,
-        examCtaSecondary: DEFAULT_WEBSITE_CONFIG.examCtaSecondary,
+      eyzorastore: {
+        storeEyebrow: DEFAULT_WEBSITE_CONFIG.storeEyebrow,
+        storeTitle: DEFAULT_WEBSITE_CONFIG.storeTitle,
+        storeAccent: DEFAULT_WEBSITE_CONFIG.storeAccent,
+        storeSubtitle: DEFAULT_WEBSITE_CONFIG.storeSubtitle,
+        storeNotice: DEFAULT_WEBSITE_CONFIG.storeNotice,
+        storeHoursText: DEFAULT_WEBSITE_CONFIG.storeHoursText,
       },
       reviews: {
         reviewsEyebrow: DEFAULT_WEBSITE_CONFIG.reviewsEyebrow,
@@ -991,16 +988,16 @@ export default function WebsiteContentManager() {
           </div>
         )}
 
-        {/* PAGE 08: EYE EXAM STUDIO */}
-        {currentTab.id === 'eyeexam' && (
+        {/* PAGE 08: EYZORA FLAGSHIP STORE */}
+        {currentTab.id === 'eyzorastore' && (
           <div className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
                 <label className="font-semibold text-[#F3EADB]">Eyebrow</label>
                 <input
                   type="text"
-                  value={config.examEyebrow || ''}
-                  onChange={(e) => updateField('examEyebrow', e.target.value)}
+                  value={config.storeEyebrow || ''}
+                  onChange={(e) => updateField('storeEyebrow', e.target.value)}
                   className={inputClass}
                 />
               </div>
@@ -1008,8 +1005,8 @@ export default function WebsiteContentManager() {
                 <label className="font-semibold text-[#F3EADB]">Main Headline</label>
                 <input
                   type="text"
-                  value={config.examTitle || ''}
-                  onChange={(e) => updateField('examTitle', e.target.value)}
+                  value={config.storeTitle || ''}
+                  onChange={(e) => updateField('storeTitle', e.target.value)}
                   className={inputClass}
                 />
               </div>
@@ -1017,67 +1014,43 @@ export default function WebsiteContentManager() {
                 <label className="font-semibold text-[#F3EADB]">Italic Gold Accent</label>
                 <input
                   type="text"
-                  value={config.examAccent || ''}
-                  onChange={(e) => updateField('examAccent', e.target.value)}
+                  value={config.storeAccent || ''}
+                  onChange={(e) => updateField('storeAccent', e.target.value)}
                   className={inputClass}
                 />
               </div>
             </div>
 
             <div>
-              <label className="font-semibold text-[#F3EADB]">Short Description</label>
+              <label className="font-semibold text-[#F3EADB]">Store Description</label>
               <input
                 type="text"
-                value={config.examSubtitle || ''}
-                onChange={(e) => updateField('examSubtitle', e.target.value)}
+                value={config.storeSubtitle || ''}
+                onChange={(e) => updateField('storeSubtitle', e.target.value)}
                 className={inputClass}
               />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="font-semibold text-[#F3EADB]">Highlighted Location Notice *</label>
+                <label className="font-semibold text-[#F3EADB]">Store Location Notice *</label>
                 <input
                   type="text"
-                  value={config.eyeExamNotice || ''}
-                  onChange={(e) => updateField('eyeExamNotice', e.target.value)}
+                  value={config.storeNotice || ''}
+                  onChange={(e) => updateField('storeNotice', e.target.value)}
                   className={inputClass}
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#F3EADB]">Clinic Timings &amp; Note</label>
+                <label className="font-semibold text-[#F3EADB]">Store Timings &amp; Note</label>
                 <input
                   type="text"
-                  value={config.examHoursText || ''}
-                  onChange={(e) => updateField('examHoursText', e.target.value)}
-                  className={inputClass}
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#F3EADB]">Primary Button Label</label>
-                <input
-                  type="text"
-                  value={config.examCtaPrimary || ''}
-                  onChange={(e) => updateField('examCtaPrimary', e.target.value)}
-                  className={inputClass}
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#F3EADB]">Secondary Button Label</label>
-                <input
-                  type="text"
-                  value={config.examCtaSecondary || ''}
-                  onChange={(e) => updateField('examCtaSecondary', e.target.value)}
+                  value={config.storeHoursText || ''}
+                  onChange={(e) => updateField('storeHoursText', e.target.value)}
                   className={inputClass}
                 />
               </div>
             </div>
-
-            <SectionImageControl
-              label="Optometry Clinic Photo"
-              value={config.examImage}
-              onChange={(url) => updateField('examImage', url)}
-            />
           </div>
         )}
 

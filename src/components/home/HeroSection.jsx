@@ -61,7 +61,7 @@ const HERO_SLIDES = [
     badge: 'Optician Verified Rx',
     title1: 'Clinical Care',
     title2: '& Digital Comfort',
-    subtitle: 'Upload your Rx online or book an eye exam — shipped across India & worldwide.',
+    subtitle: 'Upload your Rx online & get precision eyewear shipped across India & worldwide.',
     imgPosition: 'object-[64%_top] md:object-top',
   },
 ];
@@ -80,7 +80,7 @@ export default function HeroSection() {
       ? websiteConfig.heroSlides
       : HERO_SLIDES;
   const primaryCta = websiteConfig?.heroPrimaryCta || 'Shop Now';
-  const secondaryCta = websiteConfig?.heroSecondaryCta || 'Book Eye Exam';
+  const secondaryCta = websiteConfig?.heroSecondaryCta || 'Eyewear Vlog';
 
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -210,7 +210,7 @@ export default function HeroSection() {
                     {primaryCta} <ArrowRight size={15} />
                   </Link>
                   <Link
-                    href="/eye-exam"
+                    href="/vlog"
                     className="inline-flex items-center rounded-full border border-[#F3EADB]/45 bg-[#16261E]/85 px-6 py-3.5 text-xs font-bold text-[#F3EADB] backdrop-blur-sm transition hover:border-[#F3EADB] hover:bg-[#2D493B]"
                   >
                     {secondaryCta}
@@ -301,7 +301,7 @@ export default function HeroSection() {
                 {primaryCta} <ArrowRight size={13} />
               </Link>
               <Link
-                href="/eye-exam"
+                href="/vlog"
                 className="inline-flex items-center justify-center rounded-full border border-[#F3EADB]/40 bg-[#16261E] py-2.5 text-xs font-bold text-[#F3EADB]"
               >
                 {secondaryCta}

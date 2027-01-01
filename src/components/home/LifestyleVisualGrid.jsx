@@ -35,10 +35,10 @@ export default function LifestyleVisualGrid() {
       id="visual-moods"
       data-section="Style Posters"
       aria-label="Visual Style Posters"
-      className="relative scroll-mt-28 border-b border-[#D4AF37]/30 bg-[#16261E] py-10 sm:scroll-mt-36 sm:py-14"
+      className="relative scroll-mt-28 border-b border-[#D4AF37]/40 bg-[#FAF6EE] py-10 sm:scroll-mt-36 sm:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionRefTag num="12" label="Style Posters" sectionId="visual-moods" />
+        <SectionRefTag num="13" label="Style Posters" sectionId="visual-moods" theme="light" />
 
         <div className="grid gap-3 sm:gap-4 lg:grid-cols-12">
           {/* Left Heroic Portrait Poster */}

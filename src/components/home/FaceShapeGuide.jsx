@@ -100,7 +100,7 @@ export default function FaceShapeGuide() {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionRefTag num="16" label="Ergonomic Fit Guide" sectionId="face-shape-guide" theme="light" />
+        <SectionRefTag num="17" label="Ergonomic Fit Guide" sectionId="face-shape-guide" theme="light" />
         {/* Frosted Cream Header Pill Card for Razor-Sharp Readability */}
         <div className="mx-auto max-w-2xl rounded-3xl border border-[#D4AF37]/60 bg-[#FAF6EE]/92 px-6 py-5 text-center shadow-xl backdrop-blur-md sm:px-8 sm:py-6">
           <div className="inline-flex items-center gap-2">

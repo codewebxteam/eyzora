@@ -29,7 +29,7 @@ export const metadata = {
     template: '%s — Eyzora International',
   },
   description:
-    'Eyzora International: Prescription eyeglasses, polarized sunglasses, blue-cut computer frames, contact lenses, Cash on Delivery & clinical eye exams.',
+    'Eyzora International: Prescription eyeglasses, polarized sunglasses, blue-cut computer frames, contact lenses, Cash on Delivery & worldwide shipping.',
   manifest: '/manifest.webmanifest',
   appleWebApp: {
     capable: true,

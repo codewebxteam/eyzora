@@ -38,7 +38,7 @@ export default function FrameCraftVisualShowcase() {
       className="relative scroll-mt-28 border-y border-[#D4AF37]/30 bg-[#16261E] py-10 sm:scroll-mt-36 sm:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionRefTag num="14" label="Craft & Packaging" sectionId="material-craft" />
+        <SectionRefTag num="15" label="Craft & Packaging" sectionId="material-craft" />
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
           {CRAFT_PANELS.map((panel) => (

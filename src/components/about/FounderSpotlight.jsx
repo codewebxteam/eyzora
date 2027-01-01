@@ -106,10 +106,10 @@ export default function FounderSpotlight() {
               Explore Our Frames <ArrowRight size={14} />
             </Link>
             <Link
-              href="/eye-exam"
+              href="/vlog"
               className="inline-flex items-center gap-2 rounded-full border border-[#2D493B] bg-white/85 px-6 py-3 text-xs font-bold text-[#16261E] transition hover:bg-[#2D493B] hover:text-[#F3EADB]"
             >
-              Book Free 3D Eye Exam
+              Read Eyewear Vlog
             </Link>
           </div>
         </div>

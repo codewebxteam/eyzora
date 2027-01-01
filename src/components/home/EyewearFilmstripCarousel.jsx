@@ -26,7 +26,7 @@ export default function EyewearFilmstripCarousel() {
       className="relative scroll-mt-28 overflow-hidden border-y border-[#D4AF37]/30 bg-[#121F18] py-10 sm:scroll-mt-36 sm:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionRefTag num="10" label="Visual Filmstrip" />
+        <SectionRefTag num="12" label="Visual Filmstrip" />
         <div className="mb-6 flex items-end justify-between gap-4">
           <h2 className="font-sans text-2xl font-semibold tracking-tight text-[#F3EADB] sm:text-4xl">
             Optical <span className="font-serif italic text-[#E8C468]">Filmstrip</span>

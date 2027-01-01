@@ -7,8 +7,8 @@ export const CUSTOMER_REVIEWS = [
     rating: 5,
     verified: true,
     quote:
-      'Featherlight on the nose bridge—I wear -4.5D lenses and the 1.67 high-index cut made the edges practically invisible.',
-    date: '2 weeks ago',
+      'Featherlight on the nose bridge—I wear -4.5D lenses and the 1.67 high-index cut made the edges practically invisible. Truly smooth shopping experience.',
+    date: '28 Dec, 2026',
   },
   {
     id: 'rev-2',
@@ -18,8 +18,8 @@ export const CUSTOMER_REVIEWS = [
     rating: 5,
     verified: true,
     quote:
-      'Booked the 25-minute eye exam in Indiranagar. The digital PD measurement and Blue-Shield Pro lenses eliminated my 6 PM headaches.',
-    date: '1 month ago',
+      'The collection of frames was great and easy to choose from. Blue-Shield Pro lenses completely eliminated my late-evening screen fatigue.',
+    date: '21 Dec, 2026',
   },
   {
     id: 'rev-3',
@@ -29,18 +29,29 @@ export const CUSTOMER_REVIEWS = [
     rating: 5,
     verified: true,
     quote:
-      'Got prescription polarized amber lenses fitted into the Valen Aviators. Driving in harsh afternoon glare feels effortless now.',
-    date: '3 weeks ago',
+      'Entire process was user-friendly and guided clearly. Got prescription polarized amber lenses fitted into my Valen Aviators for effortless driving.',
+    date: '14 Dec, 2026',
   },
   {
     id: 'rev-4',
     customer: 'Ishita Banerjee',
     city: 'Pune',
-    frameBought: 'Celeste Cat-Eye Tortoise',
-    rating: 4.9,
+    frameBought: 'Celeste Cat-Eye',
+    rating: 5,
     verified: true,
     quote:
-      'The frame width measurements on the product page matched my face accurately. Packaging felt like a luxury watch box.',
-    date: '1 month ago',
+      'Frame width measurements matched accurately and packaging felt like a luxury watch box. My go-to eyewear store now.',
+    date: '09 Dec, 2026',
+  },
+  {
+    id: 'rev-5',
+    customer: 'Priyanka Sharma',
+    city: 'Deoria, U.P.',
+    frameBought: 'Orion Blue-Cut Round',
+    rating: 5,
+    verified: true,
+    quote:
+      'Clarified my lens power doubts on WhatsApp and selected the perfect lightweight round frame. Super fast delivery and crystal-clear vision.',
+    date: '02 Dec, 2026',
   },
 ];

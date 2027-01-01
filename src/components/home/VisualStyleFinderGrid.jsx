@@ -50,7 +50,7 @@ export default function VisualStyleFinderGrid() {
       className="relative scroll-mt-28 border-y border-[#D4AF37]/40 bg-[#F3EADB] py-10 sm:scroll-mt-36 sm:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionRefTag num="15" label="Style Archetypes" theme="light" />
+        <SectionRefTag num="16" label="Style Archetypes" theme="light" />
 
         <div className="mb-6 flex items-end justify-between gap-4">
           <h2 className="font-sans text-2xl font-semibold tracking-tight text-[#16261E] sm:text-4xl">

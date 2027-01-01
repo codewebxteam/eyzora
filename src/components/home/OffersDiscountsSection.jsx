@@ -1,44 +1,80 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { Tag, Copy, Check, ChevronLeft, ChevronRight, Sparkles, ArrowRight, Ticket } from 'lucide-react';
+import { Copy, Check, ChevronLeft, ChevronRight, ArrowRight, Ticket, Sparkles } from 'lucide-react';
 import { ACTIVE_OFFERS } from '../../data/categories';
 import { useStore } from '../../context/StoreContext';
 import { formatPrice } from '../../utils/formatPrice';
-import EyewearVisual from '../common/EyewearVisual';
 import SectionRefTag from './SectionRefTag';
 
 const OFFER_VISUALS = {
   EYZORA20: {
     image: '/home-images/posters/offer-eyzora20.jpg',
-    badgeValue: '20% OFF',
-    shape: 'Square',
-    frameColor: '#16261E',
-    lensTint: 'rgba(212, 175, 55, 0.16)',
+    suit: '♠',
+    suitColor: 'text-[#E8C468]',
+    theme: 'emerald',
+    fanClass: '-rotate-2 translate-y-1',
     targetHref: '/shop',
   },
   FIRST500: {
     image: '/home-images/posters/poster-packaging-luxe.jpg',
-    badgeValue: '₹500 OFF',
-    shape: 'Round',
-    frameColor: '#C9962B',
-    lensTint: 'rgba(218, 232, 240, 0.25)',
+    suit: '♦',
+    suitColor: 'text-[#E55A2B]',
+    theme: 'cream',
+    fanClass: '-rotate-1 translate-y-0.5',
     targetHref: '/shop?category=eyeglasses',
   },
   SUNPAIR15: {
     image: '/home-images/posters/poster-heritage-sun.jpg',
-    badgeValue: '15% OFF',
-    shape: 'Aviator',
-    frameColor: '#16261E',
-    lensTint: 'rgba(164, 108, 48, 0.65)',
-    targetHref: '/shop?category=sunglasses',
+    suit: '♣',
+    suitColor: 'text-[#E8C468]',
+    theme: 'obsidian',
+    fanClass: 'rotate-0',
+    targetHref: '/sunglasses',
+  },
+  BLUECARE10: {
+    image: '/home-images/posters/poster-bluecut-studio.jpg',
+    suit: '♥',
+    suitColor: 'text-[#E55A2B]',
+    theme: 'cream',
+    fanClass: 'rotate-1 translate-y-0.5',
+    targetHref: '/blue-cut',
+  },
+  LENSDUO250: {
+    image: '/products/cl-aqua-daily.jpg',
+    suit: '♦',
+    suitColor: 'text-[#FF7F50]',
+    theme: 'emerald',
+    fanClass: 'rotate-2 translate-y-1',
+    targetHref: '/contact-lenses',
   },
 };
 
+const SUIT_FALLBACKS = ['♠', '♦', '♣', '♥'];
+const FAN_CLASSES = ['-rotate-2 translate-y-1', '-rotate-1', 'rotate-0', 'rotate-1', 'rotate-2 translate-y-1'];
+
+function CornerFiligree({ className = '' }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className={`pointer-events-none h-4 w-4 text-[#D4AF37]/60 ${className}`}
+    >
+      <path d="M2 14V4C2 2.895 2.895 2 4 2H14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="5.5" cy="5.5" r="1.3" fill="currentColor" />
+    </svg>
+  );
+}
+
 export default function OffersDiscountsSection() {
   const router = useRouter();
-  const { showToast, cartSubtotal, applyCouponCode, coupons, websiteConfig } = useStore();
+  const trackRef = useRef(null);
+  const cardRefs = useRef([]);
+  const lockScrollSyncRef = useRef(false);
+  const rafRef = useRef(0);
+  const { showToast, cartSubtotal, applyCouponCode, coupons, websiteConfig, currency } = useStore();
   const [activeIdx, setActiveIdx] = useState(0);
   const [copiedCode, setCopiedCode] = useState('');
 
@@ -49,38 +85,75 @@ export default function OffersDiscountsSection() {
     if (activeIdx >= total) setActiveIdx(0);
   }, [activeIdx, total]);
 
-  const currentOffer = offerList[activeIdx] || offerList[0];
-  const fallbackVisual = {
-    image: '/home-images/posters/offer-eyzora20.jpg',
-    badgeValue:
-      currentOffer.type === 'percent' ? `${currentOffer.value}% OFF` : `₹${currentOffer.value} OFF`,
-    shape: 'Square',
-    frameColor: '#16261E',
-    lensTint: 'rgba(212, 175, 55, 0.16)',
-    targetHref: '/shop',
+  useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
+
+  const scrollCardIntoView = (idx) => {
+    setActiveIdx(idx);
+    const track = trackRef.current;
+    const card = cardRefs.current[idx];
+    if (track && card) {
+      lockScrollSyncRef.current = true;
+      const targetLeft = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
+      track.scrollTo({
+        left: Math.max(0, targetLeft),
+        behavior: 'smooth',
+      });
+      setTimeout(() => {
+        lockScrollSyncRef.current = false;
+      }, 450);
+    }
   };
-  const visual = OFFER_VISUALS[currentOffer.code] || fallbackVisual;
-  const isCopied = copiedCode === currentOffer.code;
 
-  const handlePrev = () => setActiveIdx((prev) => (prev - 1 + total) % total);
-  const handleNext = () => setActiveIdx((prev) => (prev + 1) % total);
+  const handleTrackScroll = () => {
+    if (lockScrollSyncRef.current) return;
+    cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      const track = trackRef.current;
+      if (!track || track.scrollWidth <= track.clientWidth + 8) return;
+      const trackCenter = track.scrollLeft + track.clientWidth / 2;
+      let closestIdx = 0;
+      let minDist = Infinity;
+      cardRefs.current.forEach((card, idx) => {
+        if (!card) return;
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const dist = Math.abs(cardCenter - trackCenter);
+        if (dist < minDist) {
+          minDist = dist;
+          closestIdx = idx;
+        }
+      });
+      setActiveIdx((prev) => (prev === closestIdx ? prev : closestIdx));
+    });
+  };
 
-  const handleCopy = () => {
-    navigator.clipboard?.writeText(currentOffer.code);
-    setCopiedCode(currentOffer.code);
-    showToast(`Coupon ${currentOffer.code} copied! Apply it at checkout.`);
+  const handlePrev = () => {
+    const nextIdx = (activeIdx - 1 + total) % total;
+    scrollCardIntoView(nextIdx);
+  };
+
+  const handleNext = () => {
+    const nextIdx = (activeIdx + 1) % total;
+    scrollCardIntoView(nextIdx);
+  };
+
+  const handleCopy = (e, code) => {
+    e.stopPropagation();
+    navigator.clipboard?.writeText(code);
+    setCopiedCode(code);
+    showToast(`Coupon ${code} copied! Apply it at checkout.`);
     setTimeout(() => setCopiedCode(''), 2500);
   };
 
-  const handleClaimOffer = () => {
-    navigator.clipboard?.writeText(currentOffer.code);
-    setCopiedCode(currentOffer.code);
-    if (cartSubtotal >= currentOffer.minOrder) {
-      applyCouponCode(currentOffer.code, cartSubtotal);
+  const handleClaimOffer = (e, offer, targetHref) => {
+    e.stopPropagation();
+    navigator.clipboard?.writeText(offer.code);
+    setCopiedCode(offer.code);
+    if (cartSubtotal >= offer.minOrder) {
+      applyCouponCode(offer.code, cartSubtotal);
     } else {
-      showToast(`Offer ${currentOffer.code} copied! Add frames above ${formatPrice(currentOffer.minOrder)} to claim.`);
+      showToast(`Offer ${offer.code} copied! Add frames above ${formatPrice(offer.minOrder)} to claim.`);
     }
-    router.push(visual.targetHref);
+    router.push(targetHref);
   };
 
   return (
@@ -88,18 +161,22 @@ export default function OffersDiscountsSection() {
       id="offers"
       data-section="Offers & Discounts"
       aria-labelledby="offers-heading"
-      className="relative scroll-mt-28 overflow-x-clip border-b border-[#D4AF37]/30 bg-gradient-to-b from-[#16261E] via-[#1B2F25] to-[#16261E] py-6 sm:scroll-mt-36 sm:py-10"
+      className="relative scroll-mt-28 overflow-x-clip border-b border-[#D4AF37]/35 bg-[radial-gradient(ellipse_at_top,#21392D_0%,#15251D_55%,#0F1B15_100%)] py-6 sm:scroll-mt-36 sm:py-9"
     >
-      <div className="pointer-events-none absolute top-0 left-1/3 h-56 w-56 rounded-full bg-[#D4AF37]/10 blur-3xl" />
+      {/* Subtle Ambient Casino-Felt & Gold Radial Lighting (Clipped Safely) */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 h-72 w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D4AF37]/12 blur-3xl" />
+      </div>
 
       <div className="relative mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
         <SectionRefTag num="01" label="Offers & Discounts" sectionId="offers" />
 
-        {/* Compact Single-Row Header */}
-        <div id="offers-heading" className="mb-3.5 flex items-center justify-between gap-3 sm:mb-5">
+        {/* Compact Header + Deck Arrow Controls */}
+        <div id="offers-heading" className="mb-2 flex items-center justify-between gap-3 sm:mb-3">
           <div className="min-w-0">
-            <p className="font-luxury text-[9.5px] font-bold tracking-[0.22em] text-[#E8C468] uppercase sm:text-[10.5px]">
-              {websiteConfig?.offersEyebrow || 'Privileged Offers'}
+            <p className="inline-flex items-center gap-1.5 font-luxury text-[9.5px] font-bold tracking-[0.22em] text-[#E8C468] uppercase sm:text-[10.5px]">
+              <Sparkles size={11} className="text-[#FF7F50]" />
+              {websiteConfig?.offersEyebrow || 'Privileged Offer Deck'}
             </p>
             <h2 className="font-display text-xl leading-tight font-semibold text-[#F3EADB] sm:text-3xl">
               {websiteConfig?.offersTitle || 'Atelier Offers &'}{' '}
@@ -116,7 +193,7 @@ export default function OffersDiscountsSection() {
             <button
               type="button"
               onClick={handlePrev}
-              aria-label="Previous offer"
+              aria-label="Previous offer card"
               className="flex h-8 w-8 items-center justify-center rounded-full border border-[#D4AF37]/60 bg-[#1F352A] text-[#E8C468] shadow-sm transition hover:border-[#E55A2B] hover:bg-[#E55A2B] hover:text-white sm:h-9 sm:w-9"
             >
               <ChevronLeft size={16} />
@@ -124,138 +201,214 @@ export default function OffersDiscountsSection() {
             <button
               type="button"
               onClick={handleNext}
-              aria-label="Next offer"
+              aria-label="Next offer card"
               className="flex h-8 w-8 items-center justify-center rounded-full border border-[#FFF3D1] bg-gradient-to-br from-[#FAF6EE] to-[#D4AF37] text-[#16261E] shadow-sm transition hover:scale-105 hover:from-[#E55A2B] hover:to-[#FF7F50] hover:text-white sm:h-9 sm:w-9"
             >
               <ChevronRight size={16} />
             </button>
           </div>
         </div>
+      </div>
 
-        {/* Compact Two-Column Offer Card */}
-        <div className="overflow-hidden rounded-2xl border border-[#D4AF37]/50 bg-[#1F352A] shadow-2xl sm:rounded-3xl">
-          <div className="grid items-stretch lg:grid-cols-12">
-            {/* LEFT SIDE: Promotional Offer Gift/Frame Photo */}
-            <div className="relative aspect-[16/9] overflow-hidden border-b border-[#D4AF37]/35 bg-[#16261E] lg:col-span-5 lg:aspect-auto lg:min-h-[260px] lg:border-r lg:border-b-0">
-              <img
-                src={visual.image}
-                alt={currentOffer.title}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover object-center transition-all duration-500"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1712]/70 via-transparent to-[#0D1712]/15" />
+      {/* Horizontally Scrollable Fanned Luxury Playing-Card Deck */}
+      <div className="relative mx-auto max-w-7xl overflow-x-clip">
+        <div
+          ref={trackRef}
+          onScroll={handleTrackScroll}
+          className="relative flex snap-x snap-mandatory items-center -space-x-3 overflow-x-auto px-10 py-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-space-x-2.5 sm:px-10 sm:py-10 xl:justify-center"
+        >
+          {offerList.map((offer, idx) => {
+            const preset = OFFER_VISUALS[offer.code] || {};
+            const isSelected = idx === activeIdx;
+            const isCopied = copiedCode === offer.code;
+            const suit = preset.suit || SUIT_FALLBACKS[idx % SUIT_FALLBACKS.length];
+            const theme = preset.theme || (idx % 2 === 1 ? 'cream' : 'emerald');
+            const isCream = theme === 'cream';
+            const suitColor =
+              preset.suitColor || (suit === '♦' || suit === '♥' ? 'text-[#E55A2B]' : 'text-[#E8C468]');
+            const discountText =
+              offer.type === 'percent' ? `${offer.value}% OFF` : `${formatPrice(offer.value)} OFF`;
+            const cornerRank =
+              offer.type === 'percent'
+                ? `${offer.value}%`
+                : currency === 'USD'
+                ? formatPrice(offer.value)
+                : `₹${offer.value}`;
+            const imageSrc = preset.image || '/home-images/posters/offer-eyzora20.jpg';
+            const targetHref = preset.targetHref || '/shop';
+            const fanClass = preset.fanClass || FAN_CLASSES[idx % FAN_CLASSES.length];
 
-              {/* Top-Left Bold Promo Discount Seal */}
-              <div className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-full bg-[#E55A2B] px-3 py-1 text-[10.5px] font-extrabold tracking-wide text-white shadow-lg sm:top-3.5 sm:left-3.5 sm:px-3.5 sm:py-1.5 sm:text-xs">
-                <Sparkles size={12} /> {visual.badgeValue}
-              </div>
+            return (
+              <article
+                key={offer.code}
+                ref={(el) => {
+                  cardRefs.current[idx] = el;
+                }}
+                onMouseEnter={() => {
+                  if (trackRef.current && trackRef.current.scrollWidth <= trackRef.current.clientWidth + 8) {
+                    setActiveIdx(idx);
+                  }
+                }}
+                onClick={() => scrollCardIntoView(idx)}
+                className={`group relative flex w-[244px] shrink-0 snap-center cursor-pointer flex-col justify-between overflow-hidden rounded-[24px] border-2 p-3 transition-all duration-300 ease-out sm:w-[264px] sm:p-3.5 ${
+                  isCream
+                    ? 'bg-gradient-to-br from-[#FFFDF9] via-[#FAF5E9] to-[#EBDAC0] text-[#16261E]'
+                    : theme === 'obsidian'
+                    ? 'bg-gradient-to-br from-[#272219] via-[#171612] to-[#0E1612] text-[#F3EADB]'
+                    : 'bg-gradient-to-br from-[#223C2F] via-[#16261E] to-[#0D1812] text-[#F3EADB]'
+                } ${
+                  isSelected
+                    ? 'z-30 -translate-y-4 rotate-0 scale-[1.06] border-[#FF7F50] opacity-100 brightness-100 shadow-[0_28px_56px_rgba(0,0,0,0.68),0_0_28px_rgba(229,90,43,0.34)] ring-2 ring-[#FF7F50] sm:-translate-y-5'
+                    : `${fanClass} z-10 scale-[0.93] border-[#D4AF37]/70 opacity-80 brightness-[0.88] shadow-[0_12px_26px_rgba(0,0,0,0.42)] hover:z-20 hover:-translate-y-2 hover:rotate-0 hover:scale-[0.98] hover:opacity-100 hover:brightness-100`
+                }`}
+              >
+                {/* Foil Shimmer Highlight */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(232,196,104,0.18),transparent_58%)]"
+                />
 
-              {/* Mobile Counter Pill Top-Right */}
-              <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full border border-[#D4AF37]/55 bg-[#16261E]/85 px-2.5 py-0.5 font-luxury text-[9.5px] font-bold tracking-wider text-[#E8C468] backdrop-blur-xs sm:hidden">
-                0{activeIdx + 1} / 0{total}
-              </span>
+                {/* Double Playing-Card Inner Etched Frame + 4 Corner Filigrees */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-1.5 rounded-[18px] border ${
+                    isCream ? 'border-[#D4AF37]/50' : 'border-[#D4AF37]/35'
+                  }`}
+                />
+                <CornerFiligree className="absolute top-2.5 left-2.5" />
+                <CornerFiligree className="absolute top-2.5 right-2.5 rotate-90" />
+                <CornerFiligree className="absolute bottom-2.5 left-2.5 -rotate-90" />
+                <CornerFiligree className="absolute right-2.5 bottom-2.5 rotate-180" />
 
-              {/* Desktop-only Floating Silhouette Badge (kept hidden on phone so image stays clean & compact) */}
-              <div className="absolute bottom-3.5 left-3.5 hidden items-center gap-2.5 rounded-2xl border border-[#D4AF37]/60 bg-[#FAF6EE]/95 p-2.5 shadow-xl backdrop-blur-md sm:flex">
-                <div className="flex h-10 w-16 shrink-0 items-center justify-center rounded-xl bg-white p-1 shadow-inner">
-                  <EyewearVisual
-                    shape={visual.shape}
-                    frameColor={visual.frameColor}
-                    lensTint={visual.lensTint}
-                    showShadow={false}
-                  />
-                </div>
-                <div className="pr-1">
-                  <p className="font-luxury text-[9px] font-bold tracking-wider text-[#9A6B16] uppercase">
-                    Offer Valid On
-                  </p>
-                  <p className="text-xs font-bold text-[#16261E]">{visual.shape} &amp; More</p>
-                </div>
-              </div>
-            </div>
+                {/* Top Card Corner Index + Luxury Offer Pill */}
+                <div className="relative z-10 flex items-start justify-between gap-2 px-2 pt-1.5">
+                  <div className="flex flex-col items-center leading-none">
+                    <span
+                      className={`font-display text-sm font-bold sm:text-base ${
+                        isCream ? 'text-[#16261E]' : 'text-[#E8C468]'
+                      }`}
+                    >
+                      {cornerRank}
+                    </span>
+                    <span className={`mt-0.5 text-sm leading-none ${suitColor}`}>{suit}</span>
+                  </div>
 
-            {/* RIGHT SIDE: Crisp Offer Details + Single-Row Code & Claim Bar */}
-            <div className="flex flex-col justify-between p-4 sm:p-6 lg:col-span-7 lg:p-8">
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#E55A2B]/20 px-2.5 py-0.5 text-[10px] font-bold text-[#FF7F50] uppercase sm:px-3 sm:py-1 sm:text-[11px]">
-                    <Tag size={11} /> {currentOffer.tag}
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 font-luxury text-[9px] font-bold tracking-wider uppercase shadow-xs ${
+                      isCream
+                        ? 'bg-[#16261E] text-[#E8C468]'
+                        : 'border border-[#D4AF37]/55 bg-[#121F18]/90 text-[#E8C468]'
+                    }`}
+                  >
+                    {offer.tag}
                   </span>
-                  <span className="text-[10.5px] font-semibold text-[#E8C468] sm:text-xs">
-                    Min. order {formatPrice(currentOffer.minOrder)} · COD &amp; Global Ready
-                  </span>
                 </div>
 
-                <h3 className="mt-2.5 font-display text-xl leading-snug font-semibold text-gold-gradient sm:mt-3.5 sm:text-3xl">
-                  {currentOffer.title}
-                </h3>
-                <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#CFC4B2] sm:mt-1.5 sm:text-sm">
-                  {currentOffer.description}
-                </p>
-              </div>
+                {/* Arched Cameo Promotional Image Stage */}
+                <div className="relative z-10 mx-1 mt-2 overflow-hidden rounded-t-[26px] rounded-b-xl border border-[#D4AF37]/55 bg-[#121F18] shadow-inner">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden">
+                    <img
+                      src={imageSrc}
+                      alt={offer.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C1510]/80 via-transparent to-transparent" />
 
-              {/* Compact Side-by-Side Coupon & Claim Row (Fits 1 Row Even on Mobile) */}
-              <div className="mt-3.5 space-y-2.5 border-t border-dashed border-[#D4AF37]/35 pt-3.5 sm:mt-5 sm:space-y-3 sm:pt-4">
-                <div className="flex items-stretch gap-2 sm:gap-3">
-                  {/* Coupon Code + Copy */}
-                  <div className="flex min-w-0 flex-1 items-center justify-between rounded-full border border-[#D4AF37]/55 bg-[#16261E] py-1 pr-1 pl-3 sm:pl-4">
-                    <span className="truncate font-mono text-xs font-bold tracking-wider text-[#E8C468] sm:text-sm sm:tracking-widest">
-                      {currentOffer.code}
+                    {/* Center Jewel Suit Divider Badge */}
+                    <span className="absolute bottom-2 left-2 rounded-full bg-gradient-to-r from-[#E55A2B] to-[#FF7F50] px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide text-white shadow-md">
+                      {discountText}
+                    </span>
+
+                    <span
+                      className={`absolute right-2 bottom-2 flex h-6 w-6 items-center justify-center rounded-full border border-[#D4AF37]/60 bg-[#16261E]/90 text-xs shadow ${suitColor}`}
+                    >
+                      {suit}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Card Copy + Min Order */}
+                <div className="relative z-10 mt-2.5 px-2 text-center">
+                  <h3
+                    className={`line-clamp-2 font-display text-[15px] leading-snug font-semibold sm:text-[17px] ${
+                      isCream ? 'text-[#16261E]' : 'text-[#F3EADB]'
+                    }`}
+                  >
+                    {offer.title}
+                  </h3>
+                  <div className="mt-1 flex items-center justify-center gap-2">
+                    <span className="h-px w-4 bg-[#D4AF37]/50" />
+                    <p
+                      className={`text-[10.5px] font-semibold ${
+                        isCream ? 'text-[#4C5E54]' : 'text-[#E8C468]/90'
+                      }`}
+                    >
+                      Min. {formatPrice(offer.minOrder)}
+                    </p>
+                    <span className="h-px w-4 bg-[#D4AF37]/50" />
+                  </div>
+                </div>
+
+                {/* Metallic Coupon Strip + Claim Pill + Bottom Mirrored Index */}
+                <div className="relative z-10 mt-2.5 space-y-2 border-t border-dashed border-[#D4AF37]/45 px-2 pt-2.5 pb-1">
+                  <div
+                    className={`flex items-center justify-between rounded-full border py-1 pr-1 pl-3 shadow-xs ${
+                      isCream
+                        ? 'border-[#D4AF37]/70 bg-white text-[#16261E]'
+                        : 'border-[#D4AF37]/50 bg-[#101C16] text-[#E8C468]'
+                    }`}
+                  >
+                    <span className="truncate font-mono text-[11px] font-bold tracking-wider">
+                      {offer.code}
                     </span>
                     <button
                       type="button"
-                      onClick={handleCopy}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#D4AF37]/40 bg-[#233D30] px-2.5 py-1.5 text-[10.5px] font-bold text-[#F3EADB] transition hover:border-[#FF7F50] hover:bg-[#16261E] sm:gap-1.5 sm:px-3.5 sm:text-xs"
+                      onClick={(e) => handleCopy(e, offer.code)}
+                      className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold transition ${
+                        isCream
+                          ? 'bg-[#16261E] text-[#E8C468] hover:bg-[#E55A2B] hover:text-white'
+                          : 'bg-[#233D30] text-[#F3EADB] hover:bg-[#E55A2B] hover:text-white'
+                      }`}
                     >
                       {isCopied ? (
                         <>
-                          <Check size={12} className="text-[#FF7F50]" /> Copied
+                          <Check size={11} className="text-[#FF7F50]" /> Copied
                         </>
                       ) : (
                         <>
-                          <Copy size={12} /> Copy
+                          <Copy size={11} /> Copy
                         </>
                       )}
                     </button>
                   </div>
 
-                  {/* Claim Offer CTA */}
-                  <button
-                    type="button"
-                    onClick={handleClaimOffer}
-                    className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#E55A2B] px-4 py-2 text-[11px] font-bold text-white shadow-md shadow-[#E55A2B]/30 transition hover:bg-[#FF7F50] sm:px-6 sm:py-2.5 sm:text-xs"
-                  >
-                    Claim<span className="hidden sm:inline"> Offer</span> <ArrowRight size={13} />
-                  </button>
-                </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={(e) => handleClaimOffer(e, offer, targetHref)}
+                      className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#E55A2B] to-[#FF7F50] py-1.5 text-[11px] font-bold text-white shadow-[0_6px_14px_rgba(229,90,43,0.35)] transition hover:brightness-110"
+                    >
+                      Claim Offer <ArrowRight size={12} />
+                    </button>
 
-                {/* Dots + Next Offer */}
-                <div className="flex items-center justify-between text-[11px] text-[#CFC4B2]">
-                  <div className="flex items-center gap-1.5">
-                    {offerList.map((offer, idx) => (
-                      <button
-                        key={offer.code}
-                        type="button"
-                        onClick={() => setActiveIdx(idx)}
-                        aria-label={`Select offer ${offer.code}`}
-                        className={`h-1.5 rounded-full transition-all sm:h-2 ${
-                          idx === activeIdx ? 'w-6 bg-[#E55A2B]' : 'w-1.5 bg-[#D4AF37]/35 hover:bg-[#E8C468] sm:w-2'
+                    {/* Mirrored Bottom-Right Corner Pip */}
+                    <div className="flex rotate-180 flex-col items-center leading-none">
+                      <span
+                        className={`font-display text-xs font-bold ${
+                          isCream ? 'text-[#16261E]' : 'text-[#E8C468]'
                         }`}
-                      />
-                    ))}
+                      >
+                        {cornerRank}
+                      </span>
+                      <span className={`text-xs leading-none ${suitColor}`}>{suit}</span>
+                    </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={handleNext}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#E8C468] hover:text-[#FF7F50]"
-                  >
-                    Next Offer <ChevronRight size={13} />
-                  </button>
                 </div>
-              </div>
-            </div>
-          </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

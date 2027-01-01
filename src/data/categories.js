@@ -99,6 +99,24 @@ export const ACTIVE_OFFERS = [
     minOrder: 2500,
     tag: 'Sunwear Deal',
   },
+  {
+    code: 'BLUECARE10',
+    title: '10% Off Blue-Cut Screen Frames',
+    description: '420nm anti-fatigue protection for work, coding & daily study comfort.',
+    type: 'percent',
+    value: 10,
+    minOrder: 1800,
+    tag: 'Screen Guard',
+  },
+  {
+    code: 'LENSDUO250',
+    title: '₹250 Off Breathable Contact Lenses',
+    description: 'Valid on AquaDaily, SilkView Monthly & AxisPro Toric packs.',
+    type: 'flat',
+    value: 250,
+    minOrder: 1200,
+    tag: 'Contact Care',
+  },
 ];
 
 export const FACE_SHAPES = [

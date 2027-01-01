@@ -4,6 +4,7 @@ export const HEADER_NAV_LINKS = [
   { label: 'Sunglasses', path: '/sunglasses' },
   { label: 'Kids', path: '/kids' },
   { label: 'Contact Lenses', path: '/contact-lenses' },
+  { label: 'Vlog', path: '/vlog' },
   { label: 'Types of Lenses', path: '/shop', hasDropdown: true },
 ];
 
@@ -54,7 +55,7 @@ export const FOOTER_COLUMNS = [
   {
     title: 'Services & Account',
     links: [
-      { label: 'Book Eye Exam', path: '/eye-exam' },
+      { label: 'Eyewear Vlog & Guides', path: '/vlog' },
       { label: 'About Us & Studios', path: '/about' },
       { label: 'Contact & WhatsApp', path: '/contact' },
       { label: 'Track My Order', path: '/track-order' },
