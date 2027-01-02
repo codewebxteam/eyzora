@@ -1,5 +1,8 @@
+'use client';
+
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { useStore } from '../../context/StoreContext';
 import SectionRefTag from './SectionRefTag';
 
 const DUAL_FEATURE_POSTERS = [
@@ -20,6 +23,12 @@ const DUAL_FEATURE_POSTERS = [
 ];
 
 export default function KidsAndScreenBanner() {
+  const { websiteConfig } = useStore();
+  const posters =
+    Array.isArray(websiteConfig?.kidsScreenPosters) && websiteConfig.kidsScreenPosters.length > 0
+      ? websiteConfig.kidsScreenPosters
+      : DUAL_FEATURE_POSTERS;
+
   return (
     <section
       id="kids-and-screen"
@@ -31,10 +40,10 @@ export default function KidsAndScreenBanner() {
         <SectionRefTag num="07" label="Kids & Screen Edit" theme="light" />
 
         <div className="grid gap-5 md:grid-cols-2">
-          {DUAL_FEATURE_POSTERS.map((poster) => (
+          {posters.map((poster, idx) => (
             <Link
-              key={poster.title}
-              href={poster.href}
+              key={`${poster.title}-${idx}`}
+              href={poster.href || '/shop'}
               className="group relative block aspect-[4/3] overflow-hidden rounded-2xl border border-[#D4AF37]/55 bg-[#16261E] shadow-xl transition duration-500 hover:border-[#E55A2B] sm:aspect-[16/10] sm:rounded-3xl"
             >
               <img

@@ -1,4 +1,4 @@
-import { collection, doc, getDocs, query, setDoc, updateDoc, where } from 'firebase/firestore';
+import { collection, doc, getDocs, limit, query, setDoc, updateDoc, where } from 'firebase/firestore';
 import { db } from './firebase';
 
 function localKey(uid) {
@@ -69,7 +69,8 @@ export async function fetchRecentUserOrders(uid, maxCount = 5) {
 
   if (db) {
     try {
-      const q = query(collection(db, 'orders'), where('userId', '==', uid));
+      const fetchCap = maxCount > 0 ? Math.max(25, maxCount * 3) : 100;
+      const q = query(collection(db, 'orders'), where('userId', '==', uid), limit(fetchCap));
       const snap = await getDocs(q);
       snap.forEach((docSnap) => {
         const data = docSnap.data();

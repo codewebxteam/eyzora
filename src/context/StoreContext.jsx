@@ -14,9 +14,11 @@ import {
 } from '../lib/orders';
 import {
   SYNC_EVENT,
+  DEFAULT_CATEGORIES,
   DEFAULT_WEBSITE_CONFIG,
   DEFAULT_DELIVERY_CONFIG,
   adminFetchProducts,
+  adminFetchCategories,
   adminFetchCoupons,
   adminFetchSetting,
   decrementCatalogStock,
@@ -66,6 +68,7 @@ export function StoreProvider({ children }) {
 
   // Live Storefront <-> Admin synced states
   const [catalogProducts, setCatalogProducts] = useState(PRODUCTS);
+  const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
   const [coupons, setCoupons] = useState(() => ACTIVE_OFFERS.map((o) => ({ ...o, active: true })));
   const [websiteConfig, setWebsiteConfig] = useState(DEFAULT_WEBSITE_CONFIG);
   const [deliveryConfig, setDeliveryConfig] = useState(DEFAULT_DELIVERY_CONFIG);
@@ -81,13 +84,15 @@ export function StoreProvider({ children }) {
 
   const syncStorefrontFromAdmin = useCallback(async () => {
     try {
-      const [liveProds, liveCoupons, liveWebsite, liveDelivery] = await Promise.all([
+      const [liveProds, liveCats, liveCoupons, liveWebsite, liveDelivery] = await Promise.all([
         adminFetchProducts(),
+        adminFetchCategories(),
         adminFetchCoupons(),
         adminFetchSetting('website', DEFAULT_WEBSITE_CONFIG),
         adminFetchSetting('delivery', DEFAULT_DELIVERY_CONFIG),
       ]);
       if (Array.isArray(liveProds) && liveProds.length > 0) setCatalogProducts(liveProds);
+      if (Array.isArray(liveCats) && liveCats.length > 0) setCategories(liveCats);
       if (Array.isArray(liveCoupons)) setCoupons(liveCoupons);
       if (liveWebsite) setWebsiteConfig(liveWebsite);
       if (liveDelivery) setDeliveryConfig(liveDelivery);
@@ -357,6 +362,11 @@ export function StoreProvider({ children }) {
     return Number(appliedCoupon.value || 0);
   }, [appliedCoupon, cartSubtotal]);
 
+  const activeCategories = useMemo(
+    () => categories.filter((c) => c.active !== false),
+    [categories]
+  );
+
   const validAddresses = useMemo(() => addresses.filter((a) => a.street), [addresses]);
 
   const value = {
@@ -364,6 +374,8 @@ export function StoreProvider({ children }) {
     currency,
     setCurrency,
     catalogProducts,
+    categories: activeCategories,
+    allCategories: categories,
     coupons: activeCoupons,
     websiteConfig,
     deliveryConfig,

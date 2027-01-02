@@ -14,8 +14,17 @@ const AUDIENCE_TABS = [
 ];
 
 export default function CategoryShowcase() {
-  const { websiteConfig } = useStore();
+  const { websiteConfig, categories } = useStore();
   const [audience, setAudience] = useState('all');
+  const cards = websiteConfig?.categoryCards || {};
+  const customHomeCategories = (categories || [])
+    .filter(
+      (c) =>
+        c.active !== false &&
+        c.showOnHome !== false &&
+        !['eyeglasses', 'sunglasses', 'blue-light', 'contact-lenses'].includes(c.id)
+    )
+    .slice(0, 12);
 
   const withAudience = (basePath) => {
     if (audience === 'all') return basePath;
@@ -202,7 +211,7 @@ export default function CategoryShowcase() {
                     <span className="h-[1px] flex-1 bg-[#D4AF37]/45" />
                   </div>
                   <h3 className="mt-1 font-serif text-xl font-semibold italic text-[#F3EADB] transition group-hover:text-[#FF7F50] sm:text-3xl">
-                    Sunglasses
+                    {cards.sunTitle || 'Sunglasses'}
                   </h3>
                 </Link>
 
@@ -217,7 +226,7 @@ export default function CategoryShowcase() {
                     <span className="h-[1px] flex-1 bg-[#D4AF37]/55" />
                   </div>
                   <h3 className="mt-1 font-serif text-xl font-semibold italic text-[#16261E] transition group-hover:text-[#E55A2B] sm:text-3xl">
-                    Eyeglasses
+                    {cards.eyeglassTitle || 'Eyeglasses'}
                   </h3>
                 </Link>
               </div>
@@ -242,7 +251,7 @@ export default function CategoryShowcase() {
 
               <div className="my-3 overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-white shadow-inner">
                 <img
-                  src="/products/fl-eyewear.jpg"
+                  src={cards.menSrc || '/products/fl-eyewear.jpg'}
                   alt="Men's Wide-Bridge Titanium Frames"
                   loading="lazy"
                   decoding="async"
@@ -253,9 +262,12 @@ export default function CategoryShowcase() {
               <div className="flex items-end justify-between">
                 <div>
                   <h3 className="text-base font-medium text-[#F3EADB] sm:text-lg">
-                    <span className="font-serif italic font-semibold text-[#E8C468]">Men&apos;s</span> Frames
+                    <span className="font-serif italic font-semibold text-[#E8C468]">
+                      {cards.menTitle || "Men's"}
+                    </span>{' '}
+                    Frames
                   </h3>
-                  <p className="text-[11px] text-[#CFC4B2]">Wide-Bridge &amp; Titanium</p>
+                  <p className="text-[11px] text-[#CFC4B2]">{cards.menSub || 'Wide-Bridge & Titanium'}</p>
                 </div>
                 <ArrowUpRight size={15} className="text-[#E8C468] transition group-hover:text-[#FF7F50]" />
               </div>
@@ -277,15 +289,15 @@ export default function CategoryShowcase() {
                 )}
                 <h3 className="leading-tight text-[#16261E]">
                   <span className="block font-serif text-lg font-semibold italic text-[#9A6B16] sm:text-xl">
-                    Women&apos;s
+                    {cards.womenTitle || "Women's"}
                   </span>
-                  <span className="block text-sm font-medium sm:text-base">Eyewear</span>
+                  <span className="block text-sm font-medium sm:text-base">{cards.womenSub || 'Eyewear'}</span>
                 </h3>
               </div>
 
               <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-[#D4AF37]/45 bg-white shadow-xs">
                 <img
-                  src="/products/wiki-tortoise.jpg"
+                  src={cards.womenSrc || '/products/wiki-tortoise.jpg'}
                   alt="Women's Tortoise & Gold Eyewear"
                   loading="lazy"
                   decoding="async"
@@ -310,15 +322,15 @@ export default function CategoryShowcase() {
                 )}
                 <h3 className="leading-tight text-[#F3EADB]">
                   <span className="block font-serif text-lg font-semibold italic text-[#FF7F50] sm:text-xl">
-                    Kids
+                    {cards.kidsTitle || 'Kids'}
                   </span>
-                  <span className="block text-sm font-medium sm:text-base">Frames</span>
+                  <span className="block text-sm font-medium sm:text-base">{cards.kidsSub || 'Frames'}</span>
                 </h3>
               </div>
 
               <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-[#D4AF37]/45 bg-white shadow-xs">
                 <img
-                  src="/products/pd-round.jpg"
+                  src={cards.kidsSrc || '/products/pd-round.jpg'}
                   alt="Kids Colorful Flexible Round Frames"
                   loading="lazy"
                   decoding="async"
@@ -338,15 +350,15 @@ export default function CategoryShowcase() {
               <div className="relative z-10 pr-1">
                 <h3 className="leading-tight text-[#16261E]">
                   <span className="block font-serif text-lg font-semibold italic text-[#2D493B] sm:text-xl">
-                    Computer
+                    {cards.computerTitle || 'Computer'}
                   </span>
-                  <span className="block text-sm font-medium sm:text-base">Blue-Cut</span>
+                  <span className="block text-sm font-medium sm:text-base">{cards.computerSub || 'Blue-Cut'}</span>
                 </h3>
               </div>
 
               <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-[#D4AF37]/40 bg-white shadow-xs">
                 <img
-                  src="/products/fl-macbook.jpg"
+                  src={cards.computerSrc || '/products/fl-macbook.jpg'}
                   alt="Computer Blue-Cut Eyewear"
                   loading="lazy"
                   decoding="async"
@@ -366,15 +378,15 @@ export default function CategoryShowcase() {
               <div className="relative z-10 pr-1">
                 <h3 className="leading-tight text-[#16261E]">
                   <span className="block font-serif text-lg font-semibold italic text-[#2D493B] sm:text-xl">
-                    Reading
+                    {cards.readingTitle || 'Reading'}
                   </span>
-                  <span className="block text-sm font-medium sm:text-base">Glasses</span>
+                  <span className="block text-sm font-medium sm:text-base">{cards.readingSub || 'Glasses'}</span>
                 </h3>
               </div>
 
               <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-[#D4AF37]/45 bg-white shadow-xs">
                 <img
-                  src="/products/fl-reading.jpg"
+                  src={cards.readingSrc || '/products/fl-reading.jpg'}
                   alt="Lightweight Reading & Power Glasses"
                   loading="lazy"
                   decoding="async"
@@ -384,6 +396,38 @@ export default function CategoryShowcase() {
             </Link>
           </div>
         </div>
+
+        {/* Dynamic Custom Categories Added via Admin Category Manager */}
+        {customHomeCategories.length > 0 && (
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {customHomeCategories.map((cat) => (
+              <Link
+                key={cat.id}
+                href={cat.href || `/shop?category=${cat.id}`}
+                className="group flex items-center justify-between gap-3 rounded-2xl border border-[#D4AF37]/50 bg-white/90 p-3.5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#E55A2B] hover:shadow-md"
+              >
+                <div className="min-w-0">
+                  <span className="font-luxury text-[9.5px] font-bold tracking-wider text-[#9A6B16] uppercase">
+                    {cat.badge || 'Collection'}
+                  </span>
+                  <h3 className="truncate font-display text-base font-semibold text-[#16261E] group-hover:text-[#E55A2B]">
+                    {cat.name}
+                  </h3>
+                  {cat.tagline && (
+                    <p className="truncate text-[11px] text-[#4C5E54]">{cat.tagline}</p>
+                  )}
+                </div>
+                {cat.image && (
+                  <img
+                    src={cat.image}
+                    alt={cat.name}
+                    className="h-14 w-16 shrink-0 rounded-xl border border-[#D4AF37]/35 object-cover"
+                  />
+                )}
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

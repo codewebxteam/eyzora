@@ -1,5 +1,8 @@
+'use client';
+
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { useStore } from '../../context/StoreContext';
 import SectionRefTag from './SectionRefTag';
 
 const SIDE_MOODS = [
@@ -30,6 +33,13 @@ const SIDE_MOODS = [
 ];
 
 export default function LifestyleVisualGrid() {
+  const { websiteConfig } = useStore();
+  const main = websiteConfig?.moodMainPoster || {};
+  const sideMoods =
+    Array.isArray(websiteConfig?.moodSideCards) && websiteConfig.moodSideCards.length > 0
+      ? websiteConfig.moodSideCards
+      : SIDE_MOODS;
+
   return (
     <section
       id="visual-moods"
@@ -43,12 +53,12 @@ export default function LifestyleVisualGrid() {
         <div className="grid gap-3 sm:gap-4 lg:grid-cols-12">
           {/* Left Heroic Portrait Poster */}
           <Link
-            href="/shop?category=blue-light"
+            href={main.href || '/shop?category=blue-light'}
             className="group relative block aspect-[4/3] overflow-hidden rounded-2xl border border-[#D4AF37]/55 bg-[#16261E] shadow-xl sm:aspect-[3/4] sm:rounded-3xl lg:col-span-5 lg:aspect-auto lg:min-h-[460px]"
           >
             <img
-              src="/home-images/posters/poster-bluecut-studio.jpg"
-              alt="Daily Work & Screen Optical Poster"
+              src={main.src || '/home-images/posters/poster-bluecut-studio.jpg'}
+              alt={main.alt || 'Daily Work & Screen Optical Poster'}
               loading="lazy"
               decoding="async"
               className="h-full w-full object-cover object-[center_20%] transition-transform duration-700 group-hover:scale-105"
@@ -58,10 +68,10 @@ export default function LifestyleVisualGrid() {
             <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 sm:inset-x-5 sm:bottom-5">
               <div>
                 <span className="font-luxury text-[10px] font-bold tracking-[0.22em] text-[#E8C468] uppercase">
-                  Studio Edit
+                  {main.eyebrow || 'Studio Edit'}
                 </span>
                 <h2 className="mt-0.5 font-display text-2xl font-semibold text-[#F3EADB] sm:text-3xl">
-                  Work &amp; Clarity
+                  {main.title || 'Work & Clarity'}
                 </h2>
               </div>
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F3EADB] text-[#16261E] shadow-lg transition group-hover:bg-[#E55A2B] group-hover:text-white sm:h-10 sm:w-10">
@@ -72,10 +82,10 @@ export default function LifestyleVisualGrid() {
 
           {/* Right 2x2 Pure Photography Mood Grid */}
           <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:col-span-7">
-            {SIDE_MOODS.map((mood) => (
+            {sideMoods.map((mood, idx) => (
               <Link
-                key={mood.label}
-                href={mood.href}
+                key={`${mood.label}-${idx}`}
+                href={mood.href || '/shop'}
                 className="group relative block aspect-[4/3] overflow-hidden rounded-2xl border border-[#D4AF37]/50 bg-[#16261E] shadow-lg sm:rounded-3xl"
               >
                 <img

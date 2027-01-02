@@ -1,5 +1,8 @@
+'use client';
+
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { useStore } from '../../context/StoreContext';
 import SectionRefTag from './SectionRefTag';
 
 const ARCHETYPES = [
@@ -42,6 +45,12 @@ const ARCHETYPES = [
 ];
 
 export default function VisualStyleFinderGrid() {
+  const { websiteConfig } = useStore();
+  const cards =
+    Array.isArray(websiteConfig?.archetypeCards) && websiteConfig.archetypeCards.length > 0
+      ? websiteConfig.archetypeCards
+      : ARCHETYPES;
+
   return (
     <section
       id="frame-archetypes"
@@ -54,7 +63,10 @@ export default function VisualStyleFinderGrid() {
 
         <div className="mb-6 flex items-end justify-between gap-4">
           <h2 className="font-sans text-2xl font-semibold tracking-tight text-[#16261E] sm:text-4xl">
-            Curated <span className="font-serif italic text-[#2D493B]">Visual Edits</span>
+            {websiteConfig?.archetypesTitle || 'Curated'}{' '}
+            <span className="font-serif italic text-[#2D493B]">
+              {websiteConfig?.archetypesAccent || 'Visual Edits'}
+            </span>
           </h2>
           <Link
             href="/shop"
@@ -65,10 +77,10 @@ export default function VisualStyleFinderGrid() {
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:gap-5">
-          {ARCHETYPES.map((item) => (
+          {cards.map((item, idx) => (
             <Link
-              key={item.title}
-              href={item.href}
+              key={`${item.title}-${idx}`}
+              href={item.href || '/shop'}
               className="group relative block aspect-[4/3] overflow-hidden rounded-2xl border border-[#D4AF37]/50 bg-[#16261E] shadow-md transition duration-300 hover:-translate-y-1 hover:border-[#E55A2B] hover:shadow-xl sm:aspect-[16/10] sm:rounded-3xl"
             >
               <img

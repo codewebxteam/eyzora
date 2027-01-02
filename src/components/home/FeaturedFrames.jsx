@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, ArrowUpRight, Sparkles } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
+import { isProductInSection } from '../../lib/adminStore';
 import { formatPrice, formatUsdApprox } from '../../utils/formatPrice';
 import EyewearVisual from '../common/EyewearVisual';
 import SectionRefTag from './SectionRefTag';
@@ -47,11 +48,13 @@ export default function FeaturedFrames() {
 
   const featuredProducts = useMemo(() => {
     const selectedIds = websiteConfig?.featuredProductIds || [];
-    const selectedList =
-      selectedIds.length > 0
-        ? catalogProducts.filter((p) => selectedIds.includes(p.id) || p.isFeatured)
-        : catalogProducts.filter((p) => p.isFeatured);
-    const base = selectedList.length > 0 ? selectedList : catalogProducts.slice(0, 6);
+    const selectedList = catalogProducts.filter((p) => {
+      if (Array.isArray(p.displaySections)) {
+        return p.displaySections.includes('featured-carousel') || selectedIds.includes(p.id);
+      }
+      return isProductInSection(p, 'featured-carousel') || selectedIds.includes(p.id);
+    });
+    const base = (selectedList.length > 0 ? selectedList : catalogProducts).slice(0, 18);
     return base.map((p, idx) => ({
       ...p,
       portrait: p.images?.[0] || EDITORIAL_PORTRAITS[idx % EDITORIAL_PORTRAITS.length],

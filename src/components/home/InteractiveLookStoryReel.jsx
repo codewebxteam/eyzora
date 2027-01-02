@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import { useStore } from '../../context/StoreContext';
 import SectionRefTag from './SectionRefTag';
 
 const STORY_POSTERS = [
@@ -51,11 +52,17 @@ const STORY_POSTERS = [
 ];
 
 export default function InteractiveLookStoryReel() {
+  const { websiteConfig } = useStore();
+  const posters =
+    Array.isArray(websiteConfig?.storyPosters) && websiteConfig.storyPosters.length > 0
+      ? websiteConfig.storyPosters
+      : STORY_POSTERS;
   const [activeIdx, setActiveIdx] = useState(0);
-  const active = STORY_POSTERS[activeIdx] || STORY_POSTERS[0];
+  const safeIdx = activeIdx % posters.length;
+  const active = posters[safeIdx] || posters[0];
 
-  const prev = () => setActiveIdx((p) => (p - 1 + STORY_POSTERS.length) % STORY_POSTERS.length);
-  const next = () => setActiveIdx((p) => (p + 1) % STORY_POSTERS.length);
+  const prev = () => setActiveIdx((p) => (p - 1 + posters.length) % posters.length);
+  const next = () => setActiveIdx((p) => (p + 1) % posters.length);
 
   return (
     <section
@@ -71,7 +78,10 @@ export default function InteractiveLookStoryReel() {
           <div className="flex items-center gap-2.5">
             <Sparkles size={16} className="text-[#FF7F50]" />
             <h2 className="font-sans text-2xl font-semibold tracking-tight text-[#F3EADB] sm:text-3xl">
-              Visual <span className="font-serif italic text-[#E8C468]">Spotlight</span>
+              {websiteConfig?.spotlightTitle || 'Visual'}{' '}
+              <span className="font-serif italic text-[#E8C468]">
+                {websiteConfig?.spotlightAccent || 'Spotlight'}
+              </span>
             </h2>
           </div>
 
@@ -124,13 +134,13 @@ export default function InteractiveLookStoryReel() {
             </div>
           </Link>
 
-          {/* Right: 6 Interactive Click-to-Preview Poster Thumbnails */}
+          {/* Right: Interactive Click-to-Preview Poster Thumbnails */}
           <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:col-span-5 lg:grid-cols-2">
-            {STORY_POSTERS.map((poster, idx) => {
-              const selected = idx === activeIdx;
+            {posters.map((poster, idx) => {
+              const selected = idx === safeIdx;
               return (
                 <button
-                  key={poster.id}
+                  key={poster.id || idx}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
                   className={`group relative aspect-[4/3] overflow-hidden rounded-xl border text-left transition duration-300 sm:rounded-2xl ${

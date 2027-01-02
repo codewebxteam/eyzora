@@ -1,14 +1,8 @@
 'use client';
 
 import { RotateCcw } from 'lucide-react';
+import { useStore } from '../../context/StoreContext';
 
-const CATEGORIES = [
-  { id: 'all', label: 'All' },
-  { id: 'eyeglasses', label: 'Eyeglasses' },
-  { id: 'sunglasses', label: 'Sunglasses' },
-  { id: 'blue-light', label: 'Blue-Cut' },
-  { id: 'contact-lenses', label: 'Contacts' },
-];
 const GENDERS = ['all', 'Men', 'Women', 'Kids'];
 const FRAME_TYPES = ['all', 'Full Rim', 'Half Rim', 'Rimless'];
 const SHAPES = ['all', 'Round', 'Square', 'Rectangle', 'Aviator', 'Cat-Eye', 'Geometric'];
@@ -24,6 +18,12 @@ const MATERIALS = ['all', 'Japanese Titanium', 'Italian Acetate', 'Bio-Acetate',
 const LENS_TYPES = ['all', 'Single Vision', 'Blue Cut', 'Anti-Glare HD', 'Photochromic + Progressive'];
 
 export default function FilterSidebar({ filters, onChange, onReset }) {
+  const { categories: liveCategories } = useStore();
+  const dynamicCats = [
+    { id: 'all', label: 'All' },
+    ...(liveCategories || []).map((c) => ({ id: c.id, label: c.name })),
+  ];
+
   return (
     <aside className="space-y-5 rounded-3xl border border-[#355545] bg-[#1F352A] p-5 sm:p-6">
       <div className="flex items-center justify-between border-b border-[#325040] pb-3.5">
@@ -62,7 +62,7 @@ export default function FilterSidebar({ filters, onChange, onReset }) {
       <div>
         <p className="mb-2 text-[11px] font-bold text-[#F3EADB] uppercase">Category</p>
         <div className="flex flex-wrap gap-1.5">
-          {CATEGORIES.map((c) => (
+          {dynamicCats.map((c) => (
             <button
               key={c.id}
               type="button"

@@ -64,8 +64,14 @@ export default function EyzoraStoreSection({ showSectionTag = true }) {
   const { websiteConfig } = useStore();
   const [activeIdx, setActiveIdx] = useState(0);
 
-  const total = STORE_GALLERY.length;
-  const current = STORE_GALLERY[activeIdx] || STORE_GALLERY[0];
+  const gallery =
+    Array.isArray(websiteConfig?.storeGallery) && websiteConfig.storeGallery.length > 0
+      ? websiteConfig.storeGallery
+      : STORE_GALLERY;
+
+  const total = gallery.length;
+  const safeIdx = activeIdx % total;
+  const current = gallery[safeIdx] || gallery[0];
 
   const handlePrev = () => setActiveIdx((prev) => (prev - 1 + total) % total);
   const handleNext = () => setActiveIdx((prev) => (prev + 1) % total);
@@ -80,6 +86,13 @@ export default function EyzoraStoreSection({ showSectionTag = true }) {
     websiteConfig?.storeNotice || 'Flagship Studio: Rudrapur, Deoria, Uttar Pradesh';
   const storeHoursText =
     websiteConfig?.storeHoursText || 'Mon–Sun: 10 AM – 8 PM · Online frames ship across India & worldwide';
+  const storeLocationBadge = websiteConfig?.storeLocationBadge || 'Eyzora Flagship Store';
+  const storeCtaPrimaryLabel = websiteConfig?.storeCtaPrimaryLabel || 'Browse Store Collection';
+  const storeCtaSecondaryLabel = websiteConfig?.storeCtaSecondaryLabel || 'Watch Store & Style Vlog';
+  const highlights =
+    Array.isArray(websiteConfig?.storeHighlights) && websiteConfig.storeHighlights.length > 0
+      ? websiteConfig.storeHighlights
+      : STORE_HIGHLIGHTS;
 
   return (
     <section
@@ -114,7 +127,7 @@ export default function EyzoraStoreSection({ showSectionTag = true }) {
                   </span>
 
                   <span className="rounded-full border border-[#D4AF37]/45 bg-[#16261E]/85 px-2.5 py-1 font-mono text-[10px] font-bold text-[#F3EADB] backdrop-blur-sm">
-                    0{activeIdx + 1} / 0{total}
+                    0{safeIdx + 1} / 0{total}
                   </span>
                 </div>
 
@@ -150,11 +163,11 @@ export default function EyzoraStoreSection({ showSectionTag = true }) {
 
             {/* 5 Clickable Store Thumbnail Strip */}
             <div className="mt-3 grid grid-cols-5 gap-2 sm:gap-2.5">
-              {STORE_GALLERY.map((item, idx) => {
-                const selected = idx === activeIdx;
+              {gallery.map((item, idx) => {
+                const selected = idx === safeIdx;
                 return (
                   <button
-                    key={item.id}
+                    key={item.id || idx}
                     type="button"
                     onClick={() => setActiveIdx(idx)}
                     aria-label={`View ${item.title}`}
@@ -205,7 +218,7 @@ export default function EyzoraStoreSection({ showSectionTag = true }) {
                 </span>
                 <div className="min-w-0 flex-1">
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#F3EADB] px-2.5 py-0.5 font-luxury text-[10px] font-bold tracking-wider text-[#16261E] uppercase">
-                    <Sparkles size={10} className="text-[#E55A2B]" /> Eyzora Flagship Store
+                    <Sparkles size={10} className="text-[#E55A2B]" /> {storeLocationBadge}
                   </span>
                   <p className="mt-1.5 text-sm font-extrabold text-[#FFD79A] sm:text-base">
                     {storeNotice}
@@ -219,13 +232,13 @@ export default function EyzoraStoreSection({ showSectionTag = true }) {
 
             {/* 3 Store Experience Highlights */}
             <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-              {STORE_HIGHLIGHTS.map((step) => (
+              {highlights.map((step, idx) => (
                 <div
-                  key={step.num}
+                  key={step.num || idx}
                   className="flex items-center gap-3 rounded-2xl border border-[#355545] bg-[#1F352A] p-3.5 sm:flex-col sm:items-start sm:gap-1.5"
                 >
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#D4AF37]/50 bg-[#16261E] font-luxury text-[11px] font-bold text-[#E8C468]">
-                    {step.num}
+                    {step.num || `0${idx + 1}`}
                   </span>
                   <div>
                     <h3 className="text-xs font-bold text-[#F3EADB] sm:text-sm">{step.title}</h3>
@@ -241,13 +254,13 @@ export default function EyzoraStoreSection({ showSectionTag = true }) {
                 href="/shop"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E55A2B] px-7 py-3.5 text-xs font-bold text-white shadow-lg shadow-[#E55A2B]/30 transition hover:bg-[#FF7F50] sm:text-sm"
               >
-                <Glasses size={15} /> Browse Store Collection <ArrowRight size={15} />
+                <Glasses size={15} /> {storeCtaPrimaryLabel} <ArrowRight size={15} />
               </Link>
               <Link
                 href="/vlog"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37]/60 bg-[#1F352A] px-6 py-3.5 text-xs font-bold text-[#E8C468] transition hover:border-[#D4AF37] hover:bg-[#2D493B] sm:text-sm"
               >
-                <PlayCircle size={15} /> Watch Store &amp; Style Vlog
+                <PlayCircle size={15} /> {storeCtaSecondaryLabel}
               </Link>
             </div>
           </div>

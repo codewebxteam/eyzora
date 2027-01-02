@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { useStore } from '../../context/StoreContext';
 import SectionRefTag from './SectionRefTag';
 
 const FILMSTRIP_POSTERS = [
@@ -16,7 +17,12 @@ const FILMSTRIP_POSTERS = [
 ];
 
 export default function EyewearFilmstripCarousel() {
-  const loop = [...FILMSTRIP_POSTERS, ...FILMSTRIP_POSTERS];
+  const { websiteConfig } = useStore();
+  const baseList =
+    Array.isArray(websiteConfig?.filmstripPosters) && websiteConfig.filmstripPosters.length > 0
+      ? websiteConfig.filmstripPosters
+      : FILMSTRIP_POSTERS;
+  const loop = [...baseList, ...baseList];
 
   return (
     <section
@@ -29,7 +35,10 @@ export default function EyewearFilmstripCarousel() {
         <SectionRefTag num="12" label="Visual Filmstrip" />
         <div className="mb-6 flex items-end justify-between gap-4">
           <h2 className="font-sans text-2xl font-semibold tracking-tight text-[#F3EADB] sm:text-4xl">
-            Optical <span className="font-serif italic text-[#E8C468]">Filmstrip</span>
+            {websiteConfig?.filmstripTitle || 'Optical'}{' '}
+            <span className="font-serif italic text-[#E8C468]">
+              {websiteConfig?.filmstripAccent || 'Filmstrip'}
+            </span>
           </h2>
           <Link
             href="/shop"
@@ -46,7 +55,7 @@ export default function EyewearFilmstripCarousel() {
           {loop.map((item, idx) => (
             <Link
               key={`${item.title}-${idx}`}
-              href={item.href}
+              href={item.href || '/shop'}
               className="group relative block h-[195px] w-[250px] shrink-0 overflow-hidden rounded-2xl border border-[#D4AF37]/45 bg-[#16261E] shadow-xl sm:h-[250px] sm:w-[340px]"
             >
               <img

@@ -77,7 +77,10 @@ export default function ContactLensesSection() {
 
         {/* 2 Products Per Row on Mobile (grid-cols-2), 3 Per Row on Desktop (lg:grid-cols-3) */}
         <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5 lg:grid-cols-3">
-          {CONTACT_LENS_PRODUCTS.map((item) => {
+          {(Array.isArray(websiteConfig?.contactLensItems) && websiteConfig.contactLensItems.length > 0
+            ? websiteConfig.contactLensItems
+            : CONTACT_LENS_PRODUCTS
+          ).map((item) => {
             const discountPercent =
               item.mrp > item.price ? Math.round(((item.mrp - item.price) / item.mrp) * 100) : 0;
 

@@ -1,5 +1,8 @@
+'use client';
+
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { useStore } from '../../context/StoreContext';
 import SectionRefTag from './SectionRefTag';
 
 const TREND_CARDS = [
@@ -36,6 +39,12 @@ const TREND_CARDS = [
 ];
 
 export default function WearTheTrendStrip() {
+  const { websiteConfig } = useStore();
+  const cards =
+    Array.isArray(websiteConfig?.trendCards) && websiteConfig.trendCards.length > 0
+      ? websiteConfig.trendCards
+      : TREND_CARDS;
+
   return (
     <section
       id="wear-the-trend"
@@ -48,7 +57,10 @@ export default function WearTheTrendStrip() {
 
         <div className="flex items-end justify-between gap-4">
           <h2 className="font-sans text-2xl font-semibold tracking-tight text-[#16261E] sm:text-4xl">
-            Wear The <span className="font-serif italic text-[#E55A2B]">Trend</span>
+            {websiteConfig?.trendTitle || 'Wear The'}{' '}
+            <span className="font-serif italic text-[#E55A2B]">
+              {websiteConfig?.trendAccent || 'Trend'}
+            </span>
           </h2>
           <Link
             href="/shop"
@@ -60,10 +72,10 @@ export default function WearTheTrendStrip() {
 
         {/* 6-Card Horizontal / Grid Visual Trend Gallery */}
         <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-6 lg:gap-4">
-          {TREND_CARDS.map((card) => (
+          {cards.map((card, idx) => (
             <Link
-              key={card.title}
-              href={card.href}
+              key={`${card.title}-${idx}`}
+              href={card.href || '/shop'}
               className="group relative block aspect-[3/4] overflow-hidden rounded-2xl border border-[#D4AF37]/50 bg-[#16261E] shadow-md transition duration-300 hover:-translate-y-1 hover:border-[#E55A2B] hover:shadow-xl"
             >
               <img

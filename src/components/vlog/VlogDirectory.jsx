@@ -14,26 +14,33 @@ import {
   ShoppingBag,
 } from 'lucide-react';
 import { SEO_VLOG_POSTS, VLOG_CATEGORIES } from '../../data/vlogs';
+import { useStore } from '../../context/StoreContext';
 
 export default function VlogDirectory() {
+  const { websiteConfig } = useStore();
   const [category, setCategory] = useState('all');
   const [query, setQuery] = useState('');
   const [activePost, setActivePost] = useState(null);
 
+  const posts =
+    Array.isArray(websiteConfig?.vlogPosts) && websiteConfig.vlogPosts.length > 0
+      ? websiteConfig.vlogPosts
+      : SEO_VLOG_POSTS;
+
   const filteredPosts = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return SEO_VLOG_POSTS.filter((post) => {
+    return posts.filter((post) => {
       const catMatch = category === 'all' || post.category === category;
       const textMatch =
         !q ||
         post.title.toLowerCase().includes(q) ||
         post.excerpt.toLowerCase().includes(q) ||
-        post.keywords.some((k) => k.toLowerCase().includes(q));
+        (post.keywords || []).some((k) => k.toLowerCase().includes(q));
       return catMatch && textMatch;
     });
-  }, [category, query]);
+  }, [posts, category, query]);
 
-  const featured = SEO_VLOG_POSTS[0];
+  const featured = posts[0] || SEO_VLOG_POSTS[0];
 
   return (
     <div className="space-y-10">

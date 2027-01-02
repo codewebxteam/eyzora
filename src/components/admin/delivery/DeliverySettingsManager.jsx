@@ -1,19 +1,21 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Truck, Bell, CheckCircle2 } from 'lucide-react';
+import { Truck, Bell, CheckCircle2, AlertCircle } from 'lucide-react';
 import {
   adminFetchSetting,
   adminSaveSetting,
   DEFAULT_DELIVERY_CONFIG,
   DEFAULT_NOTIFICATIONS,
 } from '../../../lib/adminStore';
+import { formatUsdApprox } from '../../../utils/formatPrice';
 
 export default function DeliverySettingsManager() {
   const [delivery, setDelivery] = useState(DEFAULT_DELIVERY_CONFIG);
   const [notifications, setNotifications] = useState(DEFAULT_NOTIFICATIONS);
   const [testPin, setTestPin] = useState('');
-  const [savedToast, setSavedToast] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [savedNotice, setSavedNotice] = useState(null);
 
   useEffect(() => {
     adminFetchSetting('delivery', DEFAULT_DELIVERY_CONFIG).then(setDelivery);
@@ -24,12 +26,20 @@ export default function DeliverySettingsManager() {
 
   const handleSave = async (e) => {
     e.preventDefault();
-    await Promise.all([
-      adminSaveSetting('delivery', delivery),
-      adminSaveSetting('notifications', { list: notifications }),
-    ]);
-    setSavedToast(true);
-    setTimeout(() => setSavedToast(false), 2500);
+    setSaving(true);
+    try {
+      await Promise.all([
+        adminSaveSetting('delivery', delivery),
+        adminSaveSetting('notifications', { list: notifications }),
+      ]);
+      setSavedNotice({ text: 'Delivery, India/Global shipping & alert templates saved!', type: 'success' });
+      setTimeout(() => setSavedNotice(null), 2800);
+    } catch (err) {
+      setSavedNotice({ text: err?.message || 'Failed to save settings.', type: 'error' });
+      setTimeout(() => setSavedNotice(null), 3200);
+    } finally {
+      setSaving(false);
+    }
   };
 
   const toggleNotify = (idx) => {
@@ -38,12 +48,20 @@ export default function DeliverySettingsManager() {
     );
   };
 
+  const updateTemplate = (idx, nextTemplate) => {
+    setNotifications((prev) =>
+      prev.map((n, i) => (i === idx ? { ...n, template: nextTemplate } : n))
+    );
+  };
+
+  const trimmedTest = testPin.trim();
+  const isSixDigitPin = /^\d{6}$/.test(trimmedTest);
   const pinMatched =
-    testPin.length === 6 &&
+    isSixDigitPin &&
     delivery.serviceablePincodes
       .split(',')
       .map((s) => s.trim())
-      .includes(testPin);
+      .includes(trimmedTest);
 
   return (
     <form onSubmit={handleSave} className="space-y-6">
@@ -58,26 +76,37 @@ export default function DeliverySettingsManager() {
         </div>
         <button
           type="submit"
-          className="inline-flex items-center gap-2 rounded-full bg-[#E55A2B] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#FF7F50]"
+          disabled={saving}
+          className="inline-flex items-center gap-2 rounded-full bg-[#E55A2B] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#FF7F50] disabled:opacity-60"
         >
-          <Truck size={14} /> Save Delivery &amp; Alerts
+          <Truck size={14} /> {saving ? 'Saving...' : 'Save Delivery & Alerts'}
         </button>
       </div>
 
-      {savedToast && (
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/50 bg-[#2D493B] px-4 py-2 text-xs font-semibold text-[#E8C468]">
-          <CheckCircle2 size={14} /> Delivery &amp; notification settings saved!
+      {savedNotice && (
+        <div
+          className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold ${
+            savedNotice.type === 'error'
+              ? 'border-red-400/50 bg-red-950/60 text-red-200'
+              : 'border-[#D4AF37]/50 bg-[#2D493B] text-[#E8C468]'
+          }`}
+        >
+          {savedNotice.type === 'error' ? <AlertCircle size={14} /> : <CheckCircle2 size={14} />}
+          <span>{savedNotice.text}</span>
         </div>
       )}
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Delivery & Pincode Controls */}
         <div className="space-y-4 rounded-3xl border border-[#355545] bg-[#1F352A] p-6 text-xs lg:col-span-6">
-          <h2 className="font-display text-xl font-semibold text-[#F3EADB]">Shipping &amp; Pincode Rules</h2>
+          <h2 className="font-display text-xl font-semibold text-[#F3EADB]">India &amp; Global Shipping Rules</h2>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="font-semibold text-[#F3EADB]">Free Shipping Min Order (₹)</label>
+              <label className="font-semibold text-[#F3EADB]">
+                Free Shipping Min Order (₹){' '}
+                <span className="font-normal text-[#A6D3BA]">· ~{formatUsdApprox(delivery.freeShippingThreshold)}</span>
+              </label>
               <input
                 type="number"
                 value={delivery.freeShippingThreshold}
@@ -86,7 +115,10 @@ export default function DeliverySettingsManager() {
               />
             </div>
             <div>
-              <label className="font-semibold text-[#F3EADB]">Standard Shipping Fee (₹)</label>
+              <label className="font-semibold text-[#F3EADB]">
+                Standard Shipping Fee (₹){' '}
+                <span className="font-normal text-[#A6D3BA]">· ~{formatUsdApprox(delivery.standardShippingFee)}</span>
+              </label>
               <input
                 type="number"
                 value={delivery.standardShippingFee}
@@ -125,18 +157,26 @@ export default function DeliverySettingsManager() {
               onChange={(e) => setDelivery({ ...delivery, serviceablePincodes: e.target.value })}
               className="mt-1 w-full rounded-xl border border-[#3B5C4B] bg-[#16261E] px-3 py-2 font-mono text-[#F3EADB]"
             />
-            <div className="mt-2 flex items-center gap-2">
+            <div className="mt-2 flex flex-wrap items-center gap-2">
               <input
                 type="text"
-                maxLength={6}
+                maxLength={16}
                 value={testPin}
-                onChange={(e) => setTestPin(e.target.value.replace(/\D/g, ''))}
-                placeholder="Test 6-digit pincode (e.g. 274204)"
-                className="rounded-xl border border-[#3B5C4B] bg-[#16261E] px-3 py-1.5 font-mono text-[#F3EADB]"
+                onChange={(e) => setTestPin(e.target.value)}
+                placeholder="Test India PIN (274204) or Global Postal / Country"
+                className="min-w-[230px] flex-1 rounded-xl border border-[#3B5C4B] bg-[#16261E] px-3 py-1.5 font-mono text-[#F3EADB]"
               />
-              {testPin.length === 6 && (
-                <span className={`font-semibold ${pinMatched ? 'text-[#A6D3BA]' : 'text-[#FF7F50]'}`}>
-                  {pinMatched ? 'Priority COD Listed ✓' : 'Standard Pan-India Courier'}
+              {trimmedTest.length >= 2 && (
+                <span
+                  className={`font-semibold ${
+                    pinMatched ? 'text-[#A6D3BA]' : isSixDigitPin ? 'text-[#FF7F50]' : 'text-[#E8C468]'
+                  }`}
+                >
+                  {pinMatched
+                    ? 'Priority India COD Listed ✓'
+                    : isSixDigitPin
+                      ? 'Standard India COD & Express Courier ✓'
+                      : 'International Express Tracked Dispatch ✓'}
                 </span>
               )}
             </div>
@@ -188,7 +228,12 @@ export default function DeliverySettingsManager() {
                   {n.enabled ? 'Enabled' : 'Disabled'}
                 </button>
               </div>
-              <p className="mt-1.5 text-[11px] text-[#CFC4B2]">{n.template}</p>
+              <textarea
+                rows={2}
+                value={n.template}
+                onChange={(e) => updateTemplate(idx, e.target.value)}
+                className="mt-2 w-full rounded-xl border border-[#355545] bg-[#1F352A] px-2.5 py-1.5 text-[11px] text-[#F3EADB] focus:border-[#D4AF37] focus:outline-none"
+              />
             </div>
           ))}
         </div>

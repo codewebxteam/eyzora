@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { Download, X, Share } from 'lucide-react';
+import { useStore } from '../../context/StoreContext';
 
-const WHATSAPP_NUMBER = '919820044120';
-const WHATSAPP_MESSAGE =
+const DEFAULT_WHATSAPP_NUMBER = '919820044120';
+const DEFAULT_WHATSAPP_MESSAGE =
   "Hello Eyzora International! I'm browsing your eyewear store and would love help choosing frames, checking lens power, or tracking my order.";
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
 function RealWhatsAppIcon({ className = 'h-4 w-4' }) {
   return (
@@ -22,6 +22,11 @@ function RealWhatsAppIcon({ className = 'h-4 w-4' }) {
 }
 
 export default function WhatsAppWidget() {
+  const { websiteConfig } = useStore();
+  const waNumber = (websiteConfig?.whatsappNumber || DEFAULT_WHATSAPP_NUMBER).replace(/\D/g, '');
+  const waMessage = websiteConfig?.whatsappMessage || DEFAULT_WHATSAPP_MESSAGE;
+  const whatsappUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`;
+
   const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [isInstalled, setIsInstalled] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
@@ -127,7 +132,7 @@ export default function WhatsAppWidget() {
 
       {/* 2. Compact Floating Real WhatsApp Button */}
       <a
-        href={WHATSAPP_URL}
+        href={whatsappUrl}
         target="_blank"
         rel="noreferrer"
         aria-label="Chat with Eyzora on WhatsApp"

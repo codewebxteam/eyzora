@@ -1,8 +1,23 @@
 'use client';
 
+import { useState, useEffect, useMemo } from 'react';
 import ProductCard from '../common/ProductCard';
+import PaginationControls from '../common/PaginationControls';
+
+const SHOP_PAGE_SIZE = 24;
 
 export default function ProductGrid({ products, onReset }) {
+  const [page, setPage] = useState(1);
+
+  useEffect(() => {
+    setPage(1);
+  }, [products]);
+
+  const paginated = useMemo(() => {
+    const start = (page - 1) * SHOP_PAGE_SIZE;
+    return products.slice(start, start + SHOP_PAGE_SIZE);
+  }, [products, page]);
+
   if (products.length === 0) {
     return (
       <div className="rounded-3xl border border-dashed border-[#3B5C4B] bg-[#1F352A] p-12 text-center">
@@ -22,10 +37,23 @@ export default function ProductGrid({ products, onReset }) {
   }
 
   return (
-    <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-      {products.map((product) => (
-        <ProductCard key={product.id} product={product} />
-      ))}
+    <div className="space-y-6">
+      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        {paginated.map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))}
+      </div>
+
+      <PaginationControls
+        page={page}
+        totalItems={products.length}
+        pageSize={SHOP_PAGE_SIZE}
+        onPageChange={(nextPage) => {
+          setPage(nextPage);
+          window.scrollTo({ top: 180, behavior: 'smooth' });
+        }}
+        itemLabel="frames"
+      />
     </div>
   );
 }

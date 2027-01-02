@@ -13,14 +13,22 @@ import {
   RefreshCw,
   ArrowRight,
   Trash2,
+  Download,
+  MessageCircle,
+  AlertCircle,
 } from 'lucide-react';
 import {
   adminFetchOrders,
+  adminFetchOrdersPage,
+  adminFindOrderById,
   adminUpdateOrder,
   adminDeleteOrder,
   ORDER_STATUS_OPTIONS,
 } from '../../../lib/adminStore';
-import { formatPrice } from '../../../utils/formatPrice';
+import { formatPrice, formatUsdApprox } from '../../../utils/formatPrice';
+import PaginationControls from '../../common/PaginationControls';
+
+const ORDERS_PER_PAGE = 20;
 
 const NEXT_STAGE = {
   Placed: 'Confirmed',
@@ -32,23 +40,36 @@ const NEXT_STAGE = {
 export default function OrdersManager() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [cursorDoc, setCursorDoc] = useState(null);
+  const [hasMoreRemote, setHasMoreRemote] = useState(false);
   const [tab, setTab] = useState('all');
   const [search, setSearch] = useState('');
+  const [page, setPage] = useState(1);
   const [trackingEdits, setTrackingEdits] = useState({});
   const [noteEdits, setNoteEdits] = useState({});
   const [invoiceOrder, setInvoiceOrder] = useState(null);
-  const [feedback, setFeedback] = useState('');
+  const [feedback, setFeedback] = useState(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState('');
 
-  const notify = (msg) => {
-    setFeedback(msg);
-    setTimeout(() => setFeedback(''), 2800);
+  const notify = (text, type = 'success') => {
+    setFeedback({ text, type });
+    setTimeout(() => setFeedback(null), 3000);
   };
 
-  const loadOrders = async () => {
+  const loadOrders = async (forceRefresh = false) => {
     setLoading(true);
     try {
-      const list = await adminFetchOrders();
+      const pageRes = await adminFetchOrdersPage({ pageSize: 100 });
+      let list = pageRes.items || [];
+      if (list.length === 0) {
+        list = await adminFetchOrders({ maxDocs: 200, forceRefresh });
+        setCursorDoc(null);
+        setHasMoreRemote(false);
+      } else {
+        setCursorDoc(pageRes.lastDoc);
+        setHasMoreRemote(pageRes.hasMore);
+      }
       setOrders(list);
       const tMap = {};
       const nMap = {};
@@ -58,14 +79,49 @@ export default function OrdersManager() {
       });
       setTrackingEdits(tMap);
       setNoteEdits(nMap);
+    } catch (err) {
+      notify(err?.message || 'Failed to load orders.', 'error');
     } finally {
       setLoading(false);
     }
   };
 
+  const loadOlderOrders = async () => {
+    if (!cursorDoc || loadingMore) return;
+    setLoadingMore(true);
+    try {
+      const res = await adminFetchOrdersPage({ pageSize: 100, cursor: cursorDoc });
+      if (res.items.length > 0) {
+        setOrders((prev) => {
+          const seen = new Set(prev.map((o) => o.id));
+          return [...prev, ...res.items.filter((o) => !seen.has(o.id))];
+        });
+      }
+      setCursorDoc(res.lastDoc);
+      setHasMoreRemote(res.hasMore);
+    } finally {
+      setLoadingMore(false);
+    }
+  };
+
   useEffect(() => {
-    loadOrders();
+    loadOrders(false);
   }, []);
+
+  useEffect(() => {
+    setPage(1);
+  }, [tab, search]);
+
+  useEffect(() => {
+    const clean = search.trim().toUpperCase();
+    if (!clean.startsWith('EYZ-') || clean.length < 10) return;
+    if (orders.some((o) => o.id === clean)) return;
+    adminFindOrderById(clean).then((found) => {
+      if (found) {
+        setOrders((prev) => (prev.some((o) => o.id === found.id) ? prev : [found, ...prev]));
+      }
+    });
+  }, [search, orders]);
 
   const counts = useMemo(() => {
     const map = { all: orders.length, rx: 0 };
@@ -107,18 +163,77 @@ export default function OrdersManager() {
     });
   }, [orders, tab, search]);
 
+  const paginatedOrders = useMemo(() => {
+    const start = (page - 1) * ORDERS_PER_PAGE;
+    return filtered.slice(start, start + ORDERS_PER_PAGE);
+  }, [filtered, page]);
+
   const mutateOrder = async (order, patch, label = 'Order updated') => {
+    const previous = order;
     const updated = { ...order, ...patch };
     setOrders((prev) => prev.map((o) => (o.id === order.id ? updated : o)));
-    await adminUpdateOrder(updated);
-    notify(`${order.id}: ${label}`);
+    try {
+      await adminUpdateOrder(updated);
+      notify(`${order.id}: ${label}`);
+    } catch (err) {
+      setOrders((prev) => prev.map((o) => (o.id === order.id ? previous : o)));
+      notify(err?.message || `Could not update ${order.id}.`, 'error');
+    }
   };
 
   const handleDeleteOrder = async (order) => {
-    await adminDeleteOrder(order);
-    setOrders((prev) => prev.filter((o) => o.id !== order.id));
-    setConfirmDeleteId('');
-    notify(`${order.id} deleted permanently.`);
+    try {
+      await adminDeleteOrder(order);
+      setOrders((prev) => prev.filter((o) => o.id !== order.id));
+      setConfirmDeleteId('');
+      notify(`${order.id} deleted permanently.`);
+    } catch (err) {
+      notify(err?.message || `Could not delete ${order.id}.`, 'error');
+    }
+  };
+
+  const handleExportCsv = () => {
+    if (filtered.length === 0 || typeof window === 'undefined') return;
+    const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const headers = [
+      'Order ID',
+      'Date',
+      'Customer',
+      'Phone',
+      'User ID',
+      'Items',
+      'Prescription',
+      'Payment',
+      'Total INR',
+      'Approx USD',
+      'Status',
+      'Tracking ID',
+      'Shipping Address',
+    ];
+    const rows = filtered.map((o) => [
+      o.id,
+      o.date,
+      o.customerName || o.userName || 'Guest',
+      o.customerPhone || '',
+      o.userId || '',
+      o.itemsSummary || '',
+      o.prescriptionSnapshot || 'Zero Power (Plano)',
+      o.paymentMethod || 'COD',
+      o.total || 0,
+      formatUsdApprox(o.total || 0),
+      o.status || '',
+      o.trackingId || '',
+      o.shippingAddress || '',
+    ]);
+    const csv = [headers.map(esc).join(','), ...rows.map((r) => r.map(esc).join(','))].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `eyzora-orders-${tab}-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+    notify(`Exported ${filtered.length} order(s) to CSV.`);
   };
 
   return (
@@ -133,19 +248,36 @@ export default function OrdersManager() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={loadOrders}
-          disabled={loading}
-          className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/50 bg-[#1F352A] px-4 py-2 text-xs font-bold text-[#E8C468] hover:border-[#D4AF37]"
-        >
-          <RefreshCw size={13} className={loading ? 'animate-spin' : ''} /> Refresh Live Orders
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            disabled={filtered.length === 0}
+            className="inline-flex items-center gap-2 rounded-full border border-[#3B5C4B] bg-[#16261E] px-4 py-2 text-xs font-bold text-[#F3EADB] hover:border-[#D4AF37] disabled:opacity-45"
+          >
+            <Download size={13} /> Export CSV ({filtered.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => loadOrders(true)}
+            disabled={loading}
+            className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/50 bg-[#1F352A] px-4 py-2 text-xs font-bold text-[#E8C468] hover:border-[#D4AF37]"
+          >
+            <RefreshCw size={13} className={loading ? 'animate-spin' : ''} /> Refresh Live Orders
+          </button>
+        </div>
       </div>
 
       {feedback && (
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/50 bg-[#2D493B] px-4 py-2 text-xs font-semibold text-[#E8C468]">
-          <CheckCircle2 size={14} /> {feedback}
+        <div
+          className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold ${
+            feedback.type === 'error'
+              ? 'border-red-400/50 bg-red-950/60 text-red-200'
+              : 'border-[#D4AF37]/50 bg-[#2D493B] text-[#E8C468]'
+          }`}
+        >
+          {feedback.type === 'error' ? <AlertCircle size={14} /> : <CheckCircle2 size={14} />}
+          <span>{feedback.text}</span>
         </div>
       )}
 
@@ -189,7 +321,7 @@ export default function OrdersManager() {
         </div>
       ) : (
         <div className="space-y-4">
-          {filtered.map((order) => {
+          {paginatedOrders.map((order) => {
             const isRx =
               order.prescriptionSnapshot && !order.prescriptionSnapshot.toLowerCase().includes('zero power');
             const isCancelled = order.status === 'Cancelled';
@@ -357,6 +489,18 @@ export default function OrdersManager() {
                       >
                         <Printer size={12} /> Invoice
                       </button>
+                      {order.customerPhone && (
+                        <a
+                          href={`https://wa.me/${order.customerPhone.replace(/\D/g, '')}?text=${encodeURIComponent(
+                            `Hi ${order.customerName || 'Customer'}, update from Eyzora International for Order ${order.id}: Current Status is *${order.status}*${order.trackingId ? ` (Tracking ID: ${order.trackingId})` : ''}.`
+                          )}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-950/40 px-3 py-1.5 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-900/50"
+                        >
+                          <MessageCircle size={12} /> WhatsApp
+                        </a>
+                      )}
                       {!isCancelled && order.status !== 'Delivered' && (
                         <button
                           type="button"
@@ -408,6 +552,27 @@ export default function OrdersManager() {
         </div>
       )}
 
+      <PaginationControls
+        page={page}
+        totalItems={filtered.length}
+        pageSize={ORDERS_PER_PAGE}
+        onPageChange={setPage}
+        itemLabel="orders"
+      />
+
+      {hasMoreRemote && (
+        <div className="flex justify-center">
+          <button
+            type="button"
+            disabled={loadingMore}
+            onClick={loadOlderOrders}
+            className="rounded-full border border-[#D4AF37]/50 bg-[#1F352A] px-6 py-2.5 text-xs font-bold text-[#E8C468] hover:border-[#FF7F50] disabled:opacity-50"
+          >
+            {loadingMore ? 'Loading older database orders...' : 'Load Older Orders from Database →'}
+          </button>
+        </div>
+      )}
+
       {/* Printable Invoice Modal */}
       {invoiceOrder && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
@@ -443,7 +608,12 @@ export default function OrdersManager() {
               </div>
               <div className="flex items-center justify-between pt-3 text-base font-bold">
                 <span>Total ({invoiceOrder.paymentMethod || 'COD'})</span>
-                <span>{formatPrice(invoiceOrder.total)}</span>
+                <span>
+                  {formatPrice(invoiceOrder.total)}{' '}
+                  <span className="text-xs font-normal text-[#4C5E54]">
+                    (~{formatUsdApprox(invoiceOrder.total)} USD)
+                  </span>
+                </span>
               </div>
             </div>
 

@@ -42,6 +42,7 @@ export default function HomePage() {
       {/* Wide Panoramic Offer Poster #1 (Right Below Offers Section) */}
       <FullBleedCampaignBanner
         id="duo-offer"
+        configKey="duoOfferBanner"
         sectionName="Atelier Offer Poster"
         imageSrc="/home-images/posters/poster-panoramic-pair.jpg"
         imageAlt="Eyzora Tortoise Optical and Gold Sunglasses Pair Poster"
@@ -65,6 +66,7 @@ export default function HomePage() {
       {/* Wide Panoramic Campaign Poster #2 (Polarized Sun Drive Banner) */}
       <FullBleedCampaignBanner
         id="sun-drive"
+        configKey="sunDriveBanner"
         sectionName="Polarized Drive Poster"
         imageSrc="/home-images/posters/poster-sun-drive.jpg"
         imageAlt="Polarized UV400 Driving Sunglasses Poster"
@@ -92,6 +94,7 @@ export default function HomePage() {
       {/* Wide Panoramic Campaign Poster #3 (Coastal Mirror Sun Campaign) */}
       <FullBleedCampaignBanner
         id="coastal-mirror"
+        configKey="coastalMirrorBanner"
         sectionName="Mirror Sun Campaign"
         imageSrc="/home-images/posters/ed-reflection-sun.jpg"
         imageAlt="Mirrored Polarized Rimless Sun Shades Editorial Poster"

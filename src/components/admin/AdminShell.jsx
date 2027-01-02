@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
   Glasses,
+  Layers,
   ClipboardList,
   Boxes,
   Tag,
@@ -23,6 +24,7 @@ import { useAuth } from '../../context/AuthContext';
 const ADMIN_NAV = [
   { label: 'Dashboard', href: '/admin', icon: LayoutDashboard },
   { label: 'Products', href: '/admin/products', icon: Glasses },
+  { label: 'Categories', href: '/admin/categories', icon: Layers },
   { label: 'Orders & Rx', href: '/admin/orders', icon: ClipboardList },
   { label: 'Inventory', href: '/admin/inventory', icon: Boxes },
   { label: 'Coupons & Offers', href: '/admin/coupons', icon: Tag },

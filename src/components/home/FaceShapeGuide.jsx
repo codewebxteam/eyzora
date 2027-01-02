@@ -71,7 +71,12 @@ export default function FaceShapeGuide() {
   const current = FACE_SHAPES.find((f) => f.id === selectedId) || FACE_SHAPES[0];
   const recommendedShape = current.recommendedShapes[0] || 'Square';
   const fitBg = websiteConfig?.fitBgImage || '/home-images/glass-img/glass-bg.png';
-  const matchPhoto = FIT_MATCH_IMAGES[current.id] || FIT_MATCH_IMAGES.round;
+  const customImg = websiteConfig?.fitMatchImages?.[current.id];
+  const fallbackMatch = FIT_MATCH_IMAGES[current.id] || FIT_MATCH_IMAGES.round;
+  const matchPhoto = {
+    src: customImg || fallbackMatch.src,
+    alt: fallbackMatch.alt,
+  };
 
   return (
     <section

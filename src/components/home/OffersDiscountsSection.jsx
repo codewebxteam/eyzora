@@ -234,8 +234,8 @@ export default function OffersDiscountsSection() {
                 : currency === 'USD'
                 ? formatPrice(offer.value)
                 : `₹${offer.value}`;
-            const imageSrc = preset.image || '/home-images/posters/offer-eyzora20.jpg';
-            const targetHref = preset.targetHref || '/shop';
+            const imageSrc = offer.image || preset.image || '/home-images/posters/offer-eyzora20.jpg';
+            const targetHref = offer.targetHref || preset.targetHref || '/shop';
             const fanClass = preset.fanClass || FAN_CLASSES[idx % FAN_CLASSES.length];
 
             return (

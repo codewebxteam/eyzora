@@ -5,6 +5,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import { CONTACT_LENS_PRODUCTS } from '../../../data/products';
 import { useStore } from '../../../context/StoreContext';
 import { filterAndSortProducts } from '../../../utils/filterProducts';
+import { isProductInSection } from '../../../lib/adminStore';
 import Breadcrumb from '../../../components/common/Breadcrumb';
 import FilterSidebar from '../../../components/shop/FilterSidebar';
 import SortToolbar from '../../../components/shop/SortToolbar';
@@ -30,7 +31,7 @@ const DEFAULT_FILTERS = {
 function ShopContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const { catalogProducts } = useStore();
+  const { catalogProducts, categories } = useStore();
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [selectedContactId, setSelectedContactId] = useState(CONTACT_LENS_PRODUCTS[0].id);
   const selectedContactProduct =
@@ -81,16 +82,20 @@ function ShopContent() {
     router.replace('/shop');
   };
 
-  const filteredProducts = useMemo(
-    () => filterAndSortProducts(catalogProducts, filters),
-    [catalogProducts, filters]
-  );
+  const filteredProducts = useMemo(() => {
+    const shopScoped = catalogProducts.filter((p) => isProductInSection(p, 'shop-catalog'));
+    return filterAndSortProducts(shopScoped, filters);
+  }, [catalogProducts, filters]);
+
+  const matchedCat = categories?.find((c) => c.id === filters.category);
 
   const pageHeading =
     filters.category === 'contact-lenses'
       ? 'Hydrogel Contact Lenses'
       : filters.gender !== 'all'
       ? `${filters.gender} Eyewear Collection`
+      : matchedCat
+      ? matchedCat.name
       : filters.category === 'sunglasses'
       ? 'Polarized Sunglasses'
       : filters.category === 'blue-light'

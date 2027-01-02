@@ -17,10 +17,21 @@ import {
   AlertCircle,
   Link2,
 } from 'lucide-react';
-import { adminFetchProducts, adminSaveProduct, adminDeleteProduct } from '../../../lib/adminStore';
+import {
+  adminFetchProducts,
+  adminSaveProduct,
+  adminDeleteProduct,
+  adminFetchCategories,
+  DEFAULT_CATEGORIES,
+  PRODUCT_SECTION_OPTIONS,
+  getProductDisplaySections,
+} from '../../../lib/adminStore';
 import { uploadToImageKit } from '../../../lib/imagekit';
-import { formatPrice } from '../../../utils/formatPrice';
+import { formatPrice, formatUsdApprox } from '../../../utils/formatPrice';
 import EyewearVisual from '../../common/EyewearVisual';
+import PaginationControls from '../../common/PaginationControls';
+
+const PAGE_SIZE = 25;
 
 const EMPTY_FORM = {
   id: '',
@@ -40,6 +51,7 @@ const EMPTY_FORM = {
   badge: 'New Arrival',
   isFeatured: true,
   isNewArrival: true,
+  displaySections: ['shop-catalog', 'signature-strip', 'featured-carousel', 'eyeglasses-page', 'new-arrivals'],
   description: '',
   images: [],
   colorName: 'Royal Gold',
@@ -48,43 +60,61 @@ const EMPTY_FORM = {
 
 export default function ProductsManager() {
   const [products, setProducts] = useState([]);
+  const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
+  const [page, setPage] = useState(1);
   const [modalOpen, setModalOpen] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
   const [imageUrlInput, setImageUrlInput] = useState('');
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [statusNotice, setStatusNotice] = useState(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState('');
 
   const notify = (text, type = 'success') => {
     setStatusNotice({ text, type });
     setTimeout(() => setStatusNotice(null), 3200);
   };
 
-  const loadProducts = async () => {
+  const loadProducts = async (forceRefresh = false) => {
     setLoading(true);
     try {
-      const list = await adminFetchProducts();
+      const [list, cats] = await Promise.all([
+        adminFetchProducts({ forceRefresh }),
+        adminFetchCategories({ forceRefresh }),
+      ]);
       setProducts(list);
+      if (Array.isArray(cats) && cats.length > 0) setCategories(cats);
+    } catch (err) {
+      notify(err?.message || 'Could not load catalog.', 'error');
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    loadProducts();
+    loadProducts(false);
   }, []);
+
+  useEffect(() => {
+    setPage(1);
+  }, [search, categoryFilter]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return products.filter((p) => {
       if (categoryFilter !== 'all' && p.category !== categoryFilter) return false;
       if (!q) return true;
-      return `${p.name} ${p.brand} ${p.shape} ${p.material} ${p.gender}`.toLowerCase().includes(q);
+      return `${p.name} ${p.brand} ${p.shape} ${p.frameType} ${p.material} ${p.gender}`.toLowerCase().includes(q);
     });
   }, [products, search, categoryFilter]);
+
+  const paginatedProducts = useMemo(() => {
+    const start = (page - 1) * PAGE_SIZE;
+    return filtered.slice(start, start + PAGE_SIZE);
+  }, [filtered, page]);
 
   const openAdd = () => {
     setForm(EMPTY_FORM);
@@ -96,12 +126,27 @@ export default function ProductsManager() {
     setForm({
       ...EMPTY_FORM,
       ...p,
+      displaySections: getProductDisplaySections(p),
       images: Array.isArray(p.images) ? p.images : [],
       colorName: p.colors?.[0]?.name || 'Royal Gold',
       colorHex: p.colors?.[0]?.hex || '#C9962B',
     });
     setImageUrlInput('');
     setModalOpen(true);
+  };
+
+  const toggleFormSection = (sectionId) => {
+    setForm((prev) => {
+      const cur = Array.isArray(prev.displaySections) ? prev.displaySections : [];
+      const exists = cur.includes(sectionId);
+      const next = exists ? cur.filter((s) => s !== sectionId) : [...cur, sectionId];
+      return {
+        ...prev,
+        displaySections: next,
+        isFeatured: next.includes('featured-carousel'),
+        isNewArrival: next.includes('new-arrivals'),
+      };
+    });
   };
 
   const handleUploadPhotos = async (e) => {
@@ -176,6 +221,9 @@ export default function ProductsManager() {
         badge: form.badge,
         isFeatured: Boolean(form.isFeatured),
         isNewArrival: Boolean(form.isNewArrival),
+        displaySections: Array.isArray(form.displaySections)
+          ? form.displaySections
+          : getProductDisplaySections(form),
         supportedLensTypes: form.supportedLensTypes || ['Single Vision', 'Blue Cut', 'Anti-Glare HD'],
         weightGrams: Number(form.weightGrams) || 16,
         dimensions: form.dimensions || { lensWidth: 50, bridge: 19, temple: 145, totalWidth: 138 },
@@ -195,15 +243,32 @@ export default function ProductsManager() {
   };
 
   const toggleFeatured = async (p) => {
-    const nextList = await adminSaveProduct({ ...p, isFeatured: !p.isFeatured }, products);
-    setProducts(nextList);
-    notify(`${p.name} ${!p.isFeatured ? 'added to' : 'removed from'} Featured.`);
+    try {
+      const curSections = getProductDisplaySections(p);
+      const nextFeatured = !p.isFeatured;
+      const nextSections = nextFeatured
+        ? Array.from(new Set([...curSections, 'featured-carousel']))
+        : curSections.filter((s) => s !== 'featured-carousel');
+      const nextList = await adminSaveProduct(
+        { ...p, isFeatured: nextFeatured, displaySections: nextSections },
+        products
+      );
+      setProducts(nextList);
+      notify(`${p.name} ${nextFeatured ? 'added to' : 'removed from'} Featured.`);
+    } catch (err) {
+      notify(err?.message || 'Could not update Featured flag.', 'error');
+    }
   };
 
   const handleDelete = async (product) => {
-    const nextList = await adminDeleteProduct(product.id, products);
-    setProducts(nextList);
-    notify(`"${product.name}" deleted & removed from Storefront.`);
+    try {
+      const nextList = await adminDeleteProduct(product.id, products);
+      setProducts(nextList);
+      setConfirmDeleteId('');
+      notify(`"${product.name}" deleted & removed from Storefront.`);
+    } catch (err) {
+      notify(err?.message || 'Could not delete product.', 'error');
+    }
   };
 
   return (
@@ -221,7 +286,7 @@ export default function ProductsManager() {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={loadProducts}
+            onClick={() => loadProducts(true)}
             disabled={loading}
             className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/45 bg-[#1F352A] px-4 py-2.5 text-xs font-semibold text-[#E8C468] hover:border-[#D4AF37]"
           >
@@ -263,21 +328,38 @@ export default function ProductsManager() {
           />
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
-          {['all', 'eyeglasses', 'sunglasses', 'blue-light'].map((cat) => (
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setCategoryFilter('all')}
+            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold capitalize transition ${
+              categoryFilter === 'all'
+                ? 'bg-[#E8C468] text-[#16261E]'
+                : 'bg-[#16261E] text-[#CFC4B2] hover:text-white'
+            }`}
+          >
+            All
+          </button>
+          {categories.map((cat) => (
             <button
-              key={cat}
+              key={cat.id}
               type="button"
-              onClick={() => setCategoryFilter(cat)}
+              onClick={() => setCategoryFilter(cat.id)}
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold capitalize transition ${
-                categoryFilter === cat
+                categoryFilter === cat.id
                   ? 'bg-[#E8C468] text-[#16261E]'
                   : 'bg-[#16261E] text-[#CFC4B2] hover:text-white'
               }`}
             >
-              {cat}
+              {cat.name}
             </button>
           ))}
+          <Link
+            href="/admin/categories"
+            className="ml-1 rounded-full border border-[#D4AF37]/45 px-3 py-1.5 text-[11px] font-bold text-[#E8C468] hover:border-[#FF7F50]"
+          >
+            + Manage Categories
+          </Link>
         </div>
       </div>
 
@@ -308,7 +390,7 @@ export default function ProductsManager() {
                 </td>
               </tr>
             ) : (
-              filtered.map((p) => (
+              paginatedProducts.map((p) => (
                 <tr key={p.id} className="hover:bg-[#16261E]/40">
                   <td className="px-5 py-3.5">
                     <div className="flex items-center gap-3">
@@ -326,7 +408,7 @@ export default function ProductsManager() {
                       <div>
                         <p className="font-bold text-[#F3EADB]">{p.name}</p>
                         <p className="text-[11px] text-[#CFC4B2]">
-                          {p.brand} · {p.shape}
+                          {p.brand} · {p.shape} · {p.frameType || 'Full Rim'}
                           {p.images?.length > 0 ? ` · ${p.images.length} photo(s)` : ''}
                         </p>
                       </div>
@@ -339,7 +421,12 @@ export default function ProductsManager() {
                     </p>
                   </td>
                   <td className="px-4 py-3.5">
-                    <span className="font-bold text-[#E8C468]">{formatPrice(p.price)}</span>
+                    <span className="font-bold text-[#E8C468]">
+                      {formatPrice(p.price)}{' '}
+                      <span className="text-[10px] font-normal text-[#A6D3BA]">
+                        (~{formatUsdApprox(p.price)})
+                      </span>
+                    </span>
                     <p className="text-[11px] text-[#9BB0A3]">
                       MRP {formatPrice(p.mrp)} ({p.discountPercent || 0}% off)
                     </p>
@@ -396,14 +483,33 @@ export default function ProductsManager() {
                       >
                         <Pencil size={13} />
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDelete(p)}
-                        className="rounded-lg border border-red-400/30 bg-[#16261E] p-2 text-red-300 hover:bg-red-950/50"
-                        aria-label={`Delete ${p.name}`}
-                      >
-                        <Trash2 size={13} />
-                      </button>
+                      {confirmDeleteId === p.id ? (
+                        <div className="inline-flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => handleDelete(p)}
+                            className="rounded-lg bg-red-600 px-2.5 py-1.5 text-[10px] font-bold text-white"
+                          >
+                            Confirm
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteId('')}
+                            className="rounded-lg border border-[#355545] px-2 py-1.5 text-[10px] text-[#CFC4B2]"
+                          >
+                            No
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeleteId(p.id)}
+                          className="rounded-lg border border-red-400/30 bg-[#16261E] p-2 text-red-300 hover:bg-red-950/50"
+                          aria-label={`Delete ${p.name}`}
+                        >
+                          <Trash2 size={13} />
+                        </button>
+                      )}
                     </div>
                   </td>
                 </tr>
@@ -412,6 +518,14 @@ export default function ProductsManager() {
           </tbody>
         </table>
       </div>
+
+      <PaginationControls
+        page={page}
+        totalItems={filtered.length}
+        pageSize={PAGE_SIZE}
+        onPageChange={setPage}
+        itemLabel="frames"
+      />
 
       {/* Add / Edit Modal */}
       {modalOpen && (
@@ -454,15 +568,22 @@ export default function ProductsManager() {
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#F3EADB]">Category</label>
+                <div className="flex items-center justify-between">
+                  <label className="font-semibold text-[#F3EADB]">Category</label>
+                  <Link href="/admin/categories" className="text-[10px] font-bold text-[#E8C468] underline">
+                    + New Category
+                  </Link>
+                </div>
                 <select
                   value={form.category}
                   onChange={(e) => setForm({ ...form, category: e.target.value })}
                   className="mt-1 w-full rounded-xl border border-[#3B5C4B] bg-[#16261E] px-3 py-2 text-[#F3EADB]"
                 >
-                  <option value="eyeglasses">Eyeglasses</option>
-                  <option value="sunglasses">Sunglasses</option>
-                  <option value="blue-light">Blue-Cut</option>
+                  {categories.map((cat) => (
+                    <option key={cat.id} value={cat.id}>
+                      {cat.name}
+                    </option>
+                  ))}
                 </select>
               </div>
               <div>
@@ -494,6 +615,18 @@ export default function ProductsManager() {
                 </select>
               </div>
               <div>
+                <label className="font-semibold text-[#F3EADB]">Rim / Frame Style</label>
+                <select
+                  value={form.frameType || 'Full Rim'}
+                  onChange={(e) => setForm({ ...form, frameType: e.target.value })}
+                  className="mt-1 w-full rounded-xl border border-[#3B5C4B] bg-[#16261E] px-3 py-2 text-[#F3EADB]"
+                >
+                  <option>Full Rim</option>
+                  <option>Half Rim</option>
+                  <option>Rimless</option>
+                </select>
+              </div>
+              <div>
                 <label className="font-semibold text-[#F3EADB]">Fit / Size</label>
                 <select
                   value={form.fit}
@@ -506,7 +639,12 @@ export default function ProductsManager() {
                 </select>
               </div>
               <div>
-                <label className="font-semibold text-[#F3EADB]">Selling Price (₹) *</label>
+                <label className="font-semibold text-[#F3EADB]">
+                  Selling Price (₹){' '}
+                  <span className="font-normal text-[#A6D3BA]">
+                    · Global ~{formatUsdApprox(form.price)}
+                  </span>
+                </label>
                 <input
                   type="number"
                   required
@@ -516,7 +654,14 @@ export default function ProductsManager() {
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#F3EADB]">MRP (₹) *</label>
+                <label className="font-semibold text-[#F3EADB]">
+                  MRP (₹){' '}
+                  {Number(form.mrp) > Number(form.price) && Number(form.price) > 0 && (
+                    <span className="font-normal text-[#E8C468]">
+                      · {Math.round(((Number(form.mrp) - Number(form.price)) / Number(form.mrp)) * 100)}% Off
+                    </span>
+                  )}
+                </label>
                 <input
                   type="number"
                   required
@@ -639,25 +784,31 @@ export default function ProductsManager() {
                 />
               </div>
 
-              <label className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={form.isFeatured}
-                  onChange={(e) => setForm({ ...form, isFeatured: e.target.checked })}
-                  className="accent-[#E55A2B]"
-                />
-                Show in Featured Products
-              </label>
-
-              <label className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={form.isNewArrival}
-                  onChange={(e) => setForm({ ...form, isNewArrival: e.target.checked })}
-                  className="accent-[#E55A2B]"
-                />
-                Mark as New Arrival
-              </label>
+              <div className="sm:col-span-2 rounded-2xl border border-[#D4AF37]/35 bg-[#16261E] p-3.5">
+                <p className="font-luxury text-[10px] font-bold tracking-wider text-[#E8C468] uppercase">
+                  Where Should This Product Show? (Section Placement)
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {PRODUCT_SECTION_OPTIONS.map((sec) => {
+                    const checked = (form.displaySections || []).includes(sec.id);
+                    return (
+                      <button
+                        key={sec.id}
+                        type="button"
+                        onClick={() => toggleFormSection(sec.id)}
+                        className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${
+                          checked
+                            ? 'bg-[#E55A2B] text-white shadow-xs'
+                            : 'border border-[#3B5C4B] bg-[#1F352A] text-[#CFC4B2] hover:border-[#D4AF37]'
+                        }`}
+                      >
+                        {checked ? '✓ ' : '+ '}
+                        {sec.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
 
             <div className="mt-6 flex justify-end gap-2.5 border-t border-[#355545] pt-4">

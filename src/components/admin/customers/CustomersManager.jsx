@@ -1,9 +1,16 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
-import { Users, Search, FileText, ShoppingBag } from 'lucide-react';
-import { adminFetchCustomers, adminFetchOrders } from '../../../lib/adminStore';
-import { formatPrice } from '../../../utils/formatPrice';
+import { Users, Search, FileText, ShoppingBag, MessageCircle, RefreshCw } from 'lucide-react';
+import {
+  adminFetchCustomersPage,
+  adminFetchCustomers,
+  adminFetchOrders,
+} from '../../../lib/adminStore';
+import { formatPrice, formatUsdApprox } from '../../../utils/formatPrice';
+import PaginationControls from '../../common/PaginationControls';
+
+const CUSTOMERS_PER_PAGE = 25;
 
 export default function CustomersManager() {
   const [customers, setCustomers] = useState([]);
@@ -11,15 +18,59 @@ export default function CustomersManager() {
   const [search, setSearch] = useState('');
   const [selectedUid, setSelectedUid] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [cursorDoc, setCursorDoc] = useState(null);
+  const [hasMoreRemote, setHasMoreRemote] = useState(false);
+  const [page, setPage] = useState(1);
+
+  const loadDirectory = async (forceRefresh = false) => {
+    setLoading(true);
+    try {
+      const [custPage, ord] = await Promise.all([
+        adminFetchCustomersPage({ pageSize: 100 }),
+        adminFetchOrders({ maxDocs: 200, forceRefresh }),
+      ]);
+      if (custPage.items.length > 0) {
+        setCustomers(custPage.items);
+        setCursorDoc(custPage.lastDoc);
+        setHasMoreRemote(custPage.hasMore);
+      } else {
+        const fallbackCust = await adminFetchCustomers({ maxDocs: 200, forceRefresh });
+        setCustomers(fallbackCust);
+        setCursorDoc(null);
+        setHasMoreRemote(false);
+      }
+      setOrders(ord);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const loadMoreCustomers = async () => {
+    if (!cursorDoc || loadingMore) return;
+    setLoadingMore(true);
+    try {
+      const res = await adminFetchCustomersPage({ pageSize: 100, cursor: cursorDoc });
+      if (res.items.length > 0) {
+        setCustomers((prev) => {
+          const seen = new Set(prev.map((c) => c.uid));
+          return [...prev, ...res.items.filter((c) => !seen.has(c.uid))];
+        });
+      }
+      setCursorDoc(res.lastDoc);
+      setHasMoreRemote(res.hasMore);
+    } finally {
+      setLoadingMore(false);
+    }
+  };
 
   useEffect(() => {
-    Promise.all([adminFetchCustomers(), adminFetchOrders()])
-      .then(([cust, ord]) => {
-        setCustomers(cust);
-        setOrders(ord);
-      })
-      .finally(() => setLoading(false));
+    loadDirectory(false);
   }, []);
+
+  useEffect(() => {
+    setPage(1);
+  }, [search]);
 
   const enriched = useMemo(() => {
     const byUid = new Map();
@@ -57,14 +108,29 @@ export default function CustomersManager() {
   }, [customers, orders, search]);
 
   const activeCustomer = enriched.find((c) => c.uid === selectedUid) || enriched[0] || null;
+  const paginatedCustomers = useMemo(() => {
+    const start = (page - 1) * CUSTOMERS_PER_PAGE;
+    return enriched.slice(start, start + CUSTOMERS_PER_PAGE);
+  }, [enriched, page]);
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-luxury text-2xl font-semibold text-[#F3EADB] sm:text-3xl">Customer Management</h1>
-        <p className="text-xs text-[#CFC4B2]">
-          View registered user accounts, contact details, past order totals, and saved prescriptions.
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="font-luxury text-2xl font-semibold text-[#F3EADB] sm:text-3xl">Customer Management</h1>
+          <p className="text-xs text-[#CFC4B2]">
+            View registered user accounts ({enriched.length}), contact details, past order totals, and saved prescriptions.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => loadDirectory(true)}
+          disabled={loading}
+          className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/50 bg-[#1F352A] px-4 py-2 text-xs font-bold text-[#E8C468] hover:border-[#D4AF37]"
+        >
+          <RefreshCw size={13} className={loading ? 'animate-spin' : ''} /> Sync Customers
+        </button>
       </div>
 
       <div className="relative max-w-sm">
@@ -85,7 +151,7 @@ export default function CustomersManager() {
       ) : (
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="space-y-2.5 lg:col-span-5">
-            {enriched.map((c) => {
+            {paginatedCustomers.map((c) => {
               const selected = activeCustomer?.uid === c.uid;
               return (
                 <button
@@ -114,6 +180,25 @@ export default function CustomersManager() {
                 </button>
               );
             })}
+
+            <PaginationControls
+              page={page}
+              totalItems={enriched.length}
+              pageSize={CUSTOMERS_PER_PAGE}
+              onPageChange={setPage}
+              itemLabel="accounts"
+            />
+
+            {hasMoreRemote && (
+              <button
+                type="button"
+                disabled={loadingMore}
+                onClick={loadMoreCustomers}
+                className="w-full rounded-2xl border border-[#D4AF37]/45 bg-[#16261E] py-2.5 text-xs font-bold text-[#E8C468] hover:border-[#FF7F50] disabled:opacity-50"
+              >
+                {loadingMore ? 'Loading more users...' : 'Load More Accounts from Database →'}
+              </button>
+            )}
           </div>
 
           <div className="rounded-3xl border border-[#355545] bg-[#1F352A] p-6 lg:col-span-7">
@@ -137,6 +222,21 @@ export default function CustomersManager() {
                     <p className="font-display text-2xl font-bold text-[#E8C468]">
                       {formatPrice(activeCustomer.totalSpent)}
                     </p>
+                    <p className="text-[10px] text-[#A6D3BA]">
+                      ~{formatUsdApprox(activeCustomer.totalSpent)} USD
+                    </p>
+                    {activeCustomer.phone && (
+                      <a
+                        href={`https://wa.me/${activeCustomer.phone.replace(/\D/g, '')}?text=${encodeURIComponent(
+                          `Hi ${activeCustomer.name}, reaching out from Eyzora International Optical Concierge regarding your eyewear profile.`
+                        )}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-2 inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-950/40 px-3 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-900/50"
+                      >
+                        <MessageCircle size={12} /> WhatsApp
+                      </a>
+                    )}
                   </div>
                 </div>
 

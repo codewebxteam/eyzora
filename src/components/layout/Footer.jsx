@@ -15,6 +15,7 @@ import {
   Clock,
 } from 'lucide-react';
 import { FOOTER_COLUMNS } from '../../data/navigation';
+import { useStore } from '../../context/StoreContext';
 
 const ATELIER_PILLARS = [
   { icon: Eye, label: '0.01D Rx Precision', sub: 'Optician Verified Lab' },
@@ -24,6 +25,8 @@ const ATELIER_PILLARS = [
 ];
 
 export default function Footer() {
+  const { websiteConfig } = useStore();
+  const waNum = (websiteConfig?.whatsappNumber || '919820044120').replace(/\D/g, '');
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -99,17 +102,18 @@ export default function Footer() {
               aria-label="Eyzora International Home"
             >
               <img
-                src="/logo-eyzora.png?v=3"
+                src={websiteConfig?.brandLogoUrl || '/logo-eyzora.png?v=3'}
                 alt="Eyzora"
                 className="h-9 w-auto object-contain sm:h-10"
               />
               <span className="mt-1 pl-0.5 font-sans text-[9px] font-bold tracking-[0.38em] text-[#E8C468] uppercase">
-                International
+                {websiteConfig?.brandTagline || 'International'}
               </span>
             </Link>
 
             <p className="mt-4 max-w-md text-sm leading-relaxed text-[#F3EADB]/80">
-              Precision prescription eyewear, polarized sunglasses, blue-cut computer shields, and verified optical craftsmanship delivered across India &amp; worldwide with Cash on Delivery in India and dual ₹ / $ pricing.
+              {websiteConfig?.footerSummary ||
+                'Precision prescription eyewear, polarized sunglasses, blue-cut computer shields, and verified optical craftsmanship delivered across India & worldwide with Cash on Delivery in India and dual ₹ / $ pricing.'}
             </p>
 
             {/* Concierge Contact Box */}
@@ -118,29 +122,38 @@ export default function Footer() {
                 <p className="flex items-start gap-2.5">
                   <MapPin size={15} className="mt-0.5 shrink-0 text-[#E8C468]" />
                   <span>
-                    <strong className="font-semibold text-[#F3EADB]">Flagship Store:</strong> Rudrapur, Deoria (U.P.) ·{' '}
-                    <span className="text-[#F3EADB]/70">India &amp; Worldwide Shipping</span>
+                    <strong className="font-semibold text-[#F3EADB]">Flagship Store:</strong>{' '}
+                    {websiteConfig?.studioAddress || 'Rudrapur, Deoria (U.P.) · India & Worldwide Shipping'}
                   </span>
                 </p>
                 <p className="flex items-center gap-2.5">
                   <Clock size={14} className="shrink-0 text-[#E8C468]" />
-                  <span>Mon – Sun · 10:00 AM – 8:00 PM IST</span>
+                  <span>{websiteConfig?.studioHours || 'Mon – Sun · 10:00 AM – 8:00 PM IST'}</span>
                 </p>
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-0.5">
-                  <a href="tel:+912248902210" className="inline-flex items-center gap-2 hover:text-[#FF7F50]">
+                  <a
+                    href={`tel:${(websiteConfig?.studioPhone || '+912248902210').replace(/[^\d+]/g, '')}`}
+                    className="inline-flex items-center gap-2 hover:text-[#FF7F50]"
+                  >
                     <Phone size={14} className="text-[#E8C468]" />
-                    +91 22 4890 2210
+                    {websiteConfig?.studioPhone || '+91 22 4890 2210'}
                   </a>
-                  <a href="mailto:care@eyzorainternational.com" className="inline-flex items-center gap-2 hover:text-[#FF7F50]">
+                  <a
+                    href={`mailto:${websiteConfig?.studioEmail || 'care@eyzorainternational.com'}`}
+                    className="inline-flex items-center gap-2 hover:text-[#FF7F50]"
+                  >
                     <Mail size={14} className="text-[#E8C468]" />
-                    care@eyzorainternational.com
+                    {websiteConfig?.studioEmail || 'care@eyzorainternational.com'}
                   </a>
                 </div>
               </div>
 
               <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t border-white/10 pt-3.5">
                 <a
-                  href="https://wa.me/919820044120?text=Hello%20Eyzora%20International%2C%20I%20need%20help%20with%20eyewear%20or%20prescription."
+                  href={`https://wa.me/${waNum}?text=${encodeURIComponent(
+                    websiteConfig?.whatsappMessage ||
+                      'Hello Eyzora International, I need help with eyewear or prescription.'
+                  )}`}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-[#E55A2B] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#FF7F50]"

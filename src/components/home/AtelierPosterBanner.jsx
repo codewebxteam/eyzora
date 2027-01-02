@@ -1,5 +1,8 @@
+'use client';
+
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { useStore } from '../../context/StoreContext';
 import SectionRefTag from './SectionRefTag';
 
 const CAMPAIGN_POSTERS = [
@@ -20,6 +23,12 @@ const CAMPAIGN_POSTERS = [
 ];
 
 export default function AtelierPosterBanner() {
+  const { websiteConfig } = useStore();
+  const posters =
+    Array.isArray(websiteConfig?.atelierPosters) && websiteConfig.atelierPosters.length > 0
+      ? websiteConfig.atelierPosters
+      : CAMPAIGN_POSTERS;
+
   return (
     <section
       id="atelier-campaigns"
@@ -31,10 +40,10 @@ export default function AtelierPosterBanner() {
         <SectionRefTag num="03" label="Atelier Campaigns" sectionId="atelier-campaigns" />
 
         <div className="grid gap-5 md:grid-cols-2">
-          {CAMPAIGN_POSTERS.map((poster) => (
+          {posters.map((poster, idx) => (
             <Link
-              key={poster.title}
-              href={poster.href}
+              key={`${poster.title}-${idx}`}
+              href={poster.href || '/shop'}
               className="group relative block aspect-[4/3] overflow-hidden rounded-2xl border border-[#D4AF37]/50 bg-[#0F1B15] shadow-2xl transition duration-500 hover:border-[#FF7F50] sm:aspect-[16/10] sm:rounded-3xl"
             >
               <img

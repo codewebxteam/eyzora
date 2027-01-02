@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react';
 import { useStore } from '../../context/StoreContext';
 import { filterAndSortProducts } from '../../utils/filterProducts';
+import { isProductInSection } from '../../lib/adminStore';
 import SortToolbar from '../shop/SortToolbar';
 import ProductGrid from '../shop/ProductGrid';
 
@@ -22,23 +23,39 @@ export default function CollectionCatalogSection({
   const frameTypes = ['all', 'Full Rim', 'Half Rim', 'Rimless'];
   const genders = ['all', 'Men', 'Women', 'Kids'];
 
-  const filtered = useMemo(
-    () =>
-      filterAndSortProducts(catalogProducts, {
-        category: lockedCategory,
-        gender: lockedGender !== 'all' ? lockedGender : gender,
-        shape,
-        frameType,
-        brand: 'all',
-        color: 'all',
-        material: 'all',
-        lensType: 'all',
-        maxPrice: 10000,
-        search: '',
-        sort,
-      }),
-    [catalogProducts, lockedCategory, lockedGender, gender, shape, frameType, sort]
-  );
+  const filtered = useMemo(() => {
+    const sectionKey =
+      lockedGender.toLowerCase() === 'kids'
+        ? 'kids-page'
+        : lockedCategory === 'eyeglasses'
+          ? 'eyeglasses-page'
+          : lockedCategory === 'sunglasses'
+            ? 'sunglasses-page'
+            : lockedCategory === 'blue-light'
+              ? 'bluecut-page'
+              : null;
+
+    const sectionScoped = sectionKey
+      ? catalogProducts.filter((p) => {
+          if (Array.isArray(p.displaySections)) return p.displaySections.includes(sectionKey);
+          return isProductInSection(p, sectionKey);
+        })
+      : catalogProducts;
+
+    return filterAndSortProducts(sectionScoped, {
+      category: 'all',
+      gender: lockedGender !== 'all' ? lockedGender : gender,
+      shape,
+      frameType,
+      brand: 'all',
+      color: 'all',
+      material: 'all',
+      lensType: 'all',
+      maxPrice: 10000,
+      search: '',
+      sort,
+    });
+  }, [catalogProducts, lockedCategory, lockedGender, gender, shape, frameType, sort]);
 
   const handleReset = () => {
     setShape('all');

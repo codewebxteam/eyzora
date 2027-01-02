@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Glasses, Sparkles } from 'lucide-react';
+import { useStore } from '../../context/StoreContext';
 import EyewearVisual from '../common/EyewearVisual';
 import SectionRefTag from './SectionRefTag';
 
@@ -116,14 +117,20 @@ const FULL_RIM_CARD = {
 };
 
 export default function ShopByFrameSection() {
+  const { websiteConfig } = useStore();
   const [tab, setTab] = useState('all');
+
+  const sourceFrames =
+    Array.isArray(websiteConfig?.frameTypeCards) && websiteConfig.frameTypeCards.length > 0
+      ? websiteConfig.frameTypeCards
+      : FRAME_TYPES;
 
   const visibleCards =
     tab === 'shapes'
-      ? FRAME_TYPES.filter((item) => item.group === 'shape')
+      ? sourceFrames.filter((item) => item.group === 'shape')
       : tab === 'rims'
-      ? [FULL_RIM_CARD, ...FRAME_TYPES.filter((item) => item.group === 'rim')]
-      : FRAME_TYPES;
+      ? [FULL_RIM_CARD, ...sourceFrames.filter((item) => item.group === 'rim')]
+      : sourceFrames;
 
   return (
     <section
@@ -141,13 +148,17 @@ export default function ShopByFrameSection() {
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="inline-flex items-center gap-1.5 font-luxury text-[10px] font-bold tracking-[0.24em] text-[#E8C468] uppercase sm:text-[11px]">
-              <Sparkles size={11} className="text-[#FF7F50]" /> Precision Silhouettes
+              <Sparkles size={11} className="text-[#FF7F50]" />{' '}
+              {websiteConfig?.frameEyebrow || 'Precision Silhouettes'}
             </p>
             <h2
               id="shop-by-frame-heading"
               className="mt-1 font-sans text-2xl font-semibold tracking-tight text-[#F3EADB] sm:text-4xl"
             >
-              Shop by <span className="font-serif italic text-[#E8C468]">Frame Type</span>
+              {websiteConfig?.frameTitle || 'Shop by'}{' '}
+              <span className="font-serif italic text-[#E8C468]">
+                {websiteConfig?.frameAccent || 'Frame Type'}
+              </span>
             </h2>
           </div>
 

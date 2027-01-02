@@ -11,12 +11,13 @@ export default function SearchOverlay() {
   const { isSearchOpen, setIsSearchOpen, catalogProducts } = useStore();
   const [query, setQuery] = useState('');
 
-  const results = useMemo(() => {
+  const { results, totalMatches } = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return catalogProducts.slice(0, 4);
-    return catalogProducts.filter((p) =>
+    if (!q) return { results: catalogProducts.slice(0, 6), totalMatches: catalogProducts.length };
+    const matched = catalogProducts.filter((p) =>
       `${p.name} ${p.brand} ${p.subtitle} ${p.shape} ${p.material} ${p.category} ${p.gender}`.toLowerCase().includes(q)
     );
+    return { results: matched.slice(0, 12), totalMatches: matched.length };
   }, [query, catalogProducts]);
 
   if (!isSearchOpen) return null;
@@ -83,6 +84,17 @@ export default function SearchOverlay() {
                 </div>
               </Link>
             ))
+          )}
+          {query.trim() && totalMatches > results.length && (
+            <div className="p-3 text-center">
+              <Link
+                href={`/shop?search=${encodeURIComponent(query.trim())}`}
+                onClick={() => setIsSearchOpen(false)}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#E55A2B] px-5 py-2 text-xs font-bold text-white hover:bg-[#FF7F50]"
+              >
+                View All {totalMatches} Matching Frames <ArrowRight size={13} />
+              </Link>
+            </div>
           )}
         </div>
       </div>

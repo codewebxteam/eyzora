@@ -1,5 +1,8 @@
+'use client';
+
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { useStore } from '../../context/StoreContext';
 import SectionRefTag from './SectionRefTag';
 
 const CRAFT_PANELS = [
@@ -30,6 +33,12 @@ const CRAFT_PANELS = [
 ];
 
 export default function FrameCraftVisualShowcase() {
+  const { websiteConfig } = useStore();
+  const panels =
+    Array.isArray(websiteConfig?.craftPanels) && websiteConfig.craftPanels.length > 0
+      ? websiteConfig.craftPanels
+      : CRAFT_PANELS;
+
   return (
     <section
       id="material-craft"
@@ -41,11 +50,13 @@ export default function FrameCraftVisualShowcase() {
         <SectionRefTag num="15" label="Craft & Packaging" sectionId="material-craft" />
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
-          {CRAFT_PANELS.map((panel) => (
+          {panels.map((panel, idx) => (
             <Link
-              key={panel.title}
-              href={panel.href}
-              className={`group relative block aspect-[4/3] overflow-hidden rounded-2xl border border-[#D4AF37]/50 bg-[#0F1B15] shadow-xl transition duration-300 hover:border-[#FF7F50] sm:aspect-[16/10] sm:rounded-3xl lg:aspect-auto lg:h-[300px] ${panel.span}`}
+              key={`${panel.title}-${idx}`}
+              href={panel.href || '/shop'}
+              className={`group relative block aspect-[4/3] overflow-hidden rounded-2xl border border-[#D4AF37]/50 bg-[#0F1B15] shadow-xl transition duration-300 hover:border-[#FF7F50] sm:aspect-[16/10] sm:rounded-3xl lg:aspect-auto lg:h-[300px] ${
+                panel.span || (idx === 0 ? 'sm:col-span-2 lg:col-span-6' : 'lg:col-span-3')
+              }`}
             >
               <img
                 src={panel.src}

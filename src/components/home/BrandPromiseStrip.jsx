@@ -29,9 +29,14 @@ const TICKER_ITEMS = [
 
 export default function BrandPromiseStrip() {
   const { websiteConfig } = useStore();
+  const baseItems = TICKER_ITEMS.map((item) =>
+    item.label === 'Eyzora Flagship Store' && websiteConfig?.storeNotice
+      ? { ...item, highlight: websiteConfig.storeNotice }
+      : item
+  );
   const liveNotice = websiteConfig?.announcementText
-    ? [{ icon: Sparkles, label: 'Atelier Update', highlight: websiteConfig.announcementText }, ...TICKER_ITEMS]
-    : TICKER_ITEMS;
+    ? [{ icon: Sparkles, label: 'Atelier Update', highlight: websiteConfig.announcementText }, ...baseItems]
+    : baseItems;
   const track = [...liveNotice, ...liveNotice];
 
   return (

@@ -29,7 +29,8 @@ export default function Navbar() {
   const [currentSearch, setCurrentSearch] = useState('');
   const dropdownRef = useRef(null);
 
-  const { cartCount, wishlist, setIsCartOpen, setIsSearchOpen, currency, setCurrency } = useStore();
+  const { cartCount, wishlist, setIsCartOpen, setIsSearchOpen, currency, setCurrency, websiteConfig } = useStore();
+  const logoSrc = websiteConfig?.brandLogoUrl || '/logo-eyzora.png?v=3';
   const { user } = useAuth();
   const pathname = usePathname();
 
@@ -89,7 +90,7 @@ export default function Navbar() {
             aria-label="Eyzora International Home"
           >
             <img
-              src="/logo-eyzora.png?v=3"
+              src={logoSrc}
               alt="Eyzora"
               className="h-6 w-auto object-contain sm:h-7"
             />

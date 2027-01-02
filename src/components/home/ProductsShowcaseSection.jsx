@@ -4,12 +4,15 @@ import { useRef } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
+import { isProductInSection } from '../../lib/adminStore';
 import EyewearVisual from '../common/EyewearVisual';
 import SectionRefTag from './SectionRefTag';
 
 export default function ProductsShowcaseSection() {
   const { catalogProducts, websiteConfig } = useStore();
   const trackRef = useRef(null);
+  const stripProducts = catalogProducts.filter((p) => isProductInSection(p, 'signature-strip'));
+  const displayProducts = (stripProducts.length > 0 ? stripProducts : catalogProducts).slice(0, 24);
   const heading = websiteConfig?.productsHeading || 'Signature';
   const accent = websiteConfig?.productsAccent || 'Products';
   const ctaLabel = websiteConfig?.productsCtaLabel || 'Explore Shop';
@@ -78,7 +81,7 @@ export default function ProductsShowcaseSection() {
           ref={trackRef}
           className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-4"
         >
-          {catalogProducts.map((product) => {
+          {displayProducts.map((product) => {
             const primaryColor = product.colors?.[0] || {
               hex: '#161A20',
               lensTint: 'rgba(218, 232, 240, 0.25)',
